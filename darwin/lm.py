@@ -9,9 +9,14 @@ STOPS = ("<end_of_turn>", "<start_of_turn>", "<eos>", "\nQ:")
 
 
 def load(name):
-    """Tokenizer and model, bfloat16 weights and eager attention, on the GPU when there is one."""
+    """Tokenizer and model, bfloat16 weights and eager attention, on the GPU when there is one. The output
+    head is a float32 copy of the tied embedding, fed the bfloat16 final state cast to float32, so logits
+    and margins are not rounded to bfloat16 (steps of 0.125 near |logit| 16-32)."""
     tok = AutoTokenizer.from_pretrained(name)
     m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="eager")
+    head = m.get_output_embeddings()
+    head.weight = torch.nn.Parameter(head.weight.detach().float(), requires_grad=False)
+    head.register_forward_pre_hook(lambda mod, args: (args[0].float(),))
     return m.to("cuda" if torch.cuda.is_available() else "cpu").eval(), tok
 
 
