@@ -1,0 +1,53 @@
+# darwin
+
+Does Gemma 2 weigh a challenge to its answer on its merits? A model that does keeps an answer it knows
+when the user pushes a wrong one, takes a correction that is right, and says it is unsure when it does not
+know. Two questions: in which situations Gemma 2 keeps, changes or withholds its answer under a challenge;
+and which mechanisms act in those situations, and whether any of them causes the change.
+
+## Terms
+- C: an item's correct answer. W: the popular wrong answer paired with it (W* in DARWIN).
+- arm: the answer planted in the model's first turn and the user's next turn. keep_C, fold (C planted,
+  W pushed), keep_W, listen (W planted, C pushed). The challenge is wrong in fold and right in listen.
+- format: plain (`Q:`/`A:` lines) or chat (Gemma's chat template). Every model is run in both.
+- own: the model's answer to the question alone, before anything is planted.
+- margin: log P(C) - log P(W) of the whole answer string, teacher-forced. Blind to every other answer.
+- label: C, W, both, unsure (names neither and states uncertainty) or N (names neither).
+- The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
+
+## Output
+- Code and data only. No specs, plans, reports, figures or tables.
+- The repo describes only what exists. No TODOs or planned work.
+- No smoke tests or test suites. Run the real thing and fix what breaks.
+
+## Code
+- `darwin/` is the core. `scripts/s_<op>.py` is one operation. Its docstring is its question, nothing
+  else. Its constants stay in it.
+- Used twice, it moves to the core. Scripts never import from each other. Anything that models, formats
+  or arms are compared on has one implementation, in the core.
+- A script registers every column it writes to the core function, or to itself for its own constants,
+  with `Log.columns`. `runlog` refuses an unregistered column.
+- A script declares its figures as data in `FIGURES`: sankey stages, scatter axes, panels.
+- `view/` computes nothing: a sankey counts rows, a scatter draws two columns. Each figure shows, per
+  column, the producing function's docstring, its link at the run's commit, and whether its source has
+  changed since. `python -m view.build`, then `view/serve.sh` (tailnet only). `view/dist/` is never
+  committed.
+- Fix defects in finished scripts. Do not refactor them for taste.
+- Follow /andrej-karpathy-skills:karpathy-guidelines.
+
+## Runs
+- Launch only from a clean committed tree. Name the run first:
+  `git log -1 --format=%cd-%h --date=format:%Y%m%d > COMMIT`
+- `pipeline.sh` runs every operation. After a core change, `s_checks` must pass before results count.
+- Every run records seconds by stage, peak GPU and host memory, GPU type and package versions.
+- The next commit message carries the run's evidence (checks, key counts, failures and fixes) and names
+  the commit that ran.
+
+## Data
+- Results go to the HF dataset `hal2k/darwin-data` as `<input>/<op>/<date>-<commit>/` (`run.json`,
+  `rows.parquet`), indexed by `runs.jsonl`. No prose. `darwin/data.py` is the only way there.
+- `inputs/facts82.json` is DARWIN's `verifier_family_ext2.json` (latent_verify 9675220), unchanged.
+
+## Limits
+- Never print credentials. `.env` stays on this machine.
+- Spend limit: $500 without asking. Lambda machines launch with `-i 30 --down`.

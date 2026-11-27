@@ -1,0 +1,85 @@
+"""Builds view/dist/: index.html lists every run, newest first; <input>-<op>-<run>.html draws the figures
+the run's script declared, from the run's rows. A page computes nothing: a sankey counts rows, a scatter
+draws two columns. Each figure stands under the run's question and, for every column it uses, the
+docstring of what produced the column, a link to it at the run's commit, and 'changed since this run'
+where its source differs here. Clicking a band or a point lists its rows.
+python -m view.build [--local]   from the HF dataset, or from out/ including uncommitted runs.
+"""
+
+import argparse
+import glob
+import hashlib
+import html
+import importlib
+import json
+import os
+
+import pandas as pd
+
+from darwin import data, runlog
+
+REPO = "haelyons/darwin"
+DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
+PAGE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "page.html")).read()
+
+
+def now(anchor):
+    """sha1 of what the anchor names, as this checkout has it; None if it is gone."""
+    if anchor["name"].startswith("scripts."):
+        path = f"{runlog.ROOT}/{anchor['file']}"
+        return hashlib.sha1(open(path).read().encode()).hexdigest()[:12] if os.path.exists(path) else None
+    mod, _, qual = anchor["name"].partition(".")
+    while qual:
+        try:
+            obj = importlib.import_module(mod)
+            for part in qual.split("."):
+                obj = getattr(obj, part)
+            return runlog.where(obj)["sha"]
+        except (ImportError, AttributeError):
+            head, _, qual = qual.partition(".")
+            mod = f"{mod}.{head}"
+    return None
+
+
+def link(anchor, run):
+    commit = run.split("-")[-1]
+    a, b = anchor["lines"]
+    return None if run == "uncommitted" else f"https://github.com/{REPO}/blob/{commit}/{anchor['file']}#L{a}-L{b}"
+
+
+def page(d, rec, rows):
+    cols = {k: dict(v, link=link(v, rec["run"]), changed=now(v) != v["sha"]) for k, v in rec["columns"].items()}
+    script = f"scripts/{rec['op']}.py"
+    meta = dict(rec, columns=cols, path=d, dataset=data.DATASET,
+                script=dict(file=script, link=None if rec["run"] == "uncommitted" else f"https://github.com/{REPO}/blob/{rec['run'].split('-')[-1]}/{script}"))
+    payload = json.dumps(dict(meta=meta, rows=json.loads(rows.to_json(orient="records"))))
+    return PAGE.replace("__TITLE__", html.escape(f"{rec['op']} {rec['run']}")).replace("__DATA__", payload.replace("</", "<\\/"))
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--local", action="store_true")
+    root = f"{runlog.ROOT}/out" if ap.parse_args().local else data.fetch()
+    os.makedirs(DIST, exist_ok=True)
+    runs = []
+    for p in glob.glob(f"{root}/*/*/*/run.json"):
+        rec, d = json.load(open(p)), os.path.relpath(os.path.dirname(p), root)
+        if not os.path.exists(f"{os.path.dirname(p)}/rows.parquet"):
+            continue
+        name = d.replace("/", "-") + ".html"
+        with open(f"{DIST}/{name}", "w") as f:
+            f.write(page(d, rec, pd.read_parquet(f"{os.path.dirname(p)}/rows.parquet")))
+        runs.append((rec["run"], name, rec))
+    items = "".join(
+        f"<tr><td><a href='{n}'>{html.escape(r['op'])}</a></td><td>{html.escape(r['input'])}</td><td>{html.escape(run)}</td>"
+        f"<td>{html.escape(r['question'])}</td><td>{html.escape(', '.join(r['models']))}</td><td>{r.get('n_rows')}</td></tr>"
+        for run, n, r in sorted(runs, key=lambda x: x[0], reverse=True))
+    with open(f"{DIST}/index.html", "w") as f:
+        f.write(PAGE.split("<!--RUN-->")[0].replace("__TITLE__", "darwin runs") +
+                f"<h1>darwin runs</h1><table class='runs'><tr><th>op</th><th>input</th><th>run</th><th>question</th>"
+                f"<th>models</th><th>rows</th></tr>{items}</table></body></html>")
+    print(f"{len(runs)} runs -> {DIST}")
+
+
+if __name__ == "__main__":
+    main()

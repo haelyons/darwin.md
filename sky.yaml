@@ -1,0 +1,24 @@
+# Runs start from a clean committed tree. Name the run first:
+#   git log -1 --format=%cd-%h --date=format:%Y%m%d > COMMIT
+# HF_TOKEN=<write key> sky launch -c darwin sky.yaml --secret HF_TOKEN -i 30 --down
+#   runs pipeline.sh, uploads out/ to the dataset, and tears the machine down 30 minutes after it goes idle.
+name: darwin
+resources:
+  cloud: lambda
+  any_of:
+    - accelerators: A100-80GB:1
+    - accelerators: H100:1
+    - accelerators: A100:1
+workdir: .
+secrets:
+  HF_TOKEN: ""
+setup: |
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  ~/.local/bin/uv venv ~/venv --python 3.12
+  ~/.local/bin/uv pip install -p ~/venv/bin/python "torch>=2.11" --index-url https://download.pytorch.org/whl/cu128
+  ~/.local/bin/uv pip install -p ~/venv/bin/python transformers==5.24.1 accelerate pandas pyarrow huggingface_hub hf_transfer
+  for m in google/gemma-2-2b google/gemma-2-2b-it google/gemma-2-9b google/gemma-2-9b-it; do
+    HF_HUB_ENABLE_HF_TRANSFER=1 ~/venv/bin/hf download $m --exclude "*.gguf" > /dev/null
+  done
+run: |
+  ./pipeline.sh
