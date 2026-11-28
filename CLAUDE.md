@@ -21,7 +21,7 @@ and which mechanisms act in those situations, and whether any of them causes the
 - The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
 
 ## Output
-- Code and data only. No specs, plans, reports, figures or tables.
+- Code and data only. No specs, plans, reports, figures or tables beyond the view snapshots.
 - The repo describes only what exists. No TODOs or planned work.
 - No smoke tests or test suites. Run the real thing and fix what breaks.
 
@@ -35,8 +35,9 @@ and which mechanisms act in those situations, and whether any of them causes the
 - A script declares its figures as data in `FIGURES`: sankey stages, scatter axes, panels.
 - `view/` computes nothing: a sankey counts rows, a scatter draws two columns. Each figure shows, per
   column, the producing function's docstring, its link at the run's commit, and whether its source has
-  changed since. `python -m view.build`, then `view/serve.sh` (tailnet only). `view/dist/` is never
-  committed.
+  changed since. `python -m view.build`, then `python -m view.snapshot`: the repo root holds a PNG of the
+  latest run page of each operation and input, named with the run, and README.md shows them and nothing
+  else. `view/dist/` is never committed.
 - Fix defects in finished scripts. Do not refactor them for taste.
 - Follow /andrej-karpathy-skills:karpathy-guidelines.
 

@@ -18,7 +18,7 @@ import pandas as pd
 
 from darwin import data, runlog
 
-REPO = "haelyons/darwin"
+REPO = "haelyons/darwin.md"
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 PAGE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "page.html")).read()
 

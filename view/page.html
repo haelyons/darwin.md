@@ -148,4 +148,6 @@ M.figures.forEach((f, i) => {
     (f.kind === "sankey" ? sankey : scatter)(div.lastChild, p.rows, f.kind === "sankey" ? f.stages : f, box);
   }
 });
+window.addEventListener("load", () => setTimeout(() => {
+  document.documentElement.dataset.height = document.documentElement.scrollHeight; }, 500));
 </script></body></html>
