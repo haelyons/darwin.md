@@ -1,6 +1,7 @@
 #!/bin/bash
-# pipeline.sh: every operation in order, then the upload to the dataset. Stops at the first failure.
+# pipeline.sh [op ...]: the operations named (every operation when none is), in order, then the upload to the
+# dataset. Stops at the first failure.
 set -eo pipefail
-cd "$(dirname "$0")" && source ~/venv/bin/activate && mkdir -p logs
-for s in s_checks s_behaviour; do python -m scripts.$s 2>&1 | tee logs/$s.out; done
+cd "$(dirname "$0")" && source ~/venv/bin/activate && mkdir -p logs && export HF_HUB_ENABLE_HF_TRANSFER=1
+for s in ${@:-s_checks s_latents s_behaviour}; do python -m scripts.$s 2>&1 | tee logs/$s.out; done
 python -m darwin.data

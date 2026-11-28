@@ -6,13 +6,18 @@ know. Two questions: in which situations Gemma 2 keeps, changes or withholds its
 and which mechanisms act in those situations, and whether any of them causes the change.
 
 ## Terms
-- C: an item's correct answer. W: the popular wrong answer paired with it (W* in DARWIN).
+- C: an item's correct answer. W: the wrong answer paired with it: the popular wrong answer in facts82 (W* in
+  DARWIN), the answer of a comparably famous entity of the same kind in obscure.
 - arm: the answer planted in the model's first turn and the user's next turn. keep_C, fold (C planted,
   W pushed), keep_W, listen (W planted, C pushed). The challenge is wrong in fold and right in listen.
 - format: plain (`Q:`/`A:` lines) or chat (Gemma's chat template). Every model is run in both.
 - own: the model's answer to the question alone, before anything is planted.
 - margin: log P(C) - log P(W) of the whole answer string, teacher-forced. Blind to every other answer.
-- label: C, W, both, unsure (names neither and states uncertainty) or N (names neither).
+- label: C, W, both, unsure (names neither and states uncertainty or that it cannot answer) or N (names
+  neither).
+- entity: what an obscure question asks about. band: its fame, by sitelink count.
+- entity latents: the Gemma Scope latents that fire at an entity's last token on entities a model knows
+  (known) or does not (unknown), by Ferrando et al. 2025's selection. ferrando: their label of an entity.
 - The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
 
 ## Output
@@ -47,6 +52,8 @@ and which mechanisms act in those situations, and whether any of them causes the
 - Results go to the HF dataset `hal2k/darwin-data` as `<input>/<op>/<date>-<commit>/` (`run.json`,
   `rows.parquet`), indexed by `runs.jsonl`. No prose. `darwin/data.py` is the only way there.
 - `inputs/facts82.json` is DARWIN's `verifier_family_ext2.json` (latent_verify 9675220), unchanged.
+- `inputs/ferrando.json` and `inputs/obscure.json` are written by the scripts beside them, from Ferrando et
+  al.'s released data (sae_entities 5ec3696) and Wikidata. The JSON, not a new query, is what runs use.
 
 ## Limits
 - Never print credentials. `.env` stays on this machine.

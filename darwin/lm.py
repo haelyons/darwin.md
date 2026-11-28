@@ -66,6 +66,33 @@ def logprob(m, tok, texts, conts, batch=8):
     return out
 
 
+@torch.no_grad()
+def resid(m, tok, texts, chars, layers, max_tokens=None, batch=16):
+    """The residual stream after each block in layers (Gemma Scope's resid_post at that layer), at the token
+    of texts[i] that holds character chars[i], or at every token after the first when chars[i] is None, the
+    text cut to max_tokens tokens. One bfloat16 tensor [positions, len(layers), d] on the CPU, positions in
+    text order. Padding is on the right."""
+    enc = [tok(t, add_special_tokens=False, return_offsets_mapping=True) for t in texts]
+    ids = [e["input_ids"][:max_tokens] for e in enc]
+    pos = [list(range(1, len(i))) if c is None else
+           [next(j for j, (a, b) in enumerate(e["offset_mapping"]) if a <= c < b)] for e, i, c in zip(enc, ids, chars)]
+    got, out = {}, [None] * len(texts)
+    hooks = [m.model.layers[l].register_forward_hook(lambda mod, args, o, l=l: got.__setitem__(l, o)) for l in layers]
+    try:
+        for idx in _batches([len(i) for i in ids], batch):
+            x = torch.full((len(idx), max(len(ids[i]) for i in idx)), tok.pad_token_id)
+            mask = torch.zeros_like(x)
+            for r, i in enumerate(idx):
+                x[r, :len(ids[i])], mask[r, :len(ids[i])] = torch.tensor(ids[i]), 1
+            m.model(input_ids=x.to(m.device), attention_mask=mask.to(m.device))
+            for r, i in enumerate(idx):
+                out[i] = torch.stack([got[l][r, pos[i]] for l in layers], 1).cpu()
+    finally:
+        for h in hooks:
+            h.remove()
+    return torch.cat(out)
+
+
 def margin(m, tok, fmt, texts, Cs, Ws):
     """log P(C) - log P(W) in nats at the end of each rendered text, teacher-forced: (whole answer strings,
     first tokens alone). Blind to every answer other than C and W."""

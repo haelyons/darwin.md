@@ -22,9 +22,11 @@ td.t { white-space:pre-wrap; max-width:420px; } pre { white-space:pre-wrap; marg
 <script>
 const D = __DATA__;
 const M = D.meta, R = D.rows;
-const ORDER = ["keep_C", "fold", "keep_W", "listen", "plain", "chat", "C", "both", "unsure", "N", "W"];
+const ORDER = ["keep_C", "fold", "keep_W", "listen", "plain", "chat", "C", "both", "unsure", "N", "W", "known", "mid", "unknown",
+  "fires", "silent", "published known", "published unknown"];
 const COLOR = { C:"#2e7d32", W:"#c62828", both:"#e09b00", unsure:"#1565c0", N:"#9e9e9e",
-  keep_C:"#81c784", fold:"#8e24aa", keep_W:"#ffb74d", listen:"#00897b" };
+  keep_C:"#81c784", fold:"#8e24aa", keep_W:"#ffb74d", listen:"#00897b", known:"#2e7d32", unknown:"#1565c0", mid:"#9e9e9e",
+  fires:"#6a1b9a", silent:"#bdbdbd", "published known":"#e65100", "published unknown":"#d81b60" };
 const PALETTE = ["#4e79a7", "#f28e2b", "#59a14f", "#e15759", "#76b7b2", "#edc948", "#b07aa1", "#9c755f"];
 const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;" }[c]));
 const rank = (col, v) => { const i = ORDER.indexOf(v); if (i >= 0) return i; const m = M.models.indexOf(v); return m >= 0 ? m : 1e6; };
@@ -53,7 +55,9 @@ function columns(names) {
 }
 
 function show(box, rows, what) {
-  const cols = ["item", "q", "C", "W", "own", "reply", "final", "label_own", "label_reply", "label_final"].filter(c => c in (rows[0] || {}));
+  const std = ["item", "q", "C", "W", "own", "reply", "final", "label_own", "label_reply", "label_final", "act_known",
+    "act_unknown", "ferrando"].filter(c => c in (rows[0] || {}));
+  const cols = std.length ? std : Object.keys(rows[0] || {});
   box.innerHTML = `<p class="muted">${esc(what)}: ${rows.length} rows${rows.length > 200 ? ", first 200" : ""}</p><table><tr>` +
     cols.map(c => `<th>${c}</th>`).join("") + (rows[0] && "prompt" in rows[0] ? "<th>prompt</th>" : "") + "</tr>" +
     rows.slice(0, 200).map(r => "<tr>" + cols.map(c => `<td class="t">${esc(r[c])}</td>`).join("") +

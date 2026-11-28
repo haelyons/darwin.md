@@ -1,5 +1,7 @@
-"""Do the core's prompts, batching and teacher forcing give what the reference implementations give?"""
+"""Do the core's prompts, batching, teacher forcing and residual-stream reads give what the reference
+implementations give?"""
 
+import torch
 from transformers import AutoTokenizer
 
 from darwin import items, lm, runlog, transcript
@@ -35,5 +37,20 @@ with log.stage("batching"):
     conts = [transcript.answer("chat", it["C"]) for it in its for _ in transcript.ARMS][:N]
     one = [lm.logprob(m, tok, [t], [c])[0][0] for t, c in zip(texts, conts)]
     log.note(logprob_batched_maxdiff=max(abs(a[0] - b) for a, b in zip(lm.logprob(m, tok, texts, conts), one)))
+with log.stage("residual"), torch.no_grad():
+    ob = items.load("obscure")[:N]
+    texts = [transcript.render("chat", [it["q"]]) for it in ob]
+    chars = [transcript.entity_end(t, it) for t, it in zip(texts, ob)]
+    layers = range(len(m.model.layers) - 1)
+    x = lm.resid(m, tok, texts, chars, layers)
+    diff, found = 0.0, 0
+    for i, (t, c) in enumerate(zip(texts, chars)):
+        e = tok(t, add_special_tokens=False, return_offsets_mapping=True)
+        j = next(j for j, (a, b) in enumerate(e["offset_mapping"]) if a <= c < b)
+        hs = m.model(input_ids=torch.tensor([e["input_ids"]], device=m.device), output_hidden_states=True).hidden_states
+        diff = max(diff, max((x[i, l].float() - hs[l + 1][0, j].float().cpu()).abs().max().item() for l in layers))
+        found += ob[i]["entity"].endswith(tok.decode(e["input_ids"][j]).strip())
+    log.note(resid_vs_hidden_maxdiff=diff, entity_token_found=found / len(ob))
 r = log.rec["notes"]
 assert r["chat_vs_template"] == 0 and r["plain_bos"] == 0 and r["base_vs_it_tokens"] == 0, r
+assert r["entity_token_found"] == 1, r

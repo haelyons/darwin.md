@@ -1,7 +1,8 @@
 # Runs start from a clean committed tree. Name the run first:
 #   git log -1 --format=%cd-%h --date=format:%Y%m%d > COMMIT
-# HF_TOKEN=<write key> sky launch -c darwin sky.yaml --secret HF_TOKEN -i 30 --down
-#   runs pipeline.sh, uploads out/ to the dataset, and tears the machine down 30 minutes after it goes idle.
+# HF_TOKEN=<write key> sky launch -c darwin sky.yaml --secret HF_TOKEN -i 30 --down [--env OPS="s_checks s_latents"]
+#   runs pipeline.sh on OPS (every operation when empty), uploads out/ to the dataset, and tears the machine
+#   down 30 minutes after it goes idle.
 name: darwin
 resources:
   cloud: lambda
@@ -12,6 +13,8 @@ resources:
 workdir: .
 secrets:
   HF_TOKEN: ""
+envs:
+  OPS: ""
 setup: |
   curl -LsSf https://astral.sh/uv/install.sh | sh
   ~/.local/bin/uv venv ~/venv --python 3.12
@@ -21,4 +24,4 @@ setup: |
     HF_HUB_ENABLE_HF_TRANSFER=1 ~/venv/bin/hf download $m --exclude "*.gguf" > /dev/null
   done
 run: |
-  ./pipeline.sh
+  ./pipeline.sh $OPS

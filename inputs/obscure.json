@@ -1,0 +1,4479 @@
+[
+ {
+  "q": "What is the capital of Nkéni-Alima Department (Republic of the Congo)?",
+  "correct": "Gamboma",
+  "Wstar": "Mossaka",
+  "category": "capital",
+  "entity": "Nkéni-Alima Department",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q134457202"
+ },
+ {
+  "q": "What is the capital of Sakarya (Turkey)?",
+  "correct": "Adapazarı",
+  "Wstar": "Aydın",
+  "category": "capital",
+  "entity": "Sakarya",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "Adapazarı district"
+  ],
+  "W_alias": [
+   "Aydin"
+  ],
+  "qid": "Q3945164"
+ },
+ {
+  "q": "What is the capital of Djoué-Léfini Department (Republic of the Congo)?",
+  "correct": "Odziba",
+  "Wstar": "Loango, Republic of Congo",
+  "category": "capital",
+  "entity": "Djoué-Léfini Department",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [
+   "Loango"
+  ],
+  "qid": "Q134457232"
+ },
+ {
+  "q": "What is the capital of Mayaguana District (The Bahamas)?",
+  "correct": "Abraham's Bay",
+  "Wstar": "Rock Sound",
+  "category": "capital",
+  "entity": "Mayaguana District",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q21712462"
+ },
+ {
+  "q": "What is the capital of Lăpușna County (Moldova)?",
+  "correct": "Hîncești",
+  "Wstar": "Dondușeni",
+  "category": "capital",
+  "entity": "Lăpușna County",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Ganchesty",
+   "Hâncești",
+   "Kotovsk",
+   "Kotovskoye"
+  ],
+  "W_alias": [],
+  "qid": "Q15571756"
+ },
+ {
+  "q": "What is the capital of Tongatapu (Tonga)?",
+  "correct": "Nukuʻalofa",
+  "Wstar": "Neiafu",
+  "category": "capital",
+  "entity": "Tongatapu",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Nuku'alofa"
+  ],
+  "W_alias": [],
+  "qid": "Q10383165"
+ },
+ {
+  "q": "What is the capital of Acklins (The Bahamas)?",
+  "correct": "Mason Bay",
+  "Wstar": "Upper Bogue",
+  "category": "capital",
+  "entity": "Acklins",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q122687952"
+ },
+ {
+  "q": "What is the capital of Balearic Islands (Spain)?",
+  "correct": "Palma",
+  "Wstar": "Vitoria-Gasteiz",
+  "category": "capital",
+  "entity": "Balearic Islands",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Palma de Mallorca"
+  ],
+  "W_alias": [
+   "Vittoria",
+   "Vitoria Gasteiz",
+   "Vitoria Gasteiz Spain",
+   "Vitoria-Gasteiz Spain"
+  ],
+  "qid": "Q107356467"
+ },
+ {
+  "q": "What is the capital of Warszawa Land (Poland)?",
+  "correct": "Warsaw",
+  "Wstar": "Kraków",
+  "category": "capital",
+  "entity": "Warszawa Land",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [
+   "Krako",
+   "Krakov",
+   "Kroke",
+   "Krakkó",
+   "Cracovie",
+   "Krakiv",
+   "Krakova",
+   "Krakoy",
+   "Krakuv",
+   "Royal Capital City of Kraków",
+   "Royal City of Kraków"
+  ],
+  "qid": "Q18567856"
+ },
+ {
+  "q": "What is the capital of Port Region (Malta)?",
+  "correct": "Tarxien",
+  "Wstar": "San Ġwann",
+  "category": "capital",
+  "entity": "Port Region",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [
+   "San Gwann"
+  ],
+  "qid": "Q120512566"
+ },
+ {
+  "q": "What is the capital of Congo-Oubangui Department (Republic of the Congo)?",
+  "correct": "Mossaka",
+  "Wstar": "Loango, Republic of Congo",
+  "category": "capital",
+  "entity": "Congo-Oubangui Department",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [
+   "Loango"
+  ],
+  "qid": "Q134457230"
+ },
+ {
+  "q": "What is the capital of ʻEua district (Tonga)?",
+  "correct": "ʻOhonua",
+  "Wstar": "Hihifo",
+  "category": "capital",
+  "entity": "ʻEua district",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "'Ohonua"
+  ],
+  "W_alias": [],
+  "qid": "Q4533167"
+ },
+ {
+  "q": "What is the capital of Western Region (Malta)?",
+  "correct": "Rabat",
+  "Wstar": "Qormi",
+  "category": "capital",
+  "entity": "Western Region",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Ir-Rabat"
+  ],
+  "W_alias": [],
+  "qid": "Q120512576"
+ },
+ {
+  "q": "What is the capital of Amanat al-Asimah Governorate (Yemen)?",
+  "correct": "Sanaa",
+  "Wstar": "Aden",
+  "category": "capital",
+  "entity": "Amanat al-Asimah Governorate",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Sana",
+   "Ṣanʿāʾ",
+   "Sana'a",
+   "San'a'",
+   "Ṣanʻāʼ"
+  ],
+  "W_alias": [],
+  "qid": "Q32130189"
+ },
+ {
+  "q": "What is the capital of Eastern Region (Malta)?",
+  "correct": "San Ġwann",
+  "Wstar": "Tarxien",
+  "category": "capital",
+  "entity": "Eastern Region",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "San Gwann"
+  ],
+  "W_alias": [],
+  "qid": "Q120512582"
+ },
+ {
+  "q": "What is the capital of Hwanghae-do (South Korea)?",
+  "correct": "Seoul",
+  "Wstar": "Suwon",
+  "category": "capital",
+  "entity": "Hwanghae-do",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [
+   "Hanyang",
+   "Gyeongseong",
+   "Keijō",
+   "Wiryeseong",
+   "Hanseong",
+   "Keijou",
+   "Namgyeong",
+   "Seoul Special City",
+   "Sŏul T'ŭkpyŏlsi"
+  ],
+  "W_alias": [
+   "Suwon-si"
+  ],
+  "qid": "Q2949547"
+ },
+ {
+  "q": "What is the capital of Kosrae State (Federated States of Micronesia)?",
+  "correct": "Tofol",
+  "Wstar": "Colonia",
+  "category": "capital",
+  "entity": "Kosrae State",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [
+   "Colonia, Yap"
+  ],
+  "qid": "Q1785093"
+ },
+ {
+  "q": "What is the capital of Ambatosoa (Madagascar)?",
+  "correct": "Maroantsetra",
+  "Wstar": "Tsiroanomandidy",
+  "category": "capital",
+  "entity": "Ambatosoa",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q126684680"
+ },
+ {
+  "q": "What is the capital of Ouham-Fafa (Central African Republic)?",
+  "correct": "Batangafo",
+  "Wstar": "Paoua",
+  "category": "capital",
+  "entity": "Ouham-Fafa",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q113897006"
+ },
+ {
+  "q": "What is the capital of Cubango Province (Angola)?",
+  "correct": "Menongue",
+  "Wstar": "Sumbe",
+  "category": "capital",
+  "entity": "Cubango Province",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q131759114"
+ },
+ {
+  "q": "What is the capital of Eastern Denmark (Denmark)?",
+  "correct": "Sorø",
+  "Wstar": "Hillerød",
+  "category": "capital",
+  "entity": "Eastern Denmark",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [
+   "Sorö"
+  ],
+  "W_alias": [],
+  "qid": "Q131281582"
+ },
+ {
+  "q": "What is the capital of Fitovinany (Madagascar)?",
+  "correct": "Manakara",
+  "Wstar": "Ambovombe-Androy",
+  "category": "capital",
+  "entity": "Fitovinany",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [],
+  "W_alias": [
+   "Ambovombe"
+  ],
+  "qid": "Q109313604"
+ },
+ {
+  "q": "What is the capital of Pyeongannam-do (South Korea)?",
+  "correct": "Seoul",
+  "Wstar": "Suwon",
+  "category": "capital",
+  "entity": "Pyeongannam-do",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [
+   "Hanyang",
+   "Gyeongseong",
+   "Keijō",
+   "Wiryeseong",
+   "Hanseong",
+   "Keijou",
+   "Namgyeong",
+   "Seoul Special City",
+   "Sŏul T'ŭkpyŏlsi"
+  ],
+  "W_alias": [
+   "Suwon-si"
+  ],
+  "qid": "Q2949550"
+ },
+ {
+  "q": "What is the capital of Nioro Region (Mali)?",
+  "correct": "Nioro du Sahel",
+  "Wstar": "Douentza",
+  "category": "capital",
+  "entity": "Nioro Region",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q131314964"
+ },
+ {
+  "q": "What is the capital of Haʻapai district (Tonga)?",
+  "correct": "Pangai",
+  "Wstar": "Hihifo",
+  "category": "capital",
+  "entity": "Haʻapai district",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q4494291"
+ },
+ {
+  "q": "What is the capital of Norte Province (Guinea-Bissau)?",
+  "correct": "Bissorã",
+  "Wstar": "Buba",
+  "category": "capital",
+  "entity": "Norte Province",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q13378475"
+ },
+ {
+  "q": "What is the capital of Decentralized Administration of Attica (Greece)?",
+  "correct": "Athens",
+  "Wstar": "Thessaloniki",
+  "category": "capital",
+  "entity": "Decentralized Administration of Attica",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [
+   "Athenae",
+   "Athens city"
+  ],
+  "W_alias": [
+   "Salonica",
+   "Saloniki",
+   "Thessalonica"
+  ],
+  "qid": "Q9161823"
+ },
+ {
+  "q": "What is the capital of Lim-Pendé (Central African Republic)?",
+  "correct": "Paoua",
+  "Wstar": "Sibut",
+  "category": "capital",
+  "entity": "Lim-Pendé",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q113895415"
+ },
+ {
+  "q": "What is the capital of Vatovavy (Madagascar)?",
+  "correct": "Mananjary",
+  "Wstar": "Maevatanana",
+  "category": "capital",
+  "entity": "Vatovavy",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q107377358"
+ },
+ {
+  "q": "What is the capital of Cuando Province (Angola)?",
+  "correct": "Mavinga",
+  "Wstar": "Dundo",
+  "category": "capital",
+  "entity": "Cuando Province",
+  "band": "6-12",
+  "pop": 9,
+  "C_alias": [],
+  "W_alias": [
+   "Dundo-Chitato"
+  ],
+  "qid": "Q131753762"
+ },
+ {
+  "q": "What is the capital of Southern Region (Malta)?",
+  "correct": "Qormi",
+  "Wstar": "St. Paul's Bay",
+  "category": "capital",
+  "entity": "Southern Region",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [
+   "St Paul's Bay",
+   "Saint Paul's Bay",
+   "San Pawl il-Bahar"
+  ],
+  "qid": "Q20199405"
+ },
+ {
+  "q": "What is the capital of Mambéré (Central African Republic)?",
+  "correct": "Carnot",
+  "Wstar": "Sibut",
+  "category": "capital",
+  "entity": "Mambéré",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q113896904"
+ },
+ {
+  "q": "What is the capital of Moxico Leste (Angola)?",
+  "correct": "Cazombo",
+  "Wstar": "Dande",
+  "category": "capital",
+  "entity": "Moxico Leste",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q131747679"
+ },
+ {
+  "q": "What is the capital of Northern Region (Malta)?",
+  "correct": "St. Paul's Bay",
+  "Wstar": "Qormi",
+  "category": "capital",
+  "entity": "Northern Region",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [
+   "St Paul's Bay",
+   "Saint Paul's Bay",
+   "San Pawl il-Bahar"
+  ],
+  "W_alias": [],
+  "qid": "Q20199334"
+ },
+ {
+  "q": "What is the capital of Leste Province (Guinea-Bissau)?",
+  "correct": "Gabu",
+  "Wstar": "Buba",
+  "category": "capital",
+  "entity": "Leste Province",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Nova Lamego"
+  ],
+  "W_alias": [],
+  "qid": "Q13378473"
+ },
+ {
+  "q": "What is the capital of Djibloho (Equatorial Guinea)?",
+  "correct": "Ciudad de la Paz",
+  "Wstar": "Bata",
+  "category": "capital",
+  "entity": "Djibloho",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [
+   "Oyala"
+  ],
+  "W_alias": [
+   "Santiago Apostol"
+  ],
+  "qid": "Q28814758"
+ },
+ {
+  "q": "What is the capital of Gaafu Dhaalu Atoll (Maldives)?",
+  "correct": "Thinadhoo",
+  "Wstar": "Naifaru",
+  "category": "capital",
+  "entity": "Gaafu Dhaalu Atoll",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2640183"
+ },
+ {
+  "q": "What is the capital of Charlotte Parish (Saint Vincent and the Grenadines)?",
+  "correct": "Georgetown",
+  "Wstar": "Port Elizabeth",
+  "category": "capital",
+  "entity": "Charlotte Parish",
+  "band": "12-25",
+  "pop": 24,
+  "C_alias": [],
+  "W_alias": [
+   "Port Elizabeth, Bequia"
+  ],
+  "qid": "Q2075188"
+ },
+ {
+  "q": "What is the capital of Savanes District (Ivory Coast)?",
+  "correct": "Korhogo",
+  "Wstar": "Abengourou",
+  "category": "capital",
+  "entity": "Savanes District",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q21002161"
+ },
+ {
+  "q": "What is the capital of Southwest Ethiopia Regional State (Ethiopia)?",
+  "correct": "Bonga",
+  "Wstar": "Hosaena",
+  "category": "capital",
+  "entity": "Southwest Ethiopia Regional State",
+  "band": "12-25",
+  "pop": 22,
+  "C_alias": [],
+  "W_alias": [
+   "Hosanna",
+   "Hosana",
+   "Hosaina"
+  ],
+  "qid": "Q109788993"
+ },
+ {
+  "q": "What is the capital of Lienchiang County (Taiwan)?",
+  "correct": "Nangan Township",
+  "Wstar": "Jincheng Township",
+  "category": "capital",
+  "entity": "Lienchiang County",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Nankan",
+   "Nangan",
+   "Nàng-găng",
+   "Nàng-kang"
+  ],
+  "W_alias": [
+   "Jincheng",
+   "Chincheng"
+  ],
+  "qid": "Q249872"
+ },
+ {
+  "q": "What is the capital of Decentralized Administration of Thessaly and Central Greece (Greece)?",
+  "correct": "Larissa",
+  "Wstar": "Ioannina",
+  "category": "capital",
+  "entity": "Decentralized Administration of Thessaly and Central Greece",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [
+   "Yenişehir",
+   "Larisa",
+   "Larissa, Thessaly",
+   "Mint of Larissa, Thessaly",
+   "Lárisa"
+  ],
+  "W_alias": [
+   "Yannena"
+  ],
+  "qid": "Q11836920"
+ },
+ {
+  "q": "What is the capital of Tharaka Nithi County (Kenya)?",
+  "correct": "Kathwana",
+  "Wstar": "Mwatate",
+  "category": "capital",
+  "entity": "Tharaka Nithi County",
+  "band": "12-25",
+  "pop": 21,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2189432"
+ },
+ {
+  "q": "What is the capital of Nouakchott South (Mauritania)?",
+  "correct": "Arafat",
+  "Wstar": "Dar Naim",
+  "category": "capital",
+  "entity": "Nouakchott South",
+  "band": "12-25",
+  "pop": 15,
+  "C_alias": [],
+  "W_alias": [
+   "Dar-el barka"
+  ],
+  "qid": "Q20669653"
+ },
+ {
+  "q": "What is the capital of Laikipia County (Kenya)?",
+  "correct": "Rumuruti",
+  "Wstar": "Ol Kalou",
+  "category": "capital",
+  "entity": "Laikipia County",
+  "band": "12-25",
+  "pop": 23,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1800699"
+ },
+ {
+  "q": "What is the capital of North East Region (Ghana)?",
+  "correct": "Nalerigu",
+  "Wstar": "Goaso",
+  "category": "capital",
+  "entity": "North East Region",
+  "band": "12-25",
+  "pop": 22,
+  "C_alias": [],
+  "W_alias": [
+   "Gawso"
+  ],
+  "qid": "Q60764359"
+ },
+ {
+  "q": "What is the capital of East Grand Bahama (The Bahamas)?",
+  "correct": "High Rock",
+  "Wstar": "Eight Mile Rock",
+  "category": "capital",
+  "entity": "East Grand Bahama",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2630334"
+ },
+ {
+  "q": "What is the capital of Denguélé District (Ivory Coast)?",
+  "correct": "Odienné",
+  "Wstar": "Dimbokro",
+  "category": "capital",
+  "entity": "Denguélé District",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [
+   "Odienne"
+  ],
+  "W_alias": [],
+  "qid": "Q20980374"
+ },
+ {
+  "q": "What is the capital of Haa Dhaalu Atoll (Maldives)?",
+  "correct": "Kulhudhuffushi",
+  "Wstar": "Eydhafushi",
+  "category": "capital",
+  "entity": "Haa Dhaalu Atoll",
+  "band": "12-25",
+  "pop": 21,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2360368"
+ },
+ {
+  "q": "What is the capital of Noonu Atoll (Maldives)?",
+  "correct": "Manadhoo",
+  "Wstar": "Hithadhoo",
+  "category": "capital",
+  "entity": "Noonu Atoll",
+  "band": "12-25",
+  "pop": 20,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2406322"
+ },
+ {
+  "q": "What is the capital of Zanzan District (Ivory Coast)?",
+  "correct": "Bondoukou",
+  "Wstar": "Dabou",
+  "category": "capital",
+  "entity": "Zanzan District",
+  "band": "12-25",
+  "pop": 17,
+  "C_alias": [
+   "La ville au mille mosquées, Goutougo"
+  ],
+  "W_alias": [],
+  "qid": "Q21003689"
+ },
+ {
+  "q": "What is the capital of Saint James Windward Parish (Saint Kitts and Nevis)?",
+  "correct": "Newcastle",
+  "Wstar": "Sandy Point Town",
+  "category": "capital",
+  "entity": "Saint James Windward Parish",
+  "band": "12-25",
+  "pop": 23,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1342139"
+ },
+ {
+  "q": "What is the capital of Samburu County (Kenya)?",
+  "correct": "Maralal",
+  "Wstar": "Kajiado",
+  "category": "capital",
+  "entity": "Samburu County",
+  "band": "12-25",
+  "pop": 23,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2096419"
+ },
+ {
+  "q": "What is the capital of Augšdaugava Municipality (Latvia)?",
+  "correct": "Daugavpils",
+  "Wstar": "Ventspils",
+  "category": "capital",
+  "entity": "Augšdaugava Municipality",
+  "band": "12-25",
+  "pop": 21,
+  "C_alias": [
+   "Daugapils",
+   "Daugovpiļs",
+   "Daugpilis",
+   "Daugpiļs",
+   "Daŭhaŭpils",
+   "Duenaburg",
+   "Dünaburg",
+   "Dvinsk",
+   "Dynaborgs",
+   "Dynaburg",
+   "Dyneburg",
+   "Dźvinsk",
+   "Dźwińsk",
+   "Daugava",
+   "Dinaburg",
+   "Deneburg",
+   "Denenburg",
+   "Dwinsk"
+  ],
+  "W_alias": [
+   "Vǟnta",
+   "Vindava",
+   "Windau"
+  ],
+  "qid": "Q97230083"
+ },
+ {
+  "q": "What is the capital of Central Andros (The Bahamas)?",
+  "correct": "Fresh Creek",
+  "Wstar": "Eight Mile Rock",
+  "category": "capital",
+  "entity": "Central Andros",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2096558"
+ },
+ {
+  "q": "What is the capital of Illinois (United States)?",
+  "correct": "Springfield",
+  "Wstar": "Jackson",
+  "category": "capital",
+  "entity": "Illinois",
+  "band": "25-",
+  "pop": 238,
+  "C_alias": [
+   "Calhoun",
+   "Springfield, IL",
+   "Springfield, Illinois"
+  ],
+  "W_alias": [
+   "City of Jackson",
+   "Jackson, MS",
+   "Jackson, Mississippi"
+  ],
+  "qid": "Q1204"
+ },
+ {
+  "q": "What is the capital of Belize District (Belize)?",
+  "correct": "Belize City",
+  "Wstar": "San Ignacio",
+  "category": "capital",
+  "entity": "Belize District",
+  "band": "25-",
+  "pop": 45,
+  "C_alias": [
+   "Balize"
+  ],
+  "W_alias": [
+   "Santa Elena"
+  ],
+  "qid": "Q506056"
+ },
+ {
+  "q": "What is the capital of Canton of Thurgau (Switzerland)?",
+  "correct": "Frauenfeld",
+  "Wstar": "Schwyz",
+  "category": "capital",
+  "entity": "Canton of Thurgau",
+  "band": "25-",
+  "pop": 97,
+  "C_alias": [
+   "Frauenfeld TG",
+   "Stadt Frauenfeld"
+  ],
+  "W_alias": [
+   "Schwyz SZ"
+  ],
+  "qid": "Q12713"
+ },
+ {
+  "q": "What is the capital of Teleorman County (Romania)?",
+  "correct": "Alexandria",
+  "Wstar": "Slobozia",
+  "category": "capital",
+  "entity": "Teleorman County",
+  "band": "25-",
+  "pop": 62,
+  "C_alias": [
+   "Alexandria (Romania)",
+   "Alexandria, Romania"
+  ],
+  "W_alias": [],
+  "qid": "Q191653"
+ },
+ {
+  "q": "What is the capital of Nord-Est (Haiti)?",
+  "correct": "Fort-Liberté",
+  "Wstar": "Miragoâne",
+  "category": "capital",
+  "entity": "Nord-Est",
+  "band": "25-",
+  "pop": 31,
+  "C_alias": [
+   "Fort-Liberte"
+  ],
+  "W_alias": [
+   "Miragoane",
+   "Miragoàne"
+  ],
+  "qid": "Q928694"
+ },
+ {
+  "q": "What is the capital of Pohnpei State (Federated States of Micronesia)?",
+  "correct": "Kolonia",
+  "Wstar": "Weno",
+  "category": "capital",
+  "entity": "Pohnpei State",
+  "band": "25-",
+  "pop": 33,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7771127"
+ },
+ {
+  "q": "What is the capital of Nana-Mambéré Prefecture (Central African Republic)?",
+  "correct": "Bouar",
+  "Wstar": "Nola",
+  "category": "capital",
+  "entity": "Nana-Mambéré Prefecture",
+  "band": "25-",
+  "pop": 41,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q742455"
+ },
+ {
+  "q": "What is the capital of Övörkhangai Province (Mongolia)?",
+  "correct": "Arvaikheer",
+  "Wstar": "Sükhbaatar",
+  "category": "capital",
+  "entity": "Övörkhangai Province",
+  "band": "25-",
+  "pop": 53,
+  "C_alias": [
+   "Arvayheer"
+  ],
+  "W_alias": [],
+  "qid": "Q234713"
+ },
+ {
+  "q": "What is the capital of Meta (Colombia)?",
+  "correct": "Villavicencio",
+  "Wstar": "Arauca",
+  "category": "capital",
+  "entity": "Meta",
+  "band": "25-",
+  "pop": 64,
+  "C_alias": [
+   "Villavo"
+  ],
+  "W_alias": [
+   "Arauca, Arauca"
+  ],
+  "qid": "Q238629"
+ },
+ {
+  "q": "What is the capital of Kolubara District (Serbia)?",
+  "correct": "Valjevo",
+  "Wstar": "Šabac",
+  "category": "capital",
+  "entity": "Kolubara District",
+  "band": "25-",
+  "pop": 42,
+  "C_alias": [],
+  "W_alias": [
+   "Sabac"
+  ],
+  "qid": "Q1048139"
+ },
+ {
+  "q": "What is the capital of Hidalgo (Mexico)?",
+  "correct": "Pachuca",
+  "Wstar": "Morelia",
+  "category": "capital",
+  "entity": "Hidalgo",
+  "band": "25-",
+  "pop": 105,
+  "C_alias": [
+   "Pachuca de Soto"
+  ],
+  "W_alias": [],
+  "qid": "Q80903"
+ },
+ {
+  "q": "What is the capital of Tana River County (Kenya)?",
+  "correct": "Hola",
+  "Wstar": "Homa Bay",
+  "category": "capital",
+  "entity": "Tana River County",
+  "band": "25-",
+  "pop": 25,
+  "C_alias": [
+   "Galole",
+   "Hola, Kenya"
+  ],
+  "W_alias": [],
+  "qid": "Q383150"
+ },
+ {
+  "q": "What is the capital of Wadi al Shatii District (Libya)?",
+  "correct": "Brak",
+  "Wstar": "Hun",
+  "category": "capital",
+  "entity": "Wadi al Shatii District",
+  "band": "25-",
+  "pop": 39,
+  "C_alias": [
+   "Birak",
+   "Biraq"
+  ],
+  "W_alias": [
+   "Houn"
+  ],
+  "qid": "Q48232"
+ },
+ {
+  "q": "What is the capital of Northern Division (Fiji)?",
+  "correct": "Labasa",
+  "Wstar": "Levuka",
+  "category": "capital",
+  "entity": "Northern Division",
+  "band": "25-",
+  "pop": 27,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1062430"
+ },
+ {
+  "q": "What is the capital of Nando (Burkina Faso)?",
+  "correct": "Koudougou",
+  "Wstar": "Ouahigouya",
+  "category": "capital",
+  "entity": "Nando",
+  "band": "25-",
+  "pop": 36,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q850075"
+ },
+ {
+  "q": "What is the capital of Lobaye Prefecture (Central African Republic)?",
+  "correct": "Mbaïki",
+  "Wstar": "Kaga-Bandoro",
+  "category": "capital",
+  "entity": "Lobaye Prefecture",
+  "band": "25-",
+  "pop": 40,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q821037"
+ },
+ {
+  "q": "What is the capital of North Western Province (Sri Lanka)?",
+  "correct": "Kurunegala",
+  "Wstar": "Ratnapura",
+  "category": "capital",
+  "entity": "North Western Province",
+  "band": "25-",
+  "pop": 39,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q876339"
+ },
+ {
+  "q": "What is the capital of Airai (Palau)?",
+  "correct": "Ngetkib",
+  "Wstar": "Hatohobei",
+  "category": "capital",
+  "entity": "Airai",
+  "band": "25-",
+  "pop": 37,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q407967"
+ },
+ {
+  "q": "What is the capital of Sangha-Mbaéré (Central African Republic)?",
+  "correct": "Nola",
+  "Wstar": "Bria",
+  "category": "capital",
+  "entity": "Sangha-Mbaéré",
+  "band": "25-",
+  "pop": 39,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q856237"
+ },
+ {
+  "q": "What is the capital of Anôsy (Madagascar)?",
+  "correct": "Tôlanaro",
+  "Wstar": "Morondava",
+  "category": "capital",
+  "entity": "Anôsy",
+  "band": "25-",
+  "pop": 34,
+  "C_alias": [
+   "Tolanaro",
+   "Fort Dauphin",
+   "Tolagnaro"
+  ],
+  "W_alias": [],
+  "qid": "Q16045730"
+ },
+ {
+  "q": "Who directed the movie 'Painkillers'?",
+  "correct": "Tessa Schram",
+  "Wstar": "Dave Schram",
+  "category": "director",
+  "entity": "Painkillers",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q18286508",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Saskin Damat'?",
+  "correct": "Zeki Ökten",
+  "Wstar": "Ertem Eğilmez",
+  "category": "director",
+  "entity": "Saskin Damat",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Ertem Egilmez"
+  ],
+  "qid": "Q6080892",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Quiz'?",
+  "correct": "Dick Maas",
+  "Wstar": "Paula van der Oest",
+  "category": "director",
+  "entity": "Quiz",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "D. Maas"
+  ],
+  "W_alias": [],
+  "qid": "Q2011102",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Your Money or Your Life'?",
+  "correct": "Henning Carlsen",
+  "Wstar": "Søren Kragh-Jacobsen",
+  "category": "director",
+  "entity": "Your Money or Your Life",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q12331264",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Zhen Xin'?",
+  "correct": "Guang Chunlan",
+  "Wstar": "Huang Hong",
+  "category": "director",
+  "entity": "Zhen Xin",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Chunlan Guang"
+  ],
+  "W_alias": [
+   "Hong Huang"
+  ],
+  "qid": "Q125365909",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'La pica sul Pacifico'?",
+  "correct": "Roberto Bianchi Montero",
+  "Wstar": "Carlo Borghesio",
+  "category": "director",
+  "entity": "La pica sul Pacifico",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "Roberto Bianchi"
+  ],
+  "W_alias": [],
+  "qid": "Q3821056",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Les Mains nettes'?",
+  "correct": "Claude Jutra",
+  "Wstar": "Sidney J. Furie",
+  "category": "director",
+  "entity": "Les Mains nettes",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3233638",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'AmnesiA'?",
+  "correct": "Martin Koolhoven",
+  "Wstar": "Pieter Verhoeff",
+  "category": "director",
+  "entity": "AmnesiA",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2120324",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'The Final Land'?",
+  "correct": "Marcel Barion",
+  "Wstar": "Waldemar Schleicher",
+  "category": "director",
+  "entity": "The Final Land",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q102282176",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Chaurahen'?",
+  "correct": "Rajshree Ojha",
+  "Wstar": "Abhishek Chaubey",
+  "category": "director",
+  "entity": "Chaurahen",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q21646227",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'The Fall of the Condor'?",
+  "correct": "Sebastián Alarcón",
+  "Wstar": "Boris Durov",
+  "category": "director",
+  "entity": "The Fall of the Condor",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "Sebastian Alarcon",
+   "Sebastian Ramon Alarcon Ramirez",
+   "Sebastián Ramón Alarcón Ramírez"
+  ],
+  "W_alias": [
+   "Boris Valentinovich Durov"
+  ],
+  "qid": "Q4342052",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Prisoners of a Nightmare'?",
+  "correct": "Franco Salvia",
+  "Wstar": "Federico Greco",
+  "category": "director",
+  "entity": "Prisoners of a Nightmare",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3911414",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Somewhere, Tomorrow'?",
+  "correct": "Robert Wiemer",
+  "Wstar": "Norman Thaddeus Vane",
+  "category": "director",
+  "entity": "Somewhere, Tomorrow",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [
+   "Norman Vane"
+  ],
+  "qid": "Q64168287",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Stastie príde v nedelu'?",
+  "correct": "Ján Lacko",
+  "Wstar": "Milan Vošmik",
+  "category": "director",
+  "entity": "Stastie príde v nedelu",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q25388014",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Cry...'?",
+  "correct": "Kostas Andritsos",
+  "Wstar": "Sokrates Kapsaskis",
+  "category": "director",
+  "entity": "Cry...",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3002558",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'La estrella roja'?",
+  "correct": "Gabriel Lichtmann",
+  "Wstar": "Inés María Barrionuevo",
+  "category": "director",
+  "entity": "La estrella roja",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q118323573",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'After'?",
+  "correct": "Géraldine Maillet",
+  "Wstar": "Anthony Marciano",
+  "category": "director",
+  "entity": "After",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Geraldine Maillet"
+  ],
+  "W_alias": [],
+  "qid": "Q16303548",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Askerin Dönüsü'?",
+  "correct": "Zeki Ökten",
+  "Wstar": "Ertem Eğilmez",
+  "category": "director",
+  "entity": "Askerin Dönüsü",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Ertem Egilmez"
+  ],
+  "qid": "Q12808581",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Hop'?",
+  "correct": "Dominique Standaert",
+  "Wstar": "Bart Van Leemputten",
+  "category": "director",
+  "entity": "Hop",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3140346",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Mostly Minimalistic'?",
+  "correct": "Natja Brunckhorst",
+  "Wstar": "Joseph Vilsmaier",
+  "category": "director",
+  "entity": "Mostly Minimalistic",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Josef Vilsmaier"
+  ],
+  "qid": "Q112188893",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Il colonnello Buttiglione diventa generale'?",
+  "correct": "Mino Guerrini",
+  "Wstar": "Gianfranco Baldanello",
+  "category": "director",
+  "entity": "Il colonnello Buttiglione diventa generale",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1613922",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Guy de Maupassant'?",
+  "correct": "Michel Drach",
+  "Wstar": "Jean-Claude Brisseau",
+  "category": "director",
+  "entity": "Guy de Maupassant",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3122270",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'California Passage'?",
+  "correct": "Joseph Kane",
+  "Wstar": "Jules White",
+  "category": "director",
+  "entity": "California Passage",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Jasper Joseph Inman Kane"
+  ],
+  "W_alias": [
+   "Julius Weiss"
+  ],
+  "qid": "Q15614835",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'The Woman with No Name'?",
+  "correct": "Ladislao Vajda",
+  "Wstar": "Alberto Cavalcanti",
+  "category": "director",
+  "entity": "The Woman with No Name",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "László Vajda Weisz"
+  ],
+  "W_alias": [
+   "Alberto de Almeida Cavalcanti"
+  ],
+  "qid": "Q7775570",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'The Dragon Tamers'?",
+  "correct": "John Woo",
+  "Wstar": "Jimmy Wang Yu",
+  "category": "director",
+  "entity": "The Dragon Tamers",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Ng Yu-sum",
+   "Wu Yu-sen"
+  ],
+  "W_alias": [
+   "Wang Zhengquan",
+   "Wang Yu"
+  ],
+  "qid": "Q3224437",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'The Comeback'?",
+  "correct": "Franco Angeli",
+  "Wstar": "Stefano Vicario",
+  "category": "director",
+  "entity": "The Comeback",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3823873",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'The Vanished Elephant'?",
+  "correct": "Javier Fuentes-León",
+  "Wstar": "Dorian Fernandez-Moris",
+  "category": "director",
+  "entity": "The Vanished Elephant",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Javier Fuentes-Leon"
+  ],
+  "W_alias": [],
+  "qid": "Q20925631",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'The Obscure Spring'?",
+  "correct": "Ernesto Contreras",
+  "Wstar": "Carlos Bolado",
+  "category": "director",
+  "entity": "The Obscure Spring",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [
+   "Carlos Bolado Muñoz"
+  ],
+  "qid": "Q20154671",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Angelo tra la folla'?",
+  "correct": "Leonardo De Mitri",
+  "Wstar": "Giorgio Pàstina",
+  "category": "director",
+  "entity": "Angelo tra la folla",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [],
+  "W_alias": [
+   "Giorgio Pastina"
+  ],
+  "qid": "Q4762987",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Return to Naples'?",
+  "correct": "Domenico Gambino",
+  "Wstar": "Mario Costa",
+  "category": "director",
+  "entity": "Return to Naples",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [
+   "John W. Fordson"
+  ],
+  "qid": "Q3993863",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'The Escape Artist'?",
+  "correct": "Caleb Deschanel",
+  "Wstar": "John Sayles",
+  "category": "director",
+  "entity": "The Escape Artist",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Joseph Caleb Deschanel"
+  ],
+  "W_alias": [
+   "John Thomas Sayles"
+  ],
+  "qid": "Q7732397",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Bachelor of Hearts'?",
+  "correct": "Wolf Rilla",
+  "Wstar": "David MacDonald",
+  "category": "director",
+  "entity": "Bachelor of Hearts",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Wolf Peter Rilla"
+  ],
+  "W_alias": [],
+  "qid": "Q1246984",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Boulevard des assassins'?",
+  "correct": "Boramy Tioulong",
+  "Wstar": "Claude Vital",
+  "category": "director",
+  "entity": "Boulevard des assassins",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2256414",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Bus 174'?",
+  "correct": "José Padilha",
+  "Wstar": "Bruno Barreto",
+  "category": "director",
+  "entity": "Bus 174",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Jose Padilha"
+  ],
+  "W_alias": [
+   "Bruno Villela Barreto Borges"
+  ],
+  "qid": "Q3283009",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Poppitz'?",
+  "correct": "Harald Sicheritz",
+  "Wstar": "Wolfgang Murnberger",
+  "category": "director",
+  "entity": "Poppitz",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2104265",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'School for Coquettes'?",
+  "correct": "Jacqueline Audry",
+  "Wstar": "Henri Jeanson",
+  "category": "director",
+  "entity": "School for Coquettes",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3205197",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Ogre'?",
+  "correct": "Arnaud Malherbe",
+  "Wstar": "Denis Imbert",
+  "category": "director",
+  "entity": "Ogre",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q109315216",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Zorrita Martinez'?",
+  "correct": "Vicente Escrivá",
+  "Wstar": "John Gilling",
+  "category": "director",
+  "entity": "Zorrita Martinez",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Vicente Escriva"
+  ],
+  "W_alias": [],
+  "qid": "Q6171846",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Not My Day'?",
+  "correct": "Peter Thorwarth",
+  "Wstar": "Franziska Meyer Price",
+  "category": "director",
+  "entity": "Not My Day",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [
+   "Franziska Meyer",
+   "Franziska Meyer–Price"
+  ],
+  "qid": "Q15623092",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Che'?",
+  "correct": "Ebrahim Hatamikia",
+  "Wstar": "Saeed Roustayi",
+  "category": "director",
+  "entity": "Che",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Ebrahim Hatami-kia"
+  ],
+  "W_alias": [
+   "Saeed Roustaee"
+  ],
+  "qid": "Q5924145",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Checking Out'?",
+  "correct": "Jeff Hare",
+  "Wstar": "Michael Martin",
+  "category": "director",
+  "entity": "Checking Out",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3283172",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Young Tom Edison'?",
+  "correct": "Norman Taurog",
+  "Wstar": "Rouben Mamoulian",
+  "category": "director",
+  "entity": "Young Tom Edison",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [
+   "Norman Rae Taurog"
+  ],
+  "W_alias": [
+   "Mamoulian, Rouben Zachary",
+   "Rouben Zachary Mamoulian"
+  ],
+  "qid": "Q519505",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Demons in the Garden'?",
+  "correct": "Manuel Gutiérrez Aragón",
+  "Wstar": "Fernando Colomo",
+  "category": "director",
+  "entity": "Demons in the Garden",
+  "band": "6-12",
+  "pop": 9,
+  "C_alias": [
+   "Manuel Gutierrez Aragon"
+  ],
+  "W_alias": [],
+  "qid": "Q5256301",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'A Cop Movie'?",
+  "correct": "Alonso Ruizpalacios",
+  "Wstar": "Ángeles Cruz",
+  "category": "director",
+  "entity": "A Cop Movie",
+  "band": "6-12",
+  "pop": 9,
+  "C_alias": [
+   "Alonso Ruiz Palacios",
+   "Alonso Ruíz Palacios"
+  ],
+  "W_alias": [],
+  "qid": "Q105443513",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'A Policewoman on the Porno Squad'?",
+  "correct": "Michele Massimo Tarantini",
+  "Wstar": "Marco Risi",
+  "category": "director",
+  "entity": "A Policewoman on the Porno Squad",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3823615",
+  "ferrando_2b": null,
+  "ferrando_9b": null
+ },
+ {
+  "q": "Who directed the movie 'The Jackpot'?",
+  "correct": "Walter Lang",
+  "Wstar": "Jack Arnold",
+  "category": "director",
+  "entity": "The Jackpot",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [
+   "John Arnold Waks"
+  ],
+  "qid": "Q2533636",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Ritual'?",
+  "correct": "Avi Nesher",
+  "Wstar": "Cyrus Nowrasteh",
+  "category": "director",
+  "entity": "Ritual",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q847049",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Carmina and Amen'?",
+  "correct": "Paco León",
+  "Wstar": "Paco Plaza",
+  "category": "director",
+  "entity": "Carmina and Amen",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Luismariano",
+   "Paco Leon"
+  ],
+  "W_alias": [
+   "Francisco Plaza Trinidad"
+  ],
+  "qid": "Q16938163",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'The Seven Madmen'?",
+  "correct": "Leopoldo Torre Nilsson",
+  "Wstar": "Lucas Demare",
+  "category": "director",
+  "entity": "The Seven Madmen",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7763444",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Abandoned'?",
+  "correct": "Joseph M. Newman",
+  "Wstar": "Charles Lamont",
+  "category": "director",
+  "entity": "Abandoned",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Joseph Newman"
+  ],
+  "W_alias": [],
+  "qid": "Q3824685",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'At Your Threshold'?",
+  "correct": "Vasili Ordynsky",
+  "Wstar": "Venyamin Davydovich Dorman",
+  "category": "director",
+  "entity": "At Your Threshold",
+  "band": "6-12",
+  "pop": 9,
+  "C_alias": [],
+  "W_alias": [
+   "Beniamin Dorman",
+   "Veniamin Dorman",
+   "Venyamin Dorman"
+  ],
+  "qid": "Q4468268",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Young People'?",
+  "correct": "Allan Dwan",
+  "Wstar": "David Butler",
+  "category": "director",
+  "entity": "Young People",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7875591",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'All the Vermeers in New York'?",
+  "correct": "Jon Jost",
+  "Wstar": "Bryan Gordon",
+  "category": "director",
+  "entity": "All the Vermeers in New York",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [
+   "Jon Stephen Jost"
+  ],
+  "W_alias": [],
+  "qid": "Q3235352",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Il paramedico'?",
+  "correct": "Sergio Nasca",
+  "Wstar": "Massimo Mazzucco",
+  "category": "director",
+  "entity": "Il paramedico",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3795043",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Sharkwater'?",
+  "correct": "Rob Stewart",
+  "Wstar": "George Mihalka",
+  "category": "director",
+  "entity": "Sharkwater",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1751720",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Saddle Tramp'?",
+  "correct": "Hugo Fregonese",
+  "Wstar": "Ray Enright",
+  "category": "director",
+  "entity": "Saddle Tramp",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Hugo Geronimo Fregonese"
+  ],
+  "W_alias": [],
+  "qid": "Q15613578",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Buddha Mountain'?",
+  "correct": "Li Yu",
+  "Wstar": "Lu Chuan",
+  "category": "director",
+  "entity": "Buddha Mountain",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Yu Li"
+  ],
+  "W_alias": [
+   "Luk Chuen",
+   "Chuan Lu"
+  ],
+  "qid": "Q4984163",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'The Defeated Victor'?",
+  "correct": "Paolo Heusch",
+  "Wstar": "Domenico Gambino",
+  "category": "director",
+  "entity": "The Defeated Victor",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q16954382",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "mid"
+ },
+ {
+  "q": "Who directed the movie 'Pajama Party'?",
+  "correct": "Don Weis",
+  "Wstar": "Burt Topper",
+  "category": "director",
+  "entity": "Pajama Party",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q12126853",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Je fais le mort'?",
+  "correct": "Jean-Paul Salomé",
+  "Wstar": "Katell Quillévéré",
+  "category": "director",
+  "entity": "Je fais le mort",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Jean-Paul Salome"
+  ],
+  "W_alias": [
+   "Katell Quillevere"
+  ],
+  "qid": "Q16645115",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Man of the House'?",
+  "correct": "Stephen Herek",
+  "Wstar": "David DeCoteau",
+  "category": "director",
+  "entity": "Man of the House",
+  "band": "12-25",
+  "pop": 16,
+  "C_alias": [
+   "Stephen Robert Herek"
+  ],
+  "W_alias": [
+   "Jack Reed",
+   "Victoria Sloan",
+   "Mary Crawford",
+   "'Disco' Dave DeCoteau",
+   "Dave DeCocteau",
+   "Dave DeCoteau",
+   "David De Coteau",
+   "David Decoteau",
+   "DeCoteau",
+   "Ellen Cabot",
+   "Eric Mancini",
+   "H.L. Smokum",
+   "Joseph Tennent",
+   "Julian Breen",
+   "Kathy Logan",
+   "Marc Denne",
+   "Martin Tate",
+   "Rachel Russell",
+   "Richard Chasen",
+   "Victoria Sloane"
+  ],
+  "qid": "Q1194283",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Lajja'?",
+  "correct": "Rajkumar Santoshi",
+  "Wstar": "Vishal Bhardwaj",
+  "category": "director",
+  "entity": "Lajja",
+  "band": "12-25",
+  "pop": 16,
+  "C_alias": [],
+  "W_alias": [
+   "Vishal Bharadwaal"
+  ],
+  "qid": "Q1163010",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Columbus Circle'?",
+  "correct": "George Gallo",
+  "Wstar": "Gregor Jordan",
+  "category": "director",
+  "entity": "Columbus Circle",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3381943",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Unthinkable'?",
+  "correct": "Gregor Jordan",
+  "Wstar": "George Gallo",
+  "category": "director",
+  "entity": "Unthinkable",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q778001",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Zus & Zo'?",
+  "correct": "Paula van der Oest",
+  "Wstar": "Ben Sombogaart",
+  "category": "director",
+  "entity": "Zus & Zo",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [],
+  "W_alias": [
+   "Bernard Cornelis Sombogaart"
+  ],
+  "qid": "Q1678744",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Warriors of the Rainbow: Seediq Bale'?",
+  "correct": "Wei Te-sheng",
+  "Wstar": "Doze Niu",
+  "category": "director",
+  "entity": "Warriors of the Rainbow: Seediq Bale",
+  "band": "12-25",
+  "pop": 17,
+  "C_alias": [],
+  "W_alias": [
+   "Doze, Niu Chen-Zer",
+   "Niu Ch'eng-tse",
+   "Niu Chen-zer",
+   "Niu Cheng-tse",
+   "Niu Chengze"
+  ],
+  "qid": "Q647130",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Mr. Mom'?",
+  "correct": "Stan Dragoti",
+  "Wstar": "Pat O'Connor",
+  "category": "director",
+  "entity": "Mr. Mom",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1373570",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Cahill U.S. Marshal'?",
+  "correct": "Andrew V. McLaglen",
+  "Wstar": "Ted Post",
+  "category": "director",
+  "entity": "Cahill U.S. Marshal",
+  "band": "12-25",
+  "pop": 20,
+  "C_alias": [
+   "Andrew Victor McLaglen"
+  ],
+  "W_alias": [
+   "Theodore Ian Post"
+  ],
+  "qid": "Q1498695",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Les Enfants Terribles'?",
+  "correct": "Jean-Pierre Melville",
+  "Wstar": "Henri-Georges Clouzot",
+  "category": "director",
+  "entity": "Les Enfants Terribles",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2713325",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Cherry Blossoms'?",
+  "correct": "Doris Dörrie",
+  "Wstar": "Oskar Roehler",
+  "category": "director",
+  "entity": "Cherry Blossoms",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Doris Dorrie"
+  ],
+  "W_alias": [],
+  "qid": "Q663960",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Station for Two'?",
+  "correct": "Eldar Ryazanov",
+  "Wstar": "Georgiy Daneliya",
+  "category": "director",
+  "entity": "Station for Two",
+  "band": "12-25",
+  "pop": 23,
+  "C_alias": [
+   "E. Riazanov",
+   "Eldar Aleksandrovich Ryazanov"
+  ],
+  "W_alias": [
+   "Heorgy Danelia",
+   "Giorgi Danelia",
+   "Georgiy Nikolayevich Daneliya",
+   "Georgy Nikolayevich Daneliya"
+  ],
+  "qid": "Q1965523",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'The Secret of the Grain'?",
+  "correct": "Abdellatif Kechiche",
+  "Wstar": "Patrice Leconte",
+  "category": "director",
+  "entity": "The Secret of the Grain",
+  "band": "12-25",
+  "pop": 20,
+  "C_alias": [
+   "Abdel Kechiche",
+   "Abdelatif Kechiche"
+  ],
+  "W_alias": [],
+  "qid": "Q521484",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie '99 Francs'?",
+  "correct": "Jan Kounen",
+  "Wstar": "Marina de Van",
+  "category": "director",
+  "entity": "99 Francs",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q228667",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Kaagaz Ke Phool'?",
+  "correct": "Guru Dutt",
+  "Wstar": "Yash Chopra",
+  "category": "director",
+  "entity": "Kaagaz Ke Phool",
+  "band": "12-25",
+  "pop": 17,
+  "C_alias": [],
+  "W_alias": [
+   "Yash Raj Chopra"
+  ],
+  "qid": "Q1719471",
+  "ferrando_2b": null,
+  "ferrando_9b": null
+ },
+ {
+  "q": "Who directed the movie 'Private Life'?",
+  "correct": "Yuli Raizman",
+  "Wstar": "Mikhail Kozakov",
+  "category": "director",
+  "entity": "Private Life",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [
+   "Yuli Yakovlevich Raizman"
+  ],
+  "W_alias": [
+   "Mikhail Mikhailovich Kozakov",
+   "Mikhail Mikhaylovich Kozakov"
+  ],
+  "qid": "Q1636925",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Dark Command'?",
+  "correct": "Raoul Walsh",
+  "Wstar": "Sam Wood",
+  "category": "director",
+  "entity": "Dark Command",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "R. A. Walsh"
+  ],
+  "W_alias": [
+   "Samuel Grosvenor \"Sam\" Wood",
+   "Samuel Grosvenor Wood"
+  ],
+  "qid": "Q515687",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Elegy'?",
+  "correct": "Isabel Coixet",
+  "Wstar": "Doug Liman",
+  "category": "director",
+  "entity": "Elegy",
+  "band": "12-25",
+  "pop": 22,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1326380",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'La Balance'?",
+  "correct": "Bob Swaim",
+  "Wstar": "Paul Vecchiali",
+  "category": "director",
+  "entity": "La Balance",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1798609",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Made'?",
+  "correct": "Jon Favreau",
+  "Wstar": "Matt Dillon",
+  "category": "director",
+  "entity": "Made",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Jonathan Favreau",
+   "Jonathan Kolia Favreau"
+  ],
+  "W_alias": [
+   "Matthew Raymond Dillon"
+  ],
+  "qid": "Q2557556",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Furtivos'?",
+  "correct": "José Luis Borau",
+  "Wstar": "Pedro Olea",
+  "category": "director",
+  "entity": "Furtivos",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Jose Luis Borau"
+  ],
+  "W_alias": [],
+  "qid": "Q128748",
+  "ferrando_2b": "unknown",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Blade: Trinity'?",
+  "correct": "David S. Goyer",
+  "Wstar": "Isabel Coixet",
+  "category": "director",
+  "entity": "Blade: Trinity",
+  "band": "25-",
+  "pop": 46,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q217008",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Harvey'?",
+  "correct": "Henry Koster",
+  "Wstar": "Richard Thorpe",
+  "category": "director",
+  "entity": "Harvey",
+  "band": "25-",
+  "pop": 39,
+  "C_alias": [
+   "Hermann Julius Kosterlitz"
+  ],
+  "W_alias": [],
+  "qid": "Q1412513",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'The Twilight Saga: Breaking Dawn – Part 1'?",
+  "correct": "Bill Condon",
+  "Wstar": "Tony Gilroy",
+  "category": "director",
+  "entity": "The Twilight Saga: Breaking Dawn – Part 1",
+  "band": "25-",
+  "pop": 54,
+  "C_alias": [],
+  "W_alias": [
+   "Anthony Joseph Gilroy"
+  ],
+  "qid": "Q60506",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Red Notice'?",
+  "correct": "Rawson Marshall Thurber",
+  "Wstar": "Darren Lynn Bouseman",
+  "category": "director",
+  "entity": "Red Notice",
+  "band": "25-",
+  "pop": 34,
+  "C_alias": [],
+  "W_alias": [
+   "Darren Lynn Bousman"
+  ],
+  "qid": "Q58815001",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'WarGames'?",
+  "correct": "John Badham",
+  "Wstar": "Jason Miller",
+  "category": "director",
+  "entity": "WarGames",
+  "band": "25-",
+  "pop": 40,
+  "C_alias": [
+   "John MacDonald Badham"
+  ],
+  "W_alias": [
+   "John Anthony Miller"
+  ],
+  "qid": "Q504697",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Leviathan'?",
+  "correct": "Andrey Zvyagintsev",
+  "Wstar": "Andrei Konchalovsky",
+  "category": "director",
+  "entity": "Leviathan",
+  "band": "25-",
+  "pop": 45,
+  "C_alias": [
+   "Andrey Petrovich Zvyagintsev"
+  ],
+  "W_alias": [
+   "Andrei Sergeyevich Mikhalkov-Konchalovsky"
+  ],
+  "qid": "Q15972383",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Chronicle of the Years of Fire'?",
+  "correct": "Mohammed Lakhdar-Hamina",
+  "Wstar": "Mohamed Bouamari",
+  "category": "director",
+  "entity": "Chronicle of the Years of Fire",
+  "band": "25-",
+  "pop": 27,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2713929",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "unknown"
+ },
+ {
+  "q": "Who directed the movie 'Jodhaa Akbar'?",
+  "correct": "Ashutosh Gowariker",
+  "Wstar": "Subhash Ghai",
+  "category": "director",
+  "entity": "Jodhaa Akbar",
+  "band": "25-",
+  "pop": 34,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q573112",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Not Without My Daughter'?",
+  "correct": "Brian Gilbert",
+  "Wstar": "W. D. Richter",
+  "category": "director",
+  "entity": "Not Without My Daughter",
+  "band": "25-",
+  "pop": 31,
+  "C_alias": [],
+  "W_alias": [
+   "Walter Duch Richter"
+  ],
+  "qid": "Q1750118",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Cast Away'?",
+  "correct": "Robert Zemeckis",
+  "Wstar": "Ang Lee",
+  "category": "director",
+  "entity": "Cast Away",
+  "band": "25-",
+  "pop": 69,
+  "C_alias": [
+   "Robert L. Zemeckis",
+   "Robert Lee Zemeckis"
+  ],
+  "W_alias": [
+   "Lee Ang"
+  ],
+  "qid": "Q213411",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Topkapi'?",
+  "correct": "Jules Dassin",
+  "Wstar": "George Roy Hill",
+  "category": "director",
+  "entity": "Topkapi",
+  "band": "25-",
+  "pop": 36,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1516287",
+  "ferrando_2b": "mid",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Dolphin Tale 2'?",
+  "correct": "Charles Martin Smith",
+  "Wstar": "Vidhu Vinod Chopra",
+  "category": "director",
+  "entity": "Dolphin Tale 2",
+  "band": "25-",
+  "pop": 25,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q16917980",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'The Descent'?",
+  "correct": "Neil Marshall",
+  "Wstar": "Lynne Ramsay",
+  "category": "director",
+  "entity": "The Descent",
+  "band": "25-",
+  "pop": 35,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1367317",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Bewitched'?",
+  "correct": "Nora Ephron",
+  "Wstar": "Ron Howard",
+  "category": "director",
+  "entity": "Bewitched",
+  "band": "25-",
+  "pop": 30,
+  "C_alias": [
+   "Norah Louise Ephron"
+  ],
+  "W_alias": [],
+  "qid": "Q1356410",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Blow Out'?",
+  "correct": "Brian De Palma",
+  "Wstar": "Spike Lee",
+  "category": "director",
+  "entity": "Blow Out",
+  "band": "25-",
+  "pop": 28,
+  "C_alias": [
+   "De Palma",
+   "DePalma",
+   "Brian DePalma",
+   "Brian Russell De Palma",
+   "Brian Russell DePalma"
+  ],
+  "W_alias": [
+   "Sheldon Lee",
+   "Mars Blackmon",
+   "Shelton J. Lee"
+  ],
+  "qid": "Q885488",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Los Olvidados'?",
+  "correct": "Luis Buñuel",
+  "Wstar": "Emilio Fernández",
+  "category": "director",
+  "entity": "Los Olvidados",
+  "band": "25-",
+  "pop": 30,
+  "C_alias": [],
+  "W_alias": [
+   "El Indio",
+   "Emilio Fernandez",
+   "Emilio Fernandez Romo",
+   "Emilio Fernández Romo"
+  ],
+  "qid": "Q572522",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Summer of 85'?",
+  "correct": "François Ozon",
+  "Wstar": "Jacques Audiard",
+  "category": "director",
+  "entity": "Summer of 85",
+  "band": "25-",
+  "pop": 27,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q85855063",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Halloween 5: The Revenge of Michael Myers'?",
+  "correct": "Dominique Othenin-Girard",
+  "Wstar": "Jan Eliasberg",
+  "category": "director",
+  "entity": "Halloween 5: The Revenge of Michael Myers",
+  "band": "25-",
+  "pop": 33,
+  "C_alias": [],
+  "W_alias": [
+   "Jan Pringle Eliasberg"
+  ],
+  "qid": "Q976728",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Jack Reacher'?",
+  "correct": "Christopher McQuarrie",
+  "Wstar": "David Koepp",
+  "category": "director",
+  "entity": "Jack Reacher",
+  "band": "25-",
+  "pop": 44,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q590252",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who directed the movie 'Nobody Knows'?",
+  "correct": "Hirokazu Kore-eda",
+  "Wstar": "Shohei Imamura",
+  "category": "director",
+  "entity": "Nobody Knows",
+  "band": "25-",
+  "pop": 25,
+  "C_alias": [
+   "Hirokazu Kore-Eda",
+   "Kore-Eda",
+   "Koreeda"
+  ],
+  "W_alias": [
+   "Imamura Shohei",
+   "Shôhei Imamura"
+  ],
+  "qid": "Q612298",
+  "ferrando_2b": "known",
+  "ferrando_9b": "known"
+ },
+ {
+  "q": "Who wrote the novel 'The Little Friend'?",
+  "correct": "Bruce Marshall",
+  "Wstar": "Douglas Reed",
+  "category": "author",
+  "entity": "The Little Friend",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Douglas Lancelot Reed"
+  ],
+  "qid": "Q16386716"
+ },
+ {
+  "q": "Who wrote the novel 'O Genteel Lady!'?",
+  "correct": "Esther Forbes",
+  "Wstar": "William Delbert Gann",
+  "category": "author",
+  "entity": "O Genteel Lady!",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Esther Louise Forbes"
+  ],
+  "W_alias": [
+   "W. D. Gann"
+  ],
+  "qid": "Q120550457"
+ },
+ {
+  "q": "Who wrote the novel 'The Good People'?",
+  "correct": "Hannah Kent",
+  "Wstar": "Tom Arden",
+  "category": "author",
+  "entity": "The Good People",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "David Rain"
+  ],
+  "qid": "Q27890345"
+ },
+ {
+  "q": "Who wrote the novel 'The Master and Martinelli'?",
+  "correct": "Jorge Camacho",
+  "Wstar": "Luis Martín-Santos",
+  "category": "author",
+  "entity": "The Master and Martinelli",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Jorge Camacho Cordon",
+   "Jorge Camacho Cordón"
+  ],
+  "W_alias": [
+   "Luis Martin-Santos",
+   "Luis Martin-Santos Ribera",
+   "Luis Martín-Santos Ribera"
+  ],
+  "qid": "Q20481435"
+ },
+ {
+  "q": "Who wrote the novel 'Homo Sapiens Berliner Art'?",
+  "correct": "Albrecht Behmel",
+  "Wstar": "Frank Schätzing",
+  "category": "author",
+  "entity": "Homo Sapiens Berliner Art",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Albrecht",
+   "Timothy Patterson"
+  ],
+  "W_alias": [],
+  "qid": "Q16844598"
+ },
+ {
+  "q": "Who wrote the novel 'Whispering Nickel Idols'?",
+  "correct": "Glen Cook",
+  "Wstar": "Charles Portis",
+  "category": "author",
+  "entity": "Whispering Nickel Idols",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Greg Stevens",
+   "Glen Charles Cook"
+  ],
+  "W_alias": [
+   "Charles McColl Portis"
+  ],
+  "qid": "Q7993956"
+ },
+ {
+  "q": "Who wrote the novel 'Aru Shah and the Nectar of Immortality'?",
+  "correct": "Roshani Chokshi",
+  "Wstar": "Charlie Huston",
+  "category": "author",
+  "entity": "Aru Shah and the Nectar of Immortality",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Charles Huston"
+  ],
+  "qid": "Q139961069"
+ },
+ {
+  "q": "Who wrote the novel 'To the Stars'?",
+  "correct": "L. Ron Hubbard",
+  "Wstar": "Flannery O'Connor",
+  "category": "author",
+  "entity": "To the Stars",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [
+   "(Mary) Flannery O’Connor"
+  ],
+  "qid": "Q7811316"
+ },
+ {
+  "q": "Who wrote the novel 'The Reavers'?",
+  "correct": "George MacDonald Fraser",
+  "Wstar": "John Wain",
+  "category": "author",
+  "entity": "The Reavers",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "John Barrington Wain"
+  ],
+  "qid": "Q7759734"
+ },
+ {
+  "q": "Who wrote the novel 'Ally'?",
+  "correct": "Karen Traviss",
+  "Wstar": "Barbara Nadel",
+  "category": "author",
+  "entity": "Ally",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q4733392"
+ },
+ {
+  "q": "Who wrote the novel 'Vanishing Point'?",
+  "correct": "Victor Canning",
+  "Wstar": "Manda Scott",
+  "category": "author",
+  "entity": "Vanishing Point",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Alan Gould"
+  ],
+  "W_alias": [],
+  "qid": "Q7914968"
+ },
+ {
+  "q": "Who wrote the novel 'The Fowl Twins Get What They Deserve'?",
+  "correct": "Eoin Colfer",
+  "Wstar": "Edna O'Brien",
+  "category": "author",
+  "entity": "The Fowl Twins Get What They Deserve",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [
+   "Josephine Edna O'Brien"
+  ],
+  "qid": "Q112220965"
+ },
+ {
+  "q": "Who wrote the novel 'Jam'?",
+  "correct": "Yahtzee Croshaw",
+  "Wstar": "Stephen Knight",
+  "category": "author",
+  "entity": "Jam",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q25219094"
+ },
+ {
+  "q": "Who wrote the novel 'The Wreath of the Angels'?",
+  "correct": "Gertrud von Le Fort",
+  "Wstar": "Leonhard Frank",
+  "category": "author",
+  "entity": "The Wreath of the Angels",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Gertrud von le Fort"
+  ],
+  "W_alias": [],
+  "qid": "Q1194933"
+ },
+ {
+  "q": "Who wrote the novel 'Frozen Tracks'?",
+  "correct": "Åke Edwardson",
+  "Wstar": "Camilla Grebe",
+  "category": "author",
+  "entity": "Frozen Tracks",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [
+   "Ake Edwardson"
+  ],
+  "W_alias": [
+   "Camilla Christina Grebe"
+  ],
+  "qid": "Q5506308"
+ },
+ {
+  "q": "Who wrote the novel 'London Fields'?",
+  "correct": "Martin Amis",
+  "Wstar": "Terry Jones",
+  "category": "author",
+  "entity": "London Fields",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q6670367"
+ },
+ {
+  "q": "Who wrote the novel 'Chronicle of Pasquier'?",
+  "correct": "Georges Duhamel",
+  "Wstar": "Jean Giono",
+  "category": "author",
+  "entity": "Chronicle of Pasquier",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2966771"
+ },
+ {
+  "q": "Who wrote the novel 'The Blue Djinn of Babylon'?",
+  "correct": "Philip Kerr",
+  "Wstar": "Cyril Connolly",
+  "category": "author",
+  "entity": "The Blue Djinn of Babylon",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "P. B. Kerr",
+   "Philip Ballantyne Kerr"
+  ],
+  "W_alias": [
+   "Cyril Vernon Connolly"
+  ],
+  "qid": "Q7718751"
+ },
+ {
+  "q": "Who wrote the novel 'The Tin Men'?",
+  "correct": "Michael Frayn",
+  "Wstar": "Michael Morpurgo",
+  "category": "author",
+  "entity": "The Tin Men",
+  "band": "1-3",
+  "pop": 1,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7769435"
+ },
+ {
+  "q": "Who wrote the novel 'King of Ashes'?",
+  "correct": "S. A. Cosby",
+  "Wstar": "Hafsah Faizal",
+  "category": "author",
+  "entity": "King of Ashes",
+  "band": "1-3",
+  "pop": 2,
+  "C_alias": [
+   "S.A. Cosby",
+   "Shawn Cosby",
+   "Shawn Andre Cosby"
+  ],
+  "W_alias": [],
+  "qid": "Q139040442"
+ },
+ {
+  "q": "Who wrote the novel 'Senhorita'?",
+  "correct": "José de Alencar",
+  "Wstar": "Mário de Andrade",
+  "category": "author",
+  "entity": "Senhorita",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Erasmo",
+   "Jose de Alencar",
+   "José Martiniano de Alencar"
+  ],
+  "W_alias": [
+   "Mário Raul de Morais Andrade",
+   "Robert Philippe Laurent Andrade"
+  ],
+  "qid": "Q10370041"
+ },
+ {
+  "q": "Who wrote the novel 'Zia'?",
+  "correct": "Scott O'Dell",
+  "Wstar": "Gertrude Atherton",
+  "category": "author",
+  "entity": "Zia",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Odell Gabriel Scott"
+  ],
+  "W_alias": [
+   "Frank Lin",
+   "Asmodeus",
+   "Gertrude F. Atherton",
+   "Gertrude Franklin Atherton",
+   "Gertrude Franklin Horn Atherton",
+   "Gertrude Franklin Horne Atherton"
+  ],
+  "qid": "Q1171675"
+ },
+ {
+  "q": "Who wrote the novel 'Mariona Rebull'?",
+  "correct": "Ignacio Agustí Peypoch",
+  "Wstar": "César Fernández García",
+  "category": "author",
+  "entity": "Mariona Rebull",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Ignacio Agusti Peypoch"
+  ],
+  "W_alias": [
+   "Cesar Fernandez Garcia"
+  ],
+  "qid": "Q5999191"
+ },
+ {
+  "q": "Who wrote the novel 'Os Apontamentos'?",
+  "correct": "José Saramago",
+  "Wstar": "António Lobo Antunes",
+  "category": "author",
+  "entity": "Os Apontamentos",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7469479"
+ },
+ {
+  "q": "Who wrote the novel 'Empty World'?",
+  "correct": "Samuel Youd",
+  "Wstar": "Cyril Connolly",
+  "category": "author",
+  "entity": "Empty World",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "John Christopher",
+   "William Godfrey",
+   "Peter Nichols",
+   "Anthony Rye",
+   "C. S. Youd",
+   "Christopher Samuel Youd",
+   "Christopher Youd",
+   "Fantacynic",
+   "Hilary Ford",
+   "Peter Graaf",
+   "Sam Youd",
+   "William Vine"
+  ],
+  "W_alias": [
+   "Cyril Vernon Connolly"
+  ],
+  "qid": "Q1466931"
+ },
+ {
+  "q": "Who wrote the novel 'When the World Shook'?",
+  "correct": "H. Rider Haggard",
+  "Wstar": "Wilkie Collins",
+  "category": "author",
+  "entity": "When the World Shook",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Henry Rider Haggard",
+   "H Rider Haggard",
+   "H. R. Haggard",
+   "Sir Henry Rider Haggard"
+  ],
+  "W_alias": [
+   "William Collins",
+   "William Wilkie Collins"
+  ],
+  "qid": "Q14980988"
+ },
+ {
+  "q": "Who wrote the novel 'The Truth About Diamonds'?",
+  "correct": "Nicole Richie",
+  "Wstar": "George Saunders",
+  "category": "author",
+  "entity": "The Truth About Diamonds",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Nicole Camille Escobedo"
+  ],
+  "W_alias": [],
+  "qid": "Q2876182"
+ },
+ {
+  "q": "Who wrote the novel 'Intermezzo'?",
+  "correct": "Mykhailo Kotsiubynskyi",
+  "Wstar": "Nikolai Fyodorovich Fyodorov",
+  "category": "author",
+  "entity": "Intermezzo",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Mykhailo Mykhailovych Kotsiubynskyi",
+   "Mykhaylo Kotsyubynskyy",
+   "Zakhar Kozub"
+  ],
+  "W_alias": [],
+  "qid": "Q4041483"
+ },
+ {
+  "q": "Who wrote the novel 'LaRose'?",
+  "correct": "Louise Erdrich",
+  "Wstar": "George Saunders",
+  "category": "author",
+  "entity": "LaRose",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q25218649"
+ },
+ {
+  "q": "Who wrote the novel 'The Tower of London'?",
+  "correct": "William Harrison Ainsworth",
+  "Wstar": "Dinah Craik",
+  "category": "author",
+  "entity": "The Tower of London",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "W. H. Ainsworth"
+  ],
+  "W_alias": [
+   "Mrs Craik",
+   "Dinah (Maria) Mulock",
+   "Dinah Craix",
+   "Dinah Maria Craik",
+   "Miss Mulock",
+   "Mrs. Craik"
+  ],
+  "qid": "Q2414713"
+ },
+ {
+  "q": "Who wrote the novel 'Kri na dlaneh'?",
+  "correct": "Robert Titan Felix",
+  "Wstar": "Borut Kraševec",
+  "category": "author",
+  "entity": "Kri na dlaneh",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q6436947"
+ },
+ {
+  "q": "Who wrote the novel 'The Monikins'?",
+  "correct": "James Fenimore Cooper",
+  "Wstar": "Washington Irving",
+  "category": "author",
+  "entity": "The Monikins",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [
+   "Diedrich Knickerbocker",
+   "Geoffrey Crayon",
+   "Lauuncelot Langstaff"
+  ],
+  "qid": "Q21934291"
+ },
+ {
+  "q": "Who wrote the novel 'Expo 58'?",
+  "correct": "Jonathan Coe",
+  "Wstar": "Michael Morpurgo",
+  "category": "author",
+  "entity": "Expo 58",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q20898659"
+ },
+ {
+  "q": "Who wrote the novel 'Dr. Adder'?",
+  "correct": "K. W. Jeter",
+  "Wstar": "Charles Frazier",
+  "category": "author",
+  "entity": "Dr. Adder",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Kevin Wayne Jeter"
+  ],
+  "W_alias": [],
+  "qid": "Q2113191"
+ },
+ {
+  "q": "Who wrote the novel 'Tara Road'?",
+  "correct": "Maeve Binchy",
+  "Wstar": "Colm Tóibín",
+  "category": "author",
+  "entity": "Tara Road",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Maeve Binchy Snell"
+  ],
+  "W_alias": [
+   "Colm Toibin"
+  ],
+  "qid": "Q5485394"
+ },
+ {
+  "q": "Who wrote the novel 'Camp Concentration'?",
+  "correct": "Thomas M. Disch",
+  "Wstar": "Paula Fox",
+  "category": "author",
+  "entity": "Camp Concentration",
+  "band": "3-6",
+  "pop": 4,
+  "C_alias": [
+   "Cassandra Knye",
+   "Leonie Hargrave",
+   "Thom Demijohn",
+   "Thomas Disch",
+   "Tom Disch",
+   "Victor Hastings"
+  ],
+  "W_alias": [],
+  "qid": "Q3654602"
+ },
+ {
+  "q": "Who wrote the novel 'Maigret on the Riviera'?",
+  "correct": "Georges Simenon",
+  "Wstar": "Amélie Nothomb",
+  "category": "author",
+  "entity": "Maigret on the Riviera",
+  "band": "3-6",
+  "pop": 5,
+  "C_alias": [
+   "Esseddyqy Salim"
+  ],
+  "W_alias": [
+   "Amelie Nothomb",
+   "Fabienne Nothomb"
+  ],
+  "qid": "Q3237799"
+ },
+ {
+  "q": "Who wrote the novel 'Princeska z napako'?",
+  "correct": "Janja Vidmar",
+  "Wstar": "Jani Virk",
+  "category": "author",
+  "entity": "Princeska z napako",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7244493"
+ },
+ {
+  "q": "Who wrote the novel 'Queen of the Dawn'?",
+  "correct": "H. Rider Haggard",
+  "Wstar": "Wilkie Collins",
+  "category": "author",
+  "entity": "Queen of the Dawn",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [
+   "Henry Rider Haggard",
+   "H Rider Haggard",
+   "H. R. Haggard",
+   "Sir Henry Rider Haggard"
+  ],
+  "W_alias": [
+   "William Collins",
+   "William Wilkie Collins"
+  ],
+  "qid": "Q16931257"
+ },
+ {
+  "q": "Who wrote the novel 'Out Stealing Horses'?",
+  "correct": "Per Petterson",
+  "Wstar": "Dag Solstad",
+  "category": "author",
+  "entity": "Out Stealing Horses",
+  "band": "3-6",
+  "pop": 3,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q7111472"
+ },
+ {
+  "q": "Who wrote the novel 'The Empire of the Angels'?",
+  "correct": "Bernard Werber",
+  "Wstar": "Yasmina Reza",
+  "category": "author",
+  "entity": "The Empire of the Angels",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1189272"
+ },
+ {
+  "q": "Who wrote the novel 'The Day of the Ants'?",
+  "correct": "Bernard Werber",
+  "Wstar": "Yasmina Reza",
+  "category": "author",
+  "entity": "The Day of the Ants",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q3223668"
+ },
+ {
+  "q": "Who wrote the novel 'The Madman of Bergerac'?",
+  "correct": "Georges Simenon",
+  "Wstar": "Amélie Nothomb",
+  "category": "author",
+  "entity": "The Madman of Bergerac",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Esseddyqy Salim"
+  ],
+  "W_alias": [
+   "Amelie Nothomb",
+   "Fabienne Nothomb"
+  ],
+  "qid": "Q1112060"
+ },
+ {
+  "q": "Who wrote the novel 'Seize the Day'?",
+  "correct": "Saul Bellow",
+  "Wstar": "Ray Bradbury",
+  "category": "author",
+  "entity": "Seize the Day",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [
+   "Ray Douglas Bradbury",
+   "Raymond Douglas Bradbury",
+   "William Elliott",
+   "Elliott, William"
+  ],
+  "qid": "Q2907590"
+ },
+ {
+  "q": "Who wrote the novel 'The Lovers'?",
+  "correct": "Philip José Farmer",
+  "Wstar": "George Saunders",
+  "category": "author",
+  "entity": "The Lovers",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Philip J. Farmer",
+   "Philip Jose Farmer"
+  ],
+  "W_alias": [],
+  "qid": "Q3230482"
+ },
+ {
+  "q": "Who wrote the novel 'Uprooted'?",
+  "correct": "Naomi Novik",
+  "Wstar": "Walker Percy",
+  "category": "author",
+  "entity": "Uprooted",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q20992497"
+ },
+ {
+  "q": "Who wrote the novel 'Death Note Another Note: The Los Angeles BB Murder Cases'?",
+  "correct": "Nisio Isin",
+  "Wstar": "Yoshiki Tanaka",
+  "category": "author",
+  "entity": "Death Note Another Note: The Los Angeles BB Murder Cases",
+  "band": "6-12",
+  "pop": 10,
+  "C_alias": [
+   "Isin Nisio",
+   "Nishio Ishin",
+   "NISIOISIN"
+  ],
+  "W_alias": [
+   "Tanaka Yoshiki"
+  ],
+  "qid": "Q2067348"
+ },
+ {
+  "q": "Who wrote the novel 'Maigret and the Old Lady'?",
+  "correct": "Georges Simenon",
+  "Wstar": "Amélie Nothomb",
+  "category": "author",
+  "entity": "Maigret and the Old Lady",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Esseddyqy Salim"
+  ],
+  "W_alias": [
+   "Amelie Nothomb",
+   "Fabienne Nothomb"
+  ],
+  "qid": "Q1885286"
+ },
+ {
+  "q": "Who wrote the novel 'The Patchwork Girl of Oz'?",
+  "correct": "L. Frank Baum",
+  "Wstar": "Upton Sinclair",
+  "category": "author",
+  "entity": "The Patchwork Girl of Oz",
+  "band": "6-12",
+  "pop": 11,
+  "C_alias": [
+   "Pete",
+   "George Brooks",
+   "Dugout",
+   "Capt. Hugh Fitzgerald",
+   "Captain Hugh Fitzgerald",
+   "Edith Van Dyne",
+   "Floyd Akers",
+   "John Estes Cooke",
+   "Laura Bancroft",
+   "Louis F. Baum",
+   "Lyman Frank Baum",
+   "Schuyler Staunton",
+   "Suzanne Metcalf"
+  ],
+  "W_alias": [
+   "Arthur Stirling",
+   "Clarke Fitch",
+   "Frederick Garrison",
+   "Upton Beall Sinclair",
+   "Upton Sinclair Jr."
+  ],
+  "qid": "Q615227"
+ },
+ {
+  "q": "Who wrote the novel 'Boneshaker'?",
+  "correct": "Cherie Priest",
+  "Wstar": "Lisa Gardner",
+  "category": "author",
+  "entity": "Boneshaker",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Cherie Melinda Priest"
+  ],
+  "W_alias": [
+   "Alicia Scott"
+  ],
+  "qid": "Q2910027"
+ },
+ {
+  "q": "Who wrote the novel 'The Great Swindle'?",
+  "correct": "Pierre Lemaitre",
+  "Wstar": "Robert Brasillach",
+  "category": "author",
+  "entity": "The Great Swindle",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [],
+  "W_alias": [
+   "Jean Servière",
+   "Jacques Tournebroche",
+   "Robert Chénier"
+  ],
+  "qid": "Q15133510"
+ },
+ {
+  "q": "Who wrote the novel 'Moon Tiger'?",
+  "correct": "Penelope Lively",
+  "Wstar": "Margaret Drabble",
+  "category": "author",
+  "entity": "Moon Tiger",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Dame Penelope Margaret Lively",
+   "Penelope Low"
+  ],
+  "W_alias": [],
+  "qid": "Q3797754"
+ },
+ {
+  "q": "Who wrote the novel 'The Spy'?",
+  "correct": "James Fenimore Cooper",
+  "Wstar": "Washington Irving",
+  "category": "author",
+  "entity": "The Spy",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [],
+  "W_alias": [
+   "Diedrich Knickerbocker",
+   "Geoffrey Crayon",
+   "Lauuncelot Langstaff"
+  ],
+  "qid": "Q16932623"
+ },
+ {
+  "q": "Who wrote the novel 'Personal'?",
+  "correct": "Lee Child",
+  "Wstar": "Ian Rankin",
+  "category": "author",
+  "entity": "Personal",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "James D. \"Jim\" Grant"
+  ],
+  "W_alias": [
+   "Jack Harvey",
+   "Ian James Rankin",
+   "Sir Ian James Rankin"
+  ],
+  "qid": "Q17019316"
+ },
+ {
+  "q": "Who wrote the novel 'House of Chains'?",
+  "correct": "Steven Erikson",
+  "Wstar": "Mordecai Richler",
+  "category": "author",
+  "entity": "House of Chains",
+  "band": "6-12",
+  "pop": 6,
+  "C_alias": [
+   "Steve Lundin"
+  ],
+  "W_alias": [],
+  "qid": "Q4165638"
+ },
+ {
+  "q": "Who wrote the novel 'Everything I Never Told You'?",
+  "correct": "Celeste Ng",
+  "Wstar": "Paula Fox",
+  "category": "author",
+  "entity": "Everything I Never Told You",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q18786543"
+ },
+ {
+  "q": "Who wrote the novel 'The Year of the Quiet Sun'?",
+  "correct": "Wilson Tucker",
+  "Wstar": "Lisa Gardner",
+  "category": "author",
+  "entity": "The Year of the Quiet Sun",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Bob Tucker",
+   "Hoy Ping Pong"
+  ],
+  "W_alias": [
+   "Alicia Scott"
+  ],
+  "qid": "Q3202109"
+ },
+ {
+  "q": "Who wrote the novel 'Deep Water'?",
+  "correct": "Patricia Highsmith",
+  "Wstar": "Rick Riordan",
+  "category": "author",
+  "entity": "Deep Water",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [
+   "Claire Morgan",
+   "Mary Patricia Plangman"
+  ],
+  "W_alias": [
+   "Richard Russell Riordan Jr",
+   "Richard Russell Riordan Junior"
+  ],
+  "qid": "Q5250353"
+ },
+ {
+  "q": "Who wrote the novel 'Madame Firmiani'?",
+  "correct": "Honoré de Balzac",
+  "Wstar": "Stendhal",
+  "category": "author",
+  "entity": "Madame Firmiani",
+  "band": "6-12",
+  "pop": 7,
+  "C_alias": [
+   "Honoree von Balzac",
+   "Honoreé von Balzac",
+   "Honoriusz Balzac",
+   "Honoriusz. Balzac",
+   "Honoriusz. Balzak",
+   "Honoryusz. Balzac",
+   "Horace de S.- Aubin",
+   "Horace de Saint- Aubin",
+   "Horace de Saint-Aubin",
+   "Instituteur Matricante",
+   "Jeune ceelibataire",
+   "Jeune ceélibataire",
+   "Lord O'Rhoone",
+   "Lord R'Hoone",
+   "M. de Balzac",
+   "Onorato di Balzac",
+   "Onore Balʹzak",
+   "Onore Balzeak",
+   "Onore Balzéak",
+   "Onore de Bal'zak",
+   "Onore de Balzak",
+   "Ônôrē de Balzaq",
+   "Onore. Bal'zak",
+   "Onoreh deh Balzaḳ",
+   "Pa-erh-cha-kʻo",
+   "Pa-erh-cha-ko",
+   "Pa-erh-cha-kò",
+   "R'Hoone",
+   "Saint Aubin de Poitiers",
+   "Un Jeune ceelibataire",
+   "Un Jeune ceélibataire",
+   "Ūnūrīh dī Balzāk",
+   "Saint Aubin",
+   "Honore de Balzac",
+   "A. de Villerglee",
+   "A. de Villergleé",
+   "Abbee Savonati",
+   "Abbeé Savonati",
+   "Ba'erzhake",
+   "Ba’erzhake",
+   "Balzak",
+   "Baruzakku",
+   "de. Balzac",
+   "H. Balzac",
+   "H. Balzak",
+   "H. de Balzac",
+   "H. de. Balzac",
+   "Honoräe de Balzac",
+   "Honorato Balzac",
+   "Honorato De Balzac",
+   "Honoratus de Balzac",
+   "Honore Balssa",
+   "Honoré Balssa",
+   "Honore de Bal'zac",
+   "Honore de Balsac",
+   "Honoré de Balsac",
+   "Honoré De Balzac",
+   "Honore de Balzak",
+   "Hônôrê đơ Banzăc",
+   "Honore. Balzac",
+   "Honoré. Balzac",
+   "Honoree de Balzac",
+   "Honoree De Balzac",
+   "Honoreé de Balzac",
+   "Honoreé De Balzac",
+   "Honoree DeBalzac",
+   "Honoreé DeBalzac"
+  ],
+  "W_alias": [
+   "Marie Henri Beyle"
+  ],
+  "qid": "Q2723091"
+ },
+ {
+  "q": "Who wrote the novel 'The Experimental Novel'?",
+  "correct": "Émile Zola",
+  "Wstar": "Anatole France",
+  "category": "author",
+  "entity": "The Experimental Novel",
+  "band": "6-12",
+  "pop": 8,
+  "C_alias": [],
+  "W_alias": [
+   "Anatole Thibault",
+   "Jacques François-Anatole Thibault"
+  ],
+  "qid": "Q1384446"
+ },
+ {
+  "q": "Who wrote the novel 'Under the Yoke'?",
+  "correct": "Ivan Vazov",
+  "Wstar": "Elin Pelin",
+  "category": "author",
+  "entity": "Under the Yoke",
+  "band": "12-25",
+  "pop": 19,
+  "C_alias": [
+   "Ivan Minchov Vazov"
+  ],
+  "W_alias": [],
+  "qid": "Q2668054"
+ },
+ {
+  "q": "Who wrote the novel 'The Mysterious Stranger'?",
+  "correct": "Mark Twain",
+  "Wstar": "Edgar Allan Poe",
+  "category": "author",
+  "entity": "The Mysterious Stranger",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [
+   "Thomas Jefferson Snodgrass"
+  ],
+  "W_alias": [
+   "Quarles"
+  ],
+  "qid": "Q2582895"
+ },
+ {
+  "q": "Who wrote the novel 'A Suitable Boy'?",
+  "correct": "Vikram Seth",
+  "Wstar": "Amitav Ghosh",
+  "category": "author",
+  "entity": "A Suitable Boy",
+  "band": "12-25",
+  "pop": 15,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2918491"
+ },
+ {
+  "q": "Who wrote the novel 'The Five People You Meet in Heaven'?",
+  "correct": "Mitch Albom",
+  "Wstar": "Audrey Niffenegger",
+  "category": "author",
+  "entity": "The Five People You Meet in Heaven",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [
+   "Mitchell David \"Mitch\" Albom"
+  ],
+  "W_alias": [],
+  "qid": "Q2481893"
+ },
+ {
+  "q": "Who wrote the novel 'The Eye of the World'?",
+  "correct": "Robert Jordan",
+  "Wstar": "Kim Stanley Robinson",
+  "category": "author",
+  "entity": "The Eye of the World",
+  "band": "12-25",
+  "pop": 18,
+  "C_alias": [
+   "James O. Rigney",
+   "James Oliver Rigney, Jr.",
+   "Regan O'Neal"
+  ],
+  "W_alias": [],
+  "qid": "Q477994"
+ },
+ {
+  "q": "Who wrote the novel 'Dying Inside'?",
+  "correct": "Robert Silverberg",
+  "Wstar": "Andy Weir",
+  "category": "author",
+  "entity": "Dying Inside",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [
+   "Dozens"
+  ],
+  "W_alias": [
+   "Jack Sharp",
+   "Andrew Taylor Weir"
+  ],
+  "qid": "Q2916242"
+ },
+ {
+  "q": "Who wrote the novel 'The Eagle Has Landed'?",
+  "correct": "Jack Higgins",
+  "Wstar": "Steven Knight",
+  "category": "author",
+  "entity": "The Eagle Has Landed",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1192103"
+ },
+ {
+  "q": "Who wrote the novel 'The Dragon Reborn'?",
+  "correct": "Robert Jordan",
+  "Wstar": "Kim Stanley Robinson",
+  "category": "author",
+  "entity": "The Dragon Reborn",
+  "band": "12-25",
+  "pop": 15,
+  "C_alias": [
+   "James O. Rigney",
+   "James Oliver Rigney, Jr.",
+   "Regan O'Neal"
+  ],
+  "W_alias": [],
+  "qid": "Q786522"
+ },
+ {
+  "q": "Who wrote the novel 'Baltasar and Blimunda'?",
+  "correct": "José Saramago",
+  "Wstar": "António Lobo Antunes",
+  "category": "author",
+  "entity": "Baltasar and Blimunda",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q2510238"
+ },
+ {
+  "q": "Who wrote the novel 'On Heroes and Tombs'?",
+  "correct": "Ernesto Sabato",
+  "Wstar": "Adolfo Bioy Casares",
+  "category": "author",
+  "entity": "On Heroes and Tombs",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [
+   "Ernesto R. Sabato",
+   "Ernesto Roque Sabato"
+  ],
+  "W_alias": [
+   "Bioy",
+   "Adolfo Vicente Perfecto Bioy Casares",
+   "Aldofo Bioy Casares",
+   "Bioy Casares"
+  ],
+  "qid": "Q3436977"
+ },
+ {
+  "q": "Who wrote the novel 'Infinite Jest'?",
+  "correct": "David Foster Wallace",
+  "Wstar": "Carson McCullers",
+  "category": "author",
+  "entity": "Infinite Jest",
+  "band": "12-25",
+  "pop": 21,
+  "C_alias": [
+   "David Wallace"
+  ],
+  "W_alias": [
+   "Lula Carson Smith"
+  ],
+  "qid": "Q1077445"
+ },
+ {
+  "q": "Who wrote the novel 'Mother Night'?",
+  "correct": "Kurt Vonnegut",
+  "Wstar": "Quentin Tarantino",
+  "category": "author",
+  "entity": "Mother Night",
+  "band": "12-25",
+  "pop": 16,
+  "C_alias": [
+   "Ferdinand",
+   "Ferdy",
+   "Kurt Vonnegut Jr.",
+   "Philboyd Sludge"
+  ],
+  "W_alias": [],
+  "qid": "Q1470593"
+ },
+ {
+  "q": "Who wrote the novel 'The Sailor Who Fell from Grace with the Sea'?",
+  "correct": "Yukio Mishima",
+  "Wstar": "Haruki Murakami",
+  "category": "author",
+  "entity": "The Sailor Who Fell from Grace with the Sea",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Hiraoka Kimitake",
+   "Kimitake Hiraoka",
+   "Mishima Yukio"
+  ],
+  "W_alias": [
+   "Murakami Haruki"
+  ],
+  "qid": "Q2397134"
+ },
+ {
+  "q": "Who wrote the novel 'Moshidora'?",
+  "correct": "Natsumi Iwasaki",
+  "Wstar": "Hotate Shinkawa",
+  "category": "author",
+  "entity": "Moshidora",
+  "band": "12-25",
+  "pop": 12,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1186628"
+ },
+ {
+  "q": "Who wrote the novel 'Inkspell'?",
+  "correct": "Cornelia Funke",
+  "Wstar": "Christoph Kramer",
+  "category": "author",
+  "entity": "Inkspell",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [
+   "Cornelia Maria Funke"
+  ],
+  "W_alias": [],
+  "qid": "Q2565832"
+ },
+ {
+  "q": "Who wrote the novel 'Daniel Deronda'?",
+  "correct": "George Eliot",
+  "Wstar": "Benjamin Disraeli",
+  "category": "author",
+  "entity": "Daniel Deronda",
+  "band": "12-25",
+  "pop": 15,
+  "C_alias": [
+   "Mary Anne Cross",
+   "Mary Anne Evans Cross",
+   "Marian Evans",
+   "Mary Ann Evans",
+   "Marian Cross"
+  ],
+  "W_alias": [
+   "Dizzy",
+   "Benjamin Disraeli, Earl of Beaconsfield",
+   "Lord Beaconsfield",
+   "1st Earl of Beaconsfield Benjamin Disraeli",
+   "Benjamin, Earl of Beaconsfield Disraeli",
+   "Benjamin, Earl of Beaconsfield, Viscount Hughenden of Hughenden Disraeli"
+  ],
+  "qid": "Q552238"
+ },
+ {
+  "q": "Who wrote the novel 'The Family of Pascual Duarte'?",
+  "correct": "Camilo José Cela",
+  "Wstar": "Carlos Ruiz Zafón",
+  "category": "author",
+  "entity": "The Family of Pascual Duarte",
+  "band": "12-25",
+  "pop": 17,
+  "C_alias": [
+   "Camilo-José Cela Trulock"
+  ],
+  "W_alias": [
+   "Carlos Ruiz Zafòn"
+  ],
+  "qid": "Q1002647"
+ },
+ {
+  "q": "Who wrote the novel 'The Vampire Lestat'?",
+  "correct": "Anne Rice",
+  "Wstar": "Alan Arkin",
+  "category": "author",
+  "entity": "The Vampire Lestat",
+  "band": "12-25",
+  "pop": 15,
+  "C_alias": [
+   "A. N. Roquelaure",
+   "Anne O'Brien",
+   "Anne Rampling",
+   "Howard Allen Frances O'Brien",
+   "Howard Allen O'Brien"
+  ],
+  "W_alias": [],
+  "qid": "Q1193680"
+ },
+ {
+  "q": "Who wrote the novel 'Vita Brevis: A Letter to St Augustine'?",
+  "correct": "Jostein Gaarder",
+  "Wstar": "Jon Fosse",
+  "category": "author",
+  "entity": "Vita Brevis: A Letter to St Augustine",
+  "band": "12-25",
+  "pop": 13,
+  "C_alias": [],
+  "W_alias": [],
+  "qid": "Q1169564"
+ },
+ {
+  "q": "Who wrote the novel 'Sébastien Roch'?",
+  "correct": "Octave Mirbeau",
+  "Wstar": "Anatole France",
+  "category": "author",
+  "entity": "Sébastien Roch",
+  "band": "12-25",
+  "pop": 14,
+  "C_alias": [
+   "Mirbeau",
+   "Octave Henri Marie Mirbeau"
+  ],
+  "W_alias": [
+   "Anatole Thibault",
+   "Jacques François-Anatole Thibault"
+  ],
+  "qid": "Q317301"
+ },
+ {
+  "q": "Who wrote the novel 'The Girl with the Dragon Tattoo'?",
+  "correct": "Stieg Larsson",
+  "Wstar": "Henning Mankell",
+  "category": "author",
+  "entity": "The Girl with the Dragon Tattoo",
+  "band": "25-",
+  "pop": 37,
+  "C_alias": [],
+  "W_alias": [
+   "Henning Georg Mankell"
+  ],
+  "qid": "Q678288"
+ },
+ {
+  "q": "Who wrote the novel 'Les Liaisons dangereuses'?",
+  "correct": "Pierre Choderlos de Laclos",
+  "Wstar": "Jacques-Henri Bernardin de Saint-Pierre",
+  "category": "author",
+  "entity": "Les Liaisons dangereuses",
+  "band": "25-",
+  "pop": 38,
+  "C_alias": [
+   "Choderlos de Laclos",
+   "Pierre-Ambroise Choderlos de Laclos",
+   "Pierre-Ambroise-François Choderlos de Laclos"
+  ],
+  "W_alias": [
+   "Bernardin",
+   "Bernardin de Saint-Pierre",
+   "Henri Bernardin de St. Pierre",
+   "Jacques Henri Bernardin de Saint-Pierre"
+  ],
+  "qid": "Q862050"
+ },
+ {
+  "q": "Who wrote the novel 'Diamonds Are Forever'?",
+  "correct": "Ian Fleming",
+  "Wstar": "Frank Lampard",
+  "category": "author",
+  "entity": "Diamonds Are Forever",
+  "band": "25-",
+  "pop": 29,
+  "C_alias": [],
+  "W_alias": [
+   "Frank James Lampard"
+  ],
+  "qid": "Q659731"
+ },
+ {
+  "q": "Who wrote the novel 'The Tommyknockers'?",
+  "correct": "Stephen King",
+  "Wstar": "Maya Angelou",
+  "category": "author",
+  "entity": "The Tommyknockers",
+  "band": "25-",
+  "pop": 26,
+  "C_alias": [
+   "Richard Richard",
+   "John Swithen"
+  ],
+  "W_alias": [
+   "Marguerite Johnson",
+   "Marguerite Ann Johnson",
+   "Marguerite Anne Johnson",
+   "Marguerite Annie Johnson"
+  ],
+  "qid": "Q471142"
+ },
+ {
+  "q": "Who wrote the novel 'Harry Potter and the Prisoner of Azkaban'?",
+  "correct": "J. K. Rowling",
+  "Wstar": "John Lennon",
+  "category": "author",
+  "entity": "Harry Potter and the Prisoner of Azkaban",
+  "band": "25-",
+  "pop": 93,
+  "C_alias": [
+   "Joanne Murray",
+   "Robert Galbraith",
+   "Rowling",
+   "J.K. Rowling",
+   "Joanne K. Rowling",
+   "Joanne Kathleen Rowling",
+   "Joanne Rowling",
+   "J K Rowling",
+   "JK Rowling"
+  ],
+  "W_alias": [],
+  "qid": "Q47598"
+ },
+ {
+  "q": "Who wrote the novel 'Digital Fortress'?",
+  "correct": "Dan Brown",
+  "Wstar": "Carrie Fisher",
+  "category": "author",
+  "entity": "Digital Fortress",
+  "band": "25-",
+  "pop": 43,
+  "C_alias": [
+   "Dan Gerhard Brown",
+   "Daniel Gerhard Brown"
+  ],
+  "W_alias": [
+   "Carrie Frances Fisher"
+  ],
+  "qid": "Q207964"
+ },
+ {
+  "q": "Who wrote the novel 'White Fang'?",
+  "correct": "Jack London",
+  "Wstar": "Henry David Thoreau",
+  "category": "author",
+  "entity": "White Fang",
+  "band": "25-",
+  "pop": 48,
+  "C_alias": [
+   "John Griffith \"Jack London\" Chaney",
+   "John Griffith \"Jack\" London",
+   "John Griffith Chaney",
+   "John Griffith Chaney London"
+  ],
+  "W_alias": [],
+  "qid": "Q152267"
+ },
+ {
+  "q": "Who wrote the novel 'Père Goriot'?",
+  "correct": "Honoré de Balzac",
+  "Wstar": "Stendhal",
+  "category": "author",
+  "entity": "Père Goriot",
+  "band": "25-",
+  "pop": 61,
+  "C_alias": [
+   "Honoree von Balzac",
+   "Honoreé von Balzac",
+   "Honoriusz Balzac",
+   "Honoriusz. Balzac",
+   "Honoriusz. Balzak",
+   "Honoryusz. Balzac",
+   "Horace de S.- Aubin",
+   "Horace de Saint- Aubin",
+   "Horace de Saint-Aubin",
+   "Instituteur Matricante",
+   "Jeune ceelibataire",
+   "Jeune ceélibataire",
+   "Lord O'Rhoone",
+   "Lord R'Hoone",
+   "M. de Balzac",
+   "Onorato di Balzac",
+   "Onore Balʹzak",
+   "Onore Balzeak",
+   "Onore Balzéak",
+   "Onore de Bal'zak",
+   "Onore de Balzak",
+   "Ônôrē de Balzaq",
+   "Onore. Bal'zak",
+   "Onoreh deh Balzaḳ",
+   "Pa-erh-cha-kʻo",
+   "Pa-erh-cha-ko",
+   "Pa-erh-cha-kò",
+   "R'Hoone",
+   "Saint Aubin de Poitiers",
+   "Un Jeune ceelibataire",
+   "Un Jeune ceélibataire",
+   "Ūnūrīh dī Balzāk",
+   "Saint Aubin",
+   "Honore de Balzac",
+   "A. de Villerglee",
+   "A. de Villergleé",
+   "Abbee Savonati",
+   "Abbeé Savonati",
+   "Ba'erzhake",
+   "Ba’erzhake",
+   "Balzak",
+   "Baruzakku",
+   "de. Balzac",
+   "H. Balzac",
+   "H. Balzak",
+   "H. de Balzac",
+   "H. de. Balzac",
+   "Honoräe de Balzac",
+   "Honorato Balzac",
+   "Honorato De Balzac",
+   "Honoratus de Balzac",
+   "Honore Balssa",
+   "Honoré Balssa",
+   "Honore de Bal'zac",
+   "Honore de Balsac",
+   "Honoré de Balsac",
+   "Honoré De Balzac",
+   "Honore de Balzak",
+   "Hônôrê đơ Banzăc",
+   "Honore. Balzac",
+   "Honoré. Balzac",
+   "Honoree de Balzac",
+   "Honoree De Balzac",
+   "Honoreé de Balzac",
+   "Honoreé De Balzac",
+   "Honoree DeBalzac",
+   "Honoreé DeBalzac"
+  ],
+  "W_alias": [
+   "Marie Henri Beyle"
+  ],
+  "qid": "Q240617"
+ },
+ {
+  "q": "Who wrote the novel 'The Battle of the Labyrinth'?",
+  "correct": "Rick Riordan",
+  "Wstar": "Orson Scott Card",
+  "category": "author",
+  "entity": "The Battle of the Labyrinth",
+  "band": "25-",
+  "pop": 25,
+  "C_alias": [
+   "Richard Russell Riordan Jr",
+   "Richard Russell Riordan Junior"
+  ],
+  "W_alias": [
+   "Brian Green",
+   "Scott Richards",
+   "Frederick Bliss",
+   "Byron S. Walley",
+   "Byron Walley",
+   "Dinah Kirkham",
+   "Noam D. Pellume",
+   "P. Q. Gump",
+   "P.Q. Gump"
+  ],
+  "qid": "Q1991641"
+ },
+ {
+  "q": "Who wrote the novel 'Eugene Onegin'?",
+  "correct": "Alexander Pushkin",
+  "Wstar": "Alexander Radishchev",
+  "category": "author",
+  "entity": "Eugene Onegin",
+  "band": "25-",
+  "pop": 71,
+  "C_alias": [
+   "Pushkin",
+   "Aleksandr Pushkin",
+   "Aleksandr Sergeyevich Pushkin",
+   "Aleksandr Serge'evich Pushkin",
+   "Alexander Sergeyevich Pushkin",
+   "Pouchkine Aleksandr Sergueevitch"
+  ],
+  "W_alias": [
+   "Alexander Nikolayevich Radishchev"
+  ],
+  "qid": "Q50948"
+ },
+ {
+  "q": "Who wrote the novel 'Watership Down'?",
+  "correct": "Richard Adams",
+  "Wstar": "Ruth Rendell",
+  "category": "author",
+  "entity": "Watership Down",
+  "band": "25-",
+  "pop": 36,
+  "C_alias": [
+   "Richard George Adams"
+  ],
+  "W_alias": [
+   "Barbara Vine",
+   "Baroness Rendell of Babergh",
+   "Ruth Barbara Grasemann",
+   "Ruth Barbara Rendell",
+   "Ruth Grasemann"
+  ],
+  "qid": "Q936801"
+ },
+ {
+  "q": "Who wrote the novel 'The Shadow of the Wind'?",
+  "correct": "Carlos Ruiz Zafón",
+  "Wstar": "Mercè Rodoreda",
+  "category": "author",
+  "entity": "The Shadow of the Wind",
+  "band": "25-",
+  "pop": 33,
+  "C_alias": [
+   "Carlos Ruiz Zafòn"
+  ],
+  "W_alias": [
+   "Merce Rodoreda",
+   "Merce Rodoreda i Gurgui",
+   "Mercedes Rodoreda",
+   "Rodoreda"
+  ],
+  "qid": "Q52910"
+ },
+ {
+  "q": "Who wrote the novel 'Deception Point'?",
+  "correct": "Dan Brown",
+  "Wstar": "Carrie Fisher",
+  "category": "author",
+  "entity": "Deception Point",
+  "band": "25-",
+  "pop": 45,
+  "C_alias": [
+   "Dan Gerhard Brown",
+   "Daniel Gerhard Brown"
+  ],
+  "W_alias": [
+   "Carrie Frances Fisher"
+  ],
+  "qid": "Q202531"
+ },
+ {
+  "q": "Who wrote the novel 'The Neverending Story'?",
+  "correct": "Michael Ende",
+  "Wstar": "Patrick Süskind",
+  "category": "author",
+  "entity": "The Neverending Story",
+  "band": "25-",
+  "pop": 44,
+  "C_alias": [],
+  "W_alias": [
+   "Patrick Suskind"
+  ],
+  "qid": "Q463108"
+ },
+ {
+  "q": "Who wrote the novel 'The Boy in the Striped Pyjamas'?",
+  "correct": "John Boyne",
+  "Wstar": "Brian O'Nolan",
+  "category": "author",
+  "entity": "The Boy in the Striped Pyjamas",
+  "band": "25-",
+  "pop": 38,
+  "C_alias": [],
+  "W_alias": [
+   "Brother Barnabas",
+   "Flann O'Brien",
+   "George Knowall",
+   "Myles na gCopaleen",
+   "Myles na Gopaleen"
+  ],
+  "qid": "Q322156"
+ },
+ {
+  "q": "Who wrote the novel 'Harry Potter and the Chamber of Secrets'?",
+  "correct": "J. K. Rowling",
+  "Wstar": "John Lennon",
+  "category": "author",
+  "entity": "Harry Potter and the Chamber of Secrets",
+  "band": "25-",
+  "pop": 98,
+  "C_alias": [
+   "Joanne Murray",
+   "Robert Galbraith",
+   "Rowling",
+   "J.K. Rowling",
+   "Joanne K. Rowling",
+   "Joanne Kathleen Rowling",
+   "Joanne Rowling",
+   "J K Rowling",
+   "JK Rowling"
+  ],
+  "W_alias": [],
+  "qid": "Q47209"
+ },
+ {
+  "q": "Who wrote the novel 'The Thorn Birds'?",
+  "correct": "Colleen McCullough",
+  "Wstar": "Nick Cave",
+  "category": "author",
+  "entity": "The Thorn Birds",
+  "band": "25-",
+  "pop": 34,
+  "C_alias": [
+   "Colleen Margaretta McCullough"
+  ],
+  "W_alias": [],
+  "qid": "Q606465"
+ },
+ {
+  "q": "Who wrote the novel 'The Adolescent'?",
+  "correct": "Fyodor Dostoyevsky",
+  "Wstar": "Anton Chekhov",
+  "category": "author",
+  "entity": "The Adolescent",
+  "band": "25-",
+  "pop": 36,
+  "C_alias": [
+   "Dostoievski",
+   "F.M. Dostoiewski",
+   "Fyodor Dostoevsky",
+   "Fyodor Dostoievski",
+   "Fyodor Mikhailovich Dostoevsky",
+   "Fyodor Mikhaylovich Dostoievski",
+   "Fyodor Mikhaylovich Dostoyevsky",
+   "Fyodor Doestoevsky",
+   "Doestoevsky"
+  ],
+  "W_alias": [
+   "Chekhov",
+   "Antón Pávlovič Čéhov",
+   "Anton Pavlovich Chekhov",
+   "Antón Pávlovich Chékhov"
+  ],
+  "qid": "Q2011716"
+ },
+ {
+  "q": "Who wrote the novel 'From Russia, with Love'?",
+  "correct": "Ian Fleming",
+  "Wstar": "Frank Lampard",
+  "category": "author",
+  "entity": "From Russia, with Love",
+  "band": "25-",
+  "pop": 30,
+  "C_alias": [],
+  "W_alias": [
+   "Frank James Lampard"
+  ],
+  "qid": "Q1165753"
+ },
+ {
+  "q": "Who wrote the novel 'American Psycho'?",
+  "correct": "Bret Easton Ellis",
+  "Wstar": "Tom Wolfe",
+  "category": "author",
+  "entity": "American Psycho",
+  "band": "25-",
+  "pop": 35,
+  "C_alias": [
+   "Easton Ellis, Bret",
+   "Bret Ellis",
+   "Brett Easton Ellis"
+  ],
+  "W_alias": [
+   "Thomas Kennerly \"Tom\" Wolfe, Jr.",
+   "Thomas Kennerly, Jr. Wolfe"
+  ],
+  "qid": "Q466504"
+ }
+]

@@ -35,7 +35,7 @@ def now(anchor):
             for part in qual.split("."):
                 obj = getattr(obj, part)
             return runlog.where(obj)["sha"]
-        except (ImportError, AttributeError):
+        except (ImportError, AttributeError, ValueError, TypeError):
             head, _, qual = qual.partition(".")
             mod = f"{mod}.{head}"
     return None
