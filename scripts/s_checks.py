@@ -1,4 +1,4 @@
-"""Do the core's prompts, batching, teacher forcing and residual-stream reads give what the reference
+"""Do the core's prompts, batching, teacher forcing, residual-stream reads and edits give what the reference
 implementations give?"""
 
 import torch
@@ -53,6 +53,14 @@ with log.stage("residual"), torch.no_grad():
         rel = max(rel, ((x[i].float() - h).norm(dim=-1) / h.norm(dim=-1)).max().item())
         found += ob[i]["entity"].endswith(tok.decode(e["input_ids"][j]).strip())
     log.note(resid_vs_hidden_maxdiff=diff, resid_vs_hidden_maxrel=rel, entity_token_found=found / len(ob))
+    seen = {}
+    rec = lambda i: [(12, chars[i], lambda r: (seen.__setitem__(i, r.float().cpu()), r)[1])]
+    rel = lambda: max(((seen[i] - x[i, 12]).norm() / x[i, 12].float().norm()).item() for i in range(len(texts)))
+    lm.generate(m, tok, texts, 2, edit=[rec(i) for i in range(len(texts))])
+    gen = rel()
+    seen.clear()
+    lm.logprob(m, tok, texts, [" x"] * len(texts), edit=[rec(i) for i in range(len(texts))])
+    log.note(edit_position_maxrel_generate=gen, edit_position_maxrel_logprob=rel())
 r = log.rec["notes"]
 assert r["chat_vs_template"] == 0 and r["plain_bos"] == 0 and r["base_vs_it_tokens"] == 0, r
-assert r["entity_token_found"] == 1, r
+assert r["entity_token_found"] == 1 and r["edit_position_maxrel_generate"] < 0.1 and r["edit_position_maxrel_logprob"] < 0.1, r

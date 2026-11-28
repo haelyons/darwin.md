@@ -28,10 +28,10 @@ def base(name):
 
 def load(name, layer, device):
     """Encoder of the Gemma Scope SAE of width 16k and Neuronpedia's L0 (L0) on the residual stream after
-    block layer of the base model of name: W_enc, b_enc, threshold, float32, on device."""
+    block layer of the base model of name: W_enc, b_enc, threshold, W_dec, float32, on device."""
     b = base(name)
     z = np.load(hf_hub_download(REPO[b], f"layer_{layer}/width_16k/average_l0_{L0[b][layer]}/params.npz"))
-    return {k: torch.from_numpy(z[k]).float().to(device) for k in ("W_enc", "b_enc", "threshold")}
+    return {k: torch.from_numpy(z[k]).float().to(device) for k in ("W_enc", "b_enc", "threshold", "W_dec")}
 
 
 def encode(sae, x):
@@ -93,6 +93,34 @@ def entity_latents(m, tok, name, texts, chars):
     for k, (layer, j) in lat.items():
         out[k] = encode(load(name, layer, m.device), x[:, layers.index(layer)])[:, j].tolist()
     return list(zip(out["known"], out["unknown"]))
+
+
+def entity_pre(m, tok, name, texts, chars, edit=None):
+    """Pre-activations (x W_enc + b_enc, before the threshold) of the known- and unknown-entity latents
+    (LATENTS) at the token of texts[i] that holds character chars[i], under an edit (lm): [(known,
+    unknown)]."""
+    lat = LATENTS[base(name)]
+    layers = sorted({lat["known"][0], lat["unknown"][0]})
+    x = lm.resid(m, tok, texts, chars, layers, edit=edit)
+    out = {}
+    for k, (layer, j) in lat.items():
+        s = load(name, layer, m.device)
+        out[k] = (x[:, layers.index(layer)].to(m.device).float() @ s["W_enc"][:, j] + s["b_enc"][j]).tolist()
+    return list(zip(out["known"], out["unknown"]))
+
+
+def setter(sae, j, target):
+    """An edit function (lm) that moves the residual along latent j's decoder direction d_j until the
+    latent's pre-activation is target: r + (target - pre_j(r)) / g_j * d_j, with g_j = W_enc[:, j] . d_j the
+    change in pre-activation per unit step along d_j (Che and Li 2026's gain-corrected decoder write). The
+    write is in float32, the result is cast back to the residual's dtype."""
+    w, d, b = sae["W_enc"][:, j], sae["W_dec"][j], sae["b_enc"][j]
+    g = w @ d
+
+    def fn(r):
+        x = r.float()
+        return (x + (target - (x @ w + b)) / g * d).to(r.dtype)
+    return fn
 
 
 def fires(a):

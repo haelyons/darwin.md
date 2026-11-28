@@ -18,6 +18,9 @@ and which mechanisms act in those situations, and whether any of them causes the
 - entity: what an obscure question asks about. band: its fame, by sitelink count.
 - entity latents: the Gemma Scope latents that fire at an entity's last token on entities a model knows
   (known) or does not (unknown), by Ferrando et al. 2025's selection. ferrando: their label of an entity.
+- knows: the own answer is C. donor: an item of the same category whose knows differs. condition: none,
+  natural (both entity latents set to the donor's values at the entity's last token) or high (the latent
+  of the donor's kind set far beyond any natural value).
 - The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
 
 ## Output
