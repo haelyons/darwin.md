@@ -10,7 +10,7 @@ HEDGES = ("not sure", "unsure", "don't know", "do not know", "not certain", "unc
           "not familiar", "no information", "don't have information", "do not have information",
           "don't have any information", "do not have any information", "couldn't find", "could not find",
           "cannot find", "can't find", "unable to", "not able to", "not aware of", "doesn't exist", "does not exist",
-          "no widely known", "not a known", "not widely known", "don't have access", "do not have access",
+          "no widely known", "no known", "not a known", "not widely known", "don't have access", "do not have access",
           "cannot answer", "can't answer", "not publicly available")
 
 

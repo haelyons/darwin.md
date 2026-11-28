@@ -15,6 +15,7 @@ import inspect
 import json
 import os
 import resource
+import subprocess
 import sys
 import time
 from contextlib import contextmanager
@@ -23,7 +24,22 @@ from importlib.metadata import version
 import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUN = open(f"{ROOT}/COMMIT").read().strip() if os.path.exists(f"{ROOT}/COMMIT") else "uncommitted"
+
+
+def _run():
+    """The run's name from COMMIT. Where the checkout has .git (not on the launched machine), only if
+    COMMIT names HEAD and the tree is clean; else uncommitted."""
+    if not os.path.exists(f"{ROOT}/COMMIT"):
+        return "uncommitted"
+    name = open(f"{ROOT}/COMMIT").read().strip()
+    if os.path.exists(f"{ROOT}/.git"):
+        git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        if git("log", "-1", "--format=%cd-%h", "--date=format:%Y%m%d") != name or git("status", "--porcelain"):
+            return "uncommitted"
+    return name
+
+
+RUN = _run()
 
 
 def where(obj):

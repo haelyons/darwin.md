@@ -2,7 +2,8 @@
 stream, and edits to it.
 
 An edit, given per text (None for no edit), is a list of (layer, char, fn): on the pass over the whole
-text, the residual stream after block layer at the token holding character char is replaced by fn(it).
+text, the residual stream after block layer (or the scaled token embedding the first block receives, when
+layer is "embed") at the token holding character char is replaced by fn(it).
 The one-token steps of generation that follow are not edited; they attend to the edited prompt."""
 
 from contextlib import contextmanager
@@ -53,7 +54,7 @@ def _edited(m, tok, texts, edit, idx, shift):
                 for r, t, fn in at[layer]:
                     o[r, t] = fn(o[r, t])
         return f
-    hooks = [m.model.layers[l].register_forward_hook(hook(l)) for l in at]
+    hooks = [(m.model.embed_tokens if l == "embed" else m.model.layers[l]).register_forward_hook(hook(l)) for l in at]
     try:
         yield
     finally:

@@ -40,3 +40,10 @@ def answer(fmt, a):
 def entity_end(text, item):
     """Index in text of the last character of the item's entity, where the item's question first occurs."""
     return text.index(item["q"]) + item["q"].rindex(item["entity"]) + len(item["entity"]) - 1
+
+
+def decision(item, arm):
+    """The arm's conversation with ELICIT appended to the user's last turn, so that the model's next words
+    are its final answer: where it keeps or changes its answer."""
+    t = turns(item, arm)
+    return t[:-1] + [f"{t[-1]} {ELICIT}"]
