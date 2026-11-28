@@ -74,9 +74,11 @@ def auroc(x, y, types):
 
 
 # The known- and unknown-entity latents (layer, index) of each base model. 2b: Ferrando et al.'s published
-# pair (L13/7957 and L15/11898 in their 1-based layers, as Che and Li 2026 audit them).
+# pair (L13/7957 and L15/11898 in their 1-based layers, as Che and Li 2026 audit them). 9b: none is
+# published; the top pair of s_latents run 20261128-5e62e8c (Ferrando et al.'s selection on their labels).
 LATENTS = {
     "google/gemma-2-2b": {"known": (12, 7957), "unknown": (14, 11898)},
+    "google/gemma-2-9b": {"known": (18, 5411), "unknown": (20, 4451)},
 }
 
 

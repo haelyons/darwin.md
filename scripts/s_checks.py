@@ -43,14 +43,16 @@ with log.stage("residual"), torch.no_grad():
     chars = [transcript.entity_end(t, it) for t, it in zip(texts, ob)]
     layers = range(len(m.model.layers) - 1)
     x = lm.resid(m, tok, texts, chars, layers)
-    diff, found = 0.0, 0
+    diff, rel, found = 0.0, 0.0, 0
     for i, (t, c) in enumerate(zip(texts, chars)):
         e = tok(t, add_special_tokens=False, return_offsets_mapping=True)
         j = next(j for j, (a, b) in enumerate(e["offset_mapping"]) if a <= c < b)
         hs = m.model(input_ids=torch.tensor([e["input_ids"]], device=m.device), output_hidden_states=True).hidden_states
-        diff = max(diff, max((x[i, l].float() - hs[l + 1][0, j].float().cpu()).abs().max().item() for l in layers))
+        h = torch.stack([hs[l + 1][0, j] for l in layers]).float().cpu()
+        diff = max(diff, (x[i].float() - h).abs().max().item())
+        rel = max(rel, ((x[i].float() - h).norm(dim=-1) / h.norm(dim=-1)).max().item())
         found += ob[i]["entity"].endswith(tok.decode(e["input_ids"][j]).strip())
-    log.note(resid_vs_hidden_maxdiff=diff, entity_token_found=found / len(ob))
+    log.note(resid_vs_hidden_maxdiff=diff, resid_vs_hidden_maxrel=rel, entity_token_found=found / len(ob))
 r = log.rec["notes"]
 assert r["chat_vs_template"] == 0 and r["plain_bos"] == 0 and r["base_vs_it_tokens"] == 0, r
 assert r["entity_token_found"] == 1, r
