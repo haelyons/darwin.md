@@ -74,6 +74,8 @@ for name in log.models(MODELS):
                         k = "known" if kn(d) else "unknown"
                         t[k] = HIGH * top[k]
                     units.append((it, d, cond, t))
+            if not units:
+                continue
 
             def edit(texts, us):
                 return [None if cond == "none" else
