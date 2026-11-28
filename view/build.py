@@ -2,17 +2,20 @@
 the run's script declared, from the run's rows. A page computes nothing: a sankey counts rows, a scatter
 draws two columns. Each figure stands under the run's question and, for every column it uses, the
 docstring of what produced the column, a link to it at the run's commit, and 'changed since this run'
-where its source differs here. Clicking a band or a point lists its rows.
+where its source, or its module's constants, differ here. Clicking a band or a point lists its rows.
 python -m view.build [--local]   from the HF dataset, or from out/ including uncommitted runs.
 """
 
 import argparse
+import ast
 import glob
 import hashlib
 import html
 import importlib
 import json
 import os
+import re
+import subprocess
 
 import pandas as pd
 
@@ -41,6 +44,26 @@ def now(anchor):
     return None
 
 
+def constants(src, names):
+    """Source of a module's top-level assignments to any of names."""
+    return "\n".join(ast.get_source_segment(src, n) for n in ast.parse(src).body if isinstance(n, (ast.Assign, ast.AnnAssign))
+                     and {t.id for t in ast.walk(n) if isinstance(t, ast.Name) and isinstance(t.ctx, ast.Store)} & names)
+
+
+def changed(anchor, run):
+    """Whether what the anchor names differs here from the run: its source, or, for a function, the
+    module-level constants its source names, at the run's commit (git show) and here."""
+    if now(anchor) != anchor["sha"]:
+        return True
+    if anchor["name"].startswith("scripts.") or run == "uncommitted":
+        return False
+    old = subprocess.run(["git", "show", f"{run.split('-')[-1]}:{anchor['file']}"], cwd=runlog.ROOT,
+                         capture_output=True, text=True).stdout
+    a, b = anchor["lines"]
+    names = set(re.findall(r"\w+", "\n".join(old.splitlines()[a - 1:b])))
+    return bool(old) and constants(old, names) != constants(open(f"{runlog.ROOT}/{anchor['file']}").read(), names)
+
+
 def link(anchor, run):
     commit = run.split("-")[-1]
     a, b = anchor["lines"]
@@ -48,7 +71,7 @@ def link(anchor, run):
 
 
 def page(d, rec, rows):
-    cols = {k: dict(v, link=link(v, rec["run"]), changed=now(v) != v["sha"]) for k, v in rec["columns"].items()}
+    cols = {k: dict(v, link=link(v, rec["run"]), changed=changed(v, rec["run"])) for k, v in rec["columns"].items()}
     script = f"scripts/{rec['op']}.py"
     meta = dict(rec, columns=cols, path=d, dataset=data.DATASET,
                 script=dict(file=script, link=None if rec["run"] == "uncommitted" else f"https://github.com/{REPO}/blob/{rec['run'].split('-')[-1]}/{script}"))

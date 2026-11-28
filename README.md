@@ -1,3 +1,5 @@
+![obscure-s_trace-20261128-22dcff3](obscure-s_trace-20261128-22dcff3.png)
+
 ![obscure-s_interchange-20261128-1d8eb97](obscure-s_interchange-20261128-1d8eb97.png)
 
 ![facts82-s_behaviour-20261128-b7daad0](facts82-s_behaviour-20261128-b7daad0.png)
