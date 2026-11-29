@@ -87,6 +87,6 @@ for name in log.models([x for names in MODELS.values() for x in names]):
                                           thought=sum(x[4] is not None for v in got.values() for x in v),
                                           thought_closed=sum(bool(x[4]) for v in got.values() for x in v))
             log.note(**notes)
+    log.rows(pd.DataFrame(rows))  # after every model, so a later failure keeps what is done
     del m
     torch.cuda.empty_cache()
-log.rows(pd.DataFrame(rows))

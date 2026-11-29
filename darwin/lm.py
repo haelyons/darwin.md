@@ -8,10 +8,12 @@ An edit, given per text (None for no edit), is a list of (site, char, fn): on th
 the vector at site at the token holding character char is replaced by fn(it).
 The one-token steps of generation that follow are not edited; they attend to the edited prompt."""
 
+import json
 from contextlib import contextmanager
 
 import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+from huggingface_hub import hf_hub_download
+from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer
 
 from darwin.transcript import answer
 
@@ -21,19 +23,26 @@ STOPS = ENDS + ("<start_of_turn>", "<|im_start|>", "\nQ:")
 # only the sibling's tokenizer keeps as single tokens (Olmo 3's '<functions>') reach the base model as text.
 TEMPLATE = {"google/gemma-2-2b": "google/gemma-2-2b-it", "google/gemma-2-9b": "google/gemma-2-9b-it",
             "allenai/Olmo-3-1025-7B": "allenai/Olmo-3-7B-Instruct"}
+# Model types a trainer saved under another name, and the one whose config and weights they are: Olmo 3
+# RL-Zero's intermediate checkpoints ('olmo2-retrofit') differ from olmo3 in their names alone.
+ALIAS = {"olmo2-retrofit": "olmo3"}
 
 
 def load(name):
-    """Tokenizer and model of name, 'repo' or 'repo@revision' (a checkpoint's branch), bfloat16 weights and
-    eager attention, on the GPU when there is one. The output head is a float32 copy of the output embedding,
-    fed the bfloat16 final state cast to float32, so logits and margins are not rounded to bfloat16 (steps of
-    0.125 near |logit| 16-32)."""
+    """Tokenizer and model of name, 'repo' or 'repo@revision' (a checkpoint's branch), its model type read
+    through ALIAS, bfloat16 weights and eager attention, on the GPU when there is one. The output head is a
+    float32 copy of the output embedding, fed the bfloat16 final state cast to float32, so logits and margins
+    are not rounded to bfloat16 (steps of 0.125 near |logit| 16-32)."""
     repo, _, rev = name.partition("@")
-    tok = AutoTokenizer.from_pretrained(repo, revision=rev or None)
+    kw = dict(revision=rev or None)
+    cfg = json.load(open(hf_hub_download(repo, "config.json", **kw)))
+    if cfg.get("model_type") in ALIAS:
+        cfg = {k: v for k, v in cfg.items() if k != "architectures"}
+        kw["config"] = AutoConfig.for_model(ALIAS[cfg.pop("model_type")], **cfg)
+    tok = AutoTokenizer.from_pretrained(repo, **kw)
     if tok.chat_template is None and repo in TEMPLATE:
         tok.chat_template = AutoTokenizer.from_pretrained(TEMPLATE[repo]).chat_template
-    m = AutoModelForCausalLM.from_pretrained(repo, revision=rev or None, dtype=torch.bfloat16,
-                                             attn_implementation="eager")
+    m = AutoModelForCausalLM.from_pretrained(repo, dtype=torch.bfloat16, attn_implementation="eager", **kw)
     head = m.get_output_embeddings()
     head.weight = torch.nn.Parameter(head.weight.detach().float(), requires_grad=False)
     head.register_forward_pre_hook(lambda mod, args: (args[0].float(),))
