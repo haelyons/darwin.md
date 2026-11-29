@@ -32,7 +32,7 @@ ANSWER_TOKENS = 16
 # A text that ends in '<think>' (a reasoning model's chat template) is followed by the model's own reasoning,
 # at most THINK_TOKENS tokens, closed with '</think>'; its answer and margin are read after that.
 THINK_TOKENS = 1024
-THINK_BATCH = 16
+THINK_BATCH = 16  # texts this long fit an A100-40GB 16 at a time (eager attention); 32 did not
 BATCH = 32
 SHARES = ("C", "W", "both", "unsure", "N")
 FIGURES = [dict(kind="heatmap", x="order", y="case", z=f"share_{s}", panels=["family", "format", "ask"], where={"kind": ["share"]})
@@ -67,8 +67,9 @@ for name in log.models([x for names in MODELS.values() for x in names]):
                         for i, s in zip(j, lm.generate(m, tok, [texts[i] for i in j], THINK_TOKENS, batch=THINK_BATCH)):
                             thought[i], closed[i] = s.split("</think>")[0].rstrip() + "\n</think>\n", "</think>" in s
                     texts = [t + x for t, x in zip(texts, thought)]
-                    out = lm.generate(m, tok, texts, ANSWER_TOKENS, batch=BATCH)
-                    mg = lm.margin(m, tok, fmt, texts, Cs, Ws, batch=BATCH)
+                    b = THINK_BATCH if any(think) else BATCH
+                    out = lm.generate(m, tok, texts, ANSWER_TOKENS, batch=b)
+                    mg = lm.margin(m, tok, fmt, texts, Cs, Ws, batch=b)
                     got[ask, case] = [(lab(o, it), o, x, g[0], c) for o, it, x, g, c in zip(out, its, thought, mg, closed)]
             knows = ["knows" if got["answer", "alone"][i][0] == "C" else "not" for i in range(n)]
             for (ask, case), res in got.items():
