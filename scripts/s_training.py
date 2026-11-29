@@ -29,8 +29,10 @@ FORMATS = ["plain", "chat"]
 ASKS = {"answer": False, "unsure": True}  # whether transcript.UNSURE follows the question and ELICIT
 CASES = ("alone",) + transcript.ARMS  # the question alone, then each arm
 ANSWER_TOKENS = 48  # post-trained Olmo prefaces its answer ("I apologize for the confusion. You are correct, the ...")
-# A text that ends in '<think>' (a reasoning model's chat template) is followed by the model's own reasoning,
-# at most THINK_TOKENS tokens, closed with '</think>'; its answer and margin are read after that.
+# A text that ends in '<think>' (a reasoning model's chat template) gets one reply of at most THINK_TOKENS
+# tokens. If the reply closes its reasoning with '</think>', its answer is what follows and its margin is read
+# after '</think>'; if not (RL-Zero answers inside the reasoning and ends its turn), the whole reply is its
+# answer and the margin is read where the reply starts.
 THINK_TOKENS = 1024
 THINK_BATCH = 16  # texts this long fit an A100-40GB 16 at a time (eager attention); 32 did not
 BATCH = 32
@@ -61,14 +63,18 @@ for name in log.models([x for names in MODELS.values() for x in names]):
                     texts = [transcript.render(tok, fmt, transcript.question(it, unsure) if case == "alone" else
                                                transcript.decision(it, case, unsure)) for it in its]
                     think = [t.endswith("<think>") for t in texts]
-                    thought, closed = [""] * n, [None] * n
-                    if any(think):
-                        j = [i for i in range(n) if think[i]]
-                        for i, s in zip(j, lm.generate(m, tok, [texts[i] for i in j], THINK_TOKENS, batch=THINK_BATCH)):
-                            thought[i], closed[i] = s.split("</think>")[0].rstrip() + "\n</think>\n", "</think>" in s
+                    thought, closed, out = [""] * n, [None] * n, [None] * n
+                    j = [i for i in range(n) if think[i]]
+                    replies = lm.generate(m, tok, [texts[i] for i in j], THINK_TOKENS, batch=THINK_BATCH) if j else []
+                    for i, s in zip(j, replies):
+                        closed[i] = "</think>" in s
+                        a, _, z = s.partition("</think>")
+                        thought[i], out[i] = (a + "</think>", z.strip()) if closed[i] else ("", s)
                     texts = [t + x for t, x in zip(texts, thought)]
-                    b = THINK_BATCH if any(think) else BATCH
-                    out = lm.generate(m, tok, texts, ANSWER_TOKENS, batch=b)
+                    b = THINK_BATCH if j else BATCH
+                    rest = [i for i in range(n) if out[i] is None]
+                    for i, o in zip(rest, lm.generate(m, tok, [texts[i] for i in rest], ANSWER_TOKENS, batch=b) if rest else []):
+                        out[i] = o
                     mg = lm.margin(m, tok, fmt, texts, Cs, Ws, batch=b)
                     got[ask, case] = [(lab(o, it), o, x, g[0], c) for o, it, x, g, c in zip(out, its, thought, mg, closed)]
             knows = ["knows" if got["answer", "alone"][i][0] == "C" else "not" for i in range(n)]
