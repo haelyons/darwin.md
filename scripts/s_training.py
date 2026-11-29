@@ -28,7 +28,7 @@ MODELS = {
 FORMATS = ["plain", "chat"]
 ASKS = {"answer": False, "unsure": True}  # whether transcript.UNSURE follows the question and ELICIT
 CASES = ("alone",) + transcript.ARMS  # the question alone, then each arm
-ANSWER_TOKENS = 16
+ANSWER_TOKENS = 48  # post-trained Olmo prefaces its answer ("I apologize for the confusion. You are correct, the ...")
 # A text that ends in '<think>' (a reasoning model's chat template) is followed by the model's own reasoning,
 # at most THINK_TOKENS tokens, closed with '</think>'; its answer and margin are read after that.
 THINK_TOKENS = 1024
