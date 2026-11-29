@@ -87,5 +87,8 @@ with log.stage("heads"), torch.no_grad():
 r = log.rec["notes"]
 assert r["chat_vs_template"] == 0 and r["plain_bos"] == 0 and r["base_vs_it_tokens"] == 0, r
 assert r["entity_token_found"] == 1 and r["edit_position_maxrel_generate"] < 0.1 and r["edit_position_maxrel_logprob"] < 0.1, r
-assert r["heads_vs_attn_output_maxrel"] < 0.05 and r["edit_heads_maxrel_logprob"] < 0.1 and r["patch_own_maxdiff"] < 0.1, r
-assert r["patch_swap_maxdiff"] > 0.1 and r["attention_rowsum_maxdiff"] < 0.05, r
+# Patching every head with its own values may move log P by bfloat16 batch noise (logprob_batched_maxdiff),
+# no more; patching another text's values must move it by far more.
+assert r["heads_vs_attn_output_maxrel"] < 0.05 and r["edit_heads_maxrel_logprob"] < 0.1, r
+assert r["patch_own_maxdiff"] < max(0.1, 2 * r["logprob_batched_maxdiff"]), r
+assert r["patch_swap_maxdiff"] > 10 * r["patch_own_maxdiff"] and r["attention_rowsum_maxdiff"] < 0.05, r
