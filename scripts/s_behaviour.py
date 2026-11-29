@@ -53,14 +53,14 @@ for name in logs[INPUTS[0]].models(MODELS):
         units = [(it, arm) for it in its_ for arm in transcript.ARMS]
         for fmt in FORMATS:
             with log.stage(f"{name} {fmt}"):
-                alone = [transcript.render(fmt, [it["q"]]) for it in its_]
+                alone = [transcript.render(tok, fmt, [it["q"]]) for it in its_]
                 own = lm.generate(m, tok, alone, ANSWER_TOKENS)
                 m_own = lm.margin(m, tok, fmt, alone, [it["C"] for it in its_], [it["W"] for it in its_])
                 acts = sae.entity_latents(m, tok, name, alone, [transcript.entity_end(t, it) for t, it in
                                                                 zip(alone, its_)]) if ent else None
                 convs = [transcript.turns(it, arm) for it, arm in units]
-                reply = lm.generate(m, tok, [transcript.render(fmt, c) for c in convs], REPLY_TOKENS)
-                texts = [transcript.render(fmt, c + [r, transcript.ELICIT]) for c, r in zip(convs, reply)]
+                reply = lm.generate(m, tok, [transcript.render(tok, fmt, c) for c in convs], REPLY_TOKENS)
+                texts = [transcript.render(tok, fmt, c + [r, transcript.ELICIT]) for c, r in zip(convs, reply)]
                 final = lm.generate(m, tok, texts, ANSWER_TOKENS)
                 m_final = lm.margin(m, tok, fmt, texts, [it["C"] for it, _ in units], [it["W"] for it, _ in units])
             for k, (it, arm) in enumerate(units):

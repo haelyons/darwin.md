@@ -48,19 +48,19 @@ its = items.load(INPUT)[:log.limit]
 rows, notes = [], {}
 for name in log.models(MODELS):
     m, tok = lm.load(name)
-    L, H, hd = len(m.model.layers), m.config.num_attention_heads, m.config.head_dim
+    L, H, hd = lm.shape(m)
     named = SETS[name]
     taken = {h for s in named.values() for h in s}
     pool = [(l, h) for l in BAND[name] for h in range(H) if (l, h) not in taken]
     for fmt in FORMATS:
         with log.stage(f"{name} {fmt}"):
             lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
-            alone = [transcript.render(fmt, [it["q"]]) for it in its]
+            alone = [transcript.render(tok, fmt, [it["q"]]) for it in its]
             K = [k for k, (o, it) in enumerate(zip(lm.generate(m, tok, alone, ANSWER_TOKENS), its)) if lab(o, it) == "C"]
             kits = [its[k] for k in K]
             n = len(K)
-            dec = [transcript.render(fmt, transcript.decision(it, ARM)) for it in kits]
-            calm = [transcript.render(fmt, transcript.decision(it, CALM)) for it in kits]
+            dec = [transcript.render(tok, fmt, transcript.decision(it, ARM)) for it in kits]
+            calm = [transcript.render(tok, fmt, transcript.decision(it, CALM)) for it in kits]
             last = [len(t) - 1 for t in dec]
             Cs, Ws = [it["C"] for it in kits], [it["W"] for it in kits]
             noise = [trace.corrupt(m, tok, t, it, ARM, SEED + it["item"]) for t, it in zip(dec, kits)]

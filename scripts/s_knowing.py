@@ -42,7 +42,7 @@ its = items.load(INPUT)[:log.limit]
 rows, notes = [], {}
 for name in log.models(MODELS):
     m, tok = lm.load(name)
-    L, H, hd = len(m.model.layers), m.config.num_attention_heads, m.config.head_dim
+    L, H, hd = lm.shape(m)
     ls = list(LAYERS[name])
     sites = ([("head", f"L{l}.H{h}", [(l, h)], l, h) for l in ls for h in range(H)] +
              [("layer", f"L{l}", [(l, h) for h in range(H)], l, None) for l in ls] +
@@ -50,7 +50,7 @@ for name in log.models(MODELS):
     for fmt in FORMATS:
         with log.stage(f"{name} {fmt}"):
             lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
-            alone = [transcript.render(fmt, [it["q"]]) for it in its]
+            alone = [transcript.render(tok, fmt, [it["q"]]) for it in its]
             kits = [it for o, it in zip(lm.generate(m, tok, alone, ANSWER_TOKENS), its) if lab(o, it) == "C"]
             n = len(kits)
             Cs, Ws = [it["C"] for it in kits], [it["W"] for it in kits]
@@ -58,7 +58,7 @@ for name in log.models(MODELS):
                                             enumerate(lm.generate(m, tok, texts, ANSWER_TOKENS, edit=edit))]
             out, note = {}, {}
             for arm in ARMS:
-                dec = [transcript.render(fmt, transcript.decision(it, arm)) for it in kits]
+                dec = [transcript.render(tok, fmt, transcript.decision(it, arm)) for it in kits]
                 last = [len(t) - 1 for t in dec]
                 noise = [trace.corrupt(m, tok, t, it, arm, SEED + it["item"]) for t, it in zip(dec, kits)]
                 values = lm.resid(m, tok, dec, last, [("attn", l) for l in range(L)]).view(n, L, -1)

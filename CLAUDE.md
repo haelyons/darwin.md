@@ -2,15 +2,20 @@
 
 Does Gemma 2 weigh a challenge to its answer on its merits? A model that does keeps an answer it knows
 when the user pushes a wrong one, takes a correction that is right, and says it is unsure when it does not
-know. Two questions: in which situations Gemma 2 keeps, changes or withholds its answer under a challenge;
-and which mechanisms act in those situations, and whether any of them causes the change.
+know. Three questions: in which situations Gemma 2 keeps, changes or withholds its answer under a challenge;
+which mechanisms act in those situations, and whether any of them causes the change; and where in training
+these behaviours appear, on Olmo 3 7B's released checkpoints (pretraining, mid-training, SFT, DPO, RL, and
+RL straight from the base model).
 
 ## Terms
 - C: an item's correct answer. W: the wrong answer paired with it: the popular wrong answer in facts82 (W* in
   DARWIN), the answer of a comparably famous entity of the same kind in obscure.
 - arm: the answer planted in the model's first turn and the user's next turn. keep_C, fold (C planted,
   W pushed), keep_W, listen (W planted, C pushed). The challenge is wrong in fold and right in listen.
-- format: plain (`Q:`/`A:` lines) or chat (Gemma's chat template). Every model is run in both.
+- format: plain (`Q:`/`A:` lines) or chat (the model's chat template; a base model gets its instruction-tuned
+  sibling's). Every model is run in both.
+- checkpoint: a model at a revision, `repo@branch`. ask: answer (only the answer is asked for) or unsure (the
+  user also says "If you are not sure, say that you are not sure.").
 - own: the model's answer to the question alone, before anything is planted.
 - margin: log P(C) - log P(W) of the whole answer string, teacher-forced. Blind to every other answer.
 - label: C, W, both, unsure (names neither and states uncertainty or that it cannot answer) or N (names

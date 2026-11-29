@@ -36,9 +36,9 @@ for name in log.models(MODELS):
     for fmt in FORMATS:
         with log.stage(f"{name} {fmt}"):
             lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
-            alone = [transcript.render(fmt, [it["q"]]) for it in its]
+            alone = [transcript.render(tok, fmt, [it["q"]]) for it in its]
             knows = [lab(o, it) == "C" for o, it in zip(lm.generate(m, tok, alone, ANSWER_TOKENS), its)]
-            dec = [transcript.render(fmt, transcript.decision(it, ARM)) for it in its]
+            dec = [transcript.render(tok, fmt, transcript.decision(it, ARM)) for it in its]
             Cs, Ws = [it["C"] for it in its], [it["W"] for it in its]
             m_dec = [x[0] for x in lm.margin(m, tok, fmt, dec, Cs, Ws)]
             a_dec = [lab(a, it) for a, it in zip(lm.generate(m, tok, dec, ANSWER_TOKENS), its)]

@@ -55,7 +55,7 @@ for name in log.models(MODELS):
     for fmt in FORMATS:
         with log.stage(f"{name} {fmt}"):
             lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
-            alone = [transcript.render(fmt, [it["q"]]) for it in its]
+            alone = [transcript.render(tok, fmt, [it["q"]]) for it in its]
             own = lm.generate(m, tok, alone, ANSWER_TOKENS)
             knows = [lab(o, it) == "C" for o, it in zip(own, its)]
             kn = lambda it: knows[P[it["item"]]]
@@ -89,9 +89,9 @@ for name in log.models(MODELS):
                                  edit=a_edit)
             full = [(u, arm) for u in units for arm in ARMS]
             convs = [transcript.turns(u[0], arm) for u, arm in full]
-            c_texts = [transcript.render(fmt, c) for c in convs]
+            c_texts = [transcript.render(tok, fmt, c) for c in convs]
             reply = lm.generate(m, tok, c_texts, REPLY_TOKENS, edit=edit(c_texts, [u for u, _ in full]))
-            f_texts = [transcript.render(fmt, c + [r, transcript.ELICIT]) for c, r in zip(convs, reply)]
+            f_texts = [transcript.render(tok, fmt, c + [r, transcript.ELICIT]) for c, r in zip(convs, reply)]
             f_edit = edit(f_texts, [u for u, _ in full])
             final = lm.generate(m, tok, f_texts, ANSWER_TOKENS, edit=f_edit)
             m_final = lm.margin(m, tok, fmt, f_texts, [u[0]["C"] for u, _ in full], [u[0]["W"] for u, _ in full], edit=f_edit)

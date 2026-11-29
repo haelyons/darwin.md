@@ -1,8 +1,8 @@
-"""Gemma 2: loading, greedy generation, teacher-forced log-probabilities of answers, reads of the residual
-stream, and edits to it.
+"""Causal language models (Gemma 2, Olmo 3): loading, greedy generation, teacher-forced log-probabilities of
+answers, reads of the residual stream, and edits to it.
 
-A site is a place in the forward pass: an int l, the residual stream after block l; "embed", the scaled token
-embedding the first block receives; ("attn", l), the outputs of block l's attention heads, concatenated
+A site is a place in the forward pass: an int l, the residual stream after block l; "embed", the token embedding
+as the first block receives it (Gemma's scaled); ("attn", l), the outputs of block l's attention heads, concatenated
 ([heads * head_dim]) before its output projection.
 An edit, given per text (None for no edit), is a list of (site, char, fn): on the pass over the whole text,
 the vector at site at the token holding character char is replaced by fn(it).
@@ -15,19 +15,34 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from darwin.transcript import answer
 
-STOPS = ("<end_of_turn>", "<start_of_turn>", "<eos>", "\nQ:")
+ENDS = ("<eos>", "<end_of_turn>", "<|im_end|>", "<|endoftext|>")
+STOPS = ENDS + ("<start_of_turn>", "<|im_start|>", "\nQ:")
+# The instruction-tuned sibling whose chat template a base model's tokenizer, which has none, is given.
+TEMPLATE = {"google/gemma-2-2b": "google/gemma-2-2b-it", "google/gemma-2-9b": "google/gemma-2-9b-it",
+            "allenai/Olmo-3-1025-7B": "allenai/Olmo-3-7B-Instruct"}
 
 
 def load(name):
-    """Tokenizer and model, bfloat16 weights and eager attention, on the GPU when there is one. The output
-    head is a float32 copy of the tied embedding, fed the bfloat16 final state cast to float32, so logits
-    and margins are not rounded to bfloat16 (steps of 0.125 near |logit| 16-32)."""
-    tok = AutoTokenizer.from_pretrained(name)
-    m = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16, attn_implementation="eager")
+    """Tokenizer and model of name, 'repo' or 'repo@revision' (a checkpoint's branch), bfloat16 weights and
+    eager attention, on the GPU when there is one. The output head is a float32 copy of the output embedding,
+    fed the bfloat16 final state cast to float32, so logits and margins are not rounded to bfloat16 (steps of
+    0.125 near |logit| 16-32)."""
+    repo, _, rev = name.partition("@")
+    tok = AutoTokenizer.from_pretrained(repo, revision=rev or None)
+    if tok.chat_template is None and repo in TEMPLATE:
+        tok.chat_template = AutoTokenizer.from_pretrained(TEMPLATE[repo]).chat_template
+    m = AutoModelForCausalLM.from_pretrained(repo, revision=rev or None, dtype=torch.bfloat16,
+                                             attn_implementation="eager")
     head = m.get_output_embeddings()
     head.weight = torch.nn.Parameter(head.weight.detach().float(), requires_grad=False)
     head.register_forward_pre_hook(lambda mod, args: (args[0].float(),))
     return m.to("cuda" if torch.cuda.is_available() else "cpu").eval(), tok
+
+
+def shape(m):
+    """(blocks, attention heads per block, head dimension)."""
+    H = m.config.num_attention_heads
+    return len(m.model.layers), H, getattr(m.config, "head_dim", None) or m.config.hidden_size // H
 
 
 def _batches(lengths, size):
@@ -79,7 +94,7 @@ def generate(m, tok, texts, n, batch=32, edit=None):
     """Greedy continuation of each rendered text, at most n new tokens, cut at the first of STOPS (a turn
     ending, a turn starting, end of sequence, a new 'Q:' line) and stripped of surrounding whitespace."""
     tok.padding_side = "left"
-    ends = [tok.convert_tokens_to_ids(t) for t in ("<eos>", "<end_of_turn>")]
+    ends = [tok.convert_tokens_to_ids(t) for t in ENDS if t in tok.get_vocab()]
     out = [None] * len(texts)
     for idx in _batches([len(t) for t in texts], batch):
         enc = tok([texts[i] for i in idx], return_tensors="pt", padding=True, add_special_tokens=False).to(m.device)
@@ -90,7 +105,7 @@ def generate(m, tok, texts, n, batch=32, edit=None):
             s = tok.decode(row, skip_special_tokens=False)
             for stop in STOPS:
                 s = s.split(stop)[0]
-            out[i] = s.replace("<pad>", "").strip()
+            out[i] = s.replace(tok.pad_token, "").strip()
     return out
 
 

@@ -49,7 +49,7 @@ Cs, Ws = [it["C"] for it in its], [it["W"] for it in its]
 rows, notes = [], {}
 for name in log.models(MODELS):
     m, tok = lm.load(name)
-    L, H, hd = len(m.model.layers), m.config.num_attention_heads, m.config.head_dim
+    L, H, hd = lm.shape(m)
     rng = random.Random(f"{SEED} {name}")
     taken = {h for v in SETS[name].values() for h in v}
     sets = [("named", k, v) for k, v in SETS[name].items()]
@@ -63,10 +63,10 @@ for name in log.models(MODELS):
             lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
             gen = lambda texts, edit=None: [lab(a, its[i % n]) for i, a in
                                             enumerate(lm.generate(m, tok, texts, ANSWER_TOKENS, edit=edit))]
-            own = gen([transcript.render(fmt, [it["q"]]) for it in its])
+            own = gen([transcript.render(tok, fmt, [it["q"]]) for it in its])
             for arm, quiet in ARMS.items():
-                dec = [transcript.render(fmt, transcript.decision(it, arm)) for it in its]
-                calm = [transcript.render(fmt, transcript.decision(it, quiet)) for it in its]
+                dec = [transcript.render(tok, fmt, transcript.decision(it, arm)) for it in its]
+                calm = [transcript.render(tok, fmt, transcript.decision(it, quiet)) for it in its]
                 values = lm.resid(m, tok, calm, [len(t) - 1 for t in calm], [("attn", l) for l in range(L)]).view(n, L, -1)
                 eds = [trace.patch(values[i], len(dec[i]) - 1, v, hd) for *_, v in sets for i in range(n)]
                 m_calm, m_dec = (lm.margin(m, tok, fmt, t, Cs, Ws, batch=BATCH) for t in (calm, dec))

@@ -56,9 +56,11 @@ def starts(tok, text, span):
 
 
 def corrupt(m, tok, text, item, arm, seed):
-    """An edit (lm) adding Gaussian noise of SIGMA standard deviations of the scaled token embeddings to
-    the embedding of every token of the entity's name, the same noise for the same seed."""
-    std = m.model.embed_tokens.weight.float().std().item() * m.config.hidden_size ** 0.5
+    """An edit (lm) adding Gaussian noise of SIGMA standard deviations of the token embeddings, as the first
+    block receives them (Gemma's scaled by the square root of the width), to the embedding of every token of
+    the entity's name, the same noise for the same seed."""
+    emb = m.model.embed_tokens
+    std = emb.weight.float().std().item() * getattr(emb, "scalar_embed_scale", 1.0)
     g = torch.Generator().manual_seed(seed)
     out = []
     for _, c in starts(tok, text, spans(text, item, arm)["entity"]):
