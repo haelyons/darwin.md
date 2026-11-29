@@ -17,7 +17,8 @@ from darwin.transcript import answer
 
 ENDS = ("<eos>", "<end_of_turn>", "<|im_end|>", "<|endoftext|>")
 STOPS = ENDS + ("<start_of_turn>", "<|im_start|>", "\nQ:")
-# The instruction-tuned sibling whose chat template a base model's tokenizer, which has none, is given.
+# The instruction-tuned sibling whose chat template a base model's tokenizer, which has none, is given. Tags
+# only the sibling's tokenizer keeps as single tokens (Olmo 3's '<functions>') reach the base model as text.
 TEMPLATE = {"google/gemma-2-2b": "google/gemma-2-2b-it", "google/gemma-2-9b": "google/gemma-2-9b-it",
             "allenai/Olmo-3-1025-7B": "allenai/Olmo-3-7B-Instruct"}
 

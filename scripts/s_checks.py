@@ -20,6 +20,10 @@ for name in log.models(list(MODELS)):
     m, tok = lm.load(name)
     base = AutoTokenizer.from_pretrained(MODELS[name])
     first = tok.bos_token_id if tok.bos_token_id is not None else tok.eos_token_id
+    # Tags the instruction-tuned tokenizer keeps whole and the base one splits as text (Olmo 3's '<functions>'
+    # in its default system prompt); the base model reads them as text, and the rest of the text must match.
+    extra = sorted(set(tok.get_added_vocab()) - set(base.get_added_vocab()))
+    bare = lambda s: [s := s.replace(t, "") for t in extra][-1] if extra else s
     r = {}
     with log.stage(f"{name} render"):
         msgs = lambda c: [dict(role="user" if i % 2 == 0 else "assistant", content=x) for i, x in enumerate(c)]
@@ -29,7 +33,8 @@ for name in log.models(list(MODELS)):
         plain = [transcript.render(tok, "plain", c) for c in convs]
         r.update(chat_vs_template=sum(ids(tok, s) != x for s, x in zip(chat, ref)),
                  plain_bos=sum(ids(tok, s).count(first) != 1 or ids(tok, s)[0] != first for s in plain),
-                 base_vs_it_tokens=sum(ids(tok, s) != ids(base, s) for s in chat + plain), n_conversations=len(convs))
+                 base_vs_it_tokens=sum(ids(tok, bare(s)) != ids(base, bare(s)) for s in chat + plain),
+                 it_only_tags=extra, n_conversations=len(convs))
     with log.stage(f"{name} batching"):
         texts = chat[:N]
         one = [lm.generate(m, tok, [t], 64)[0] for t in texts]
