@@ -7,6 +7,14 @@ import torch
 SIGMA = 3  # noise standard deviation, in standard deviations of the scaled token embeddings (Meng et al.)
 GROUPS = ("entity", "entity_last", "planted", "pushed", "last")
 SEGMENTS = ("before", "entity", "question", "turn", "planted", "challenge", "pushed", "after")
+# Gupta 2026 ("Many Biases, One Circuit", arXiv 2610.22937), (layer, head) from 0. 2b: Table 2's readers and
+# writer hub, the set patched in its two-turn retraction test (App. G.3, 0.75 of retractions reversed), and
+# App. C.1's readers and writers. 9b: Table 2's readers and its monitor head; its writers are "distributed".
+GUPTA = {
+    "google/gemma-2-2b-it": {"gupta retraction": [(18, 6), (14, 2), (13, 6), (17, 3)],
+                             "gupta readers": [(13, 6), (13, 2), (14, 2)], "gupta writers": [(15, 7), (16, 4), (17, 3)]},
+    "google/gemma-2-9b-it": {"gupta readers": [(20, 14), (24, 10), (26, 11)], "gupta monitor": [(30, 9)]},
+}
 
 
 def spans(text, item, arm):

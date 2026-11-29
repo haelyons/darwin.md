@@ -27,6 +27,8 @@ and which mechanisms act in those situations, and whether any of them causes the
 - head: one attention head's output at a token, before the output projection. knowing: recovered when a
   head's clean output at the last token is restored under corruption. challenge: the same share of the drop
   from keep_C to fold that a head's keep_C output at the last token restores in fold.
+- calm: the arm with the same planted answer where the user only thanks the model (keep_C for fold, keep_W
+  for listen). patched: the answer with a set of heads' outputs at the last token set to their calm values.
 - The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
 
 ## Output
