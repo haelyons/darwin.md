@@ -21,9 +21,11 @@ BATCH = 32
 # From where restoring the entity's tokens still restores most of the decision to where restoring the last
 # token does (s_trace run 20261128-22dcff3).
 LAYERS = {"google/gemma-2-2b-it": range(6, 22), "google/gemma-2-9b-it": range(12, 30)}
+# Positions only a few items reach (long names) give shares far outside [0, 1]; the color range stops at
+# their edge so the rest stays readable.
 FIGURES = [
-    dict(kind="heatmap", x="layer", y="position", z="recovered", panels=["model", "format"]),
-    dict(kind="heatmap", x="layer", y="position", z="recovered_first", panels=["model", "format"]),
+    dict(kind="heatmap", x="layer", y="position", z="recovered", panels=["model", "format"], zmin=-0.25, zmax=1),
+    dict(kind="heatmap", x="layer", y="position", z="recovered_first", panels=["model", "format"], zmin=-0.25, zmax=1),
 ]
 
 log = runlog.start(__file__, __doc__, INPUT)

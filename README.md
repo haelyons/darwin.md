@@ -1,3 +1,7 @@
+![obscure-s_heads-20261129-3d2be41](obscure-s_heads-20261129-3d2be41.png)
+
+![obscure-s_positions-20261129-3d2be41](obscure-s_positions-20261129-3d2be41.png)
+
 ![obscure-s_trace-20261128-22dcff3](obscure-s_trace-20261128-22dcff3.png)
 
 ![obscure-s_interchange-20261128-1d8eb97](obscure-s_interchange-20261128-1d8eb97.png)
