@@ -1,11 +1,12 @@
 """Causal tracing (Meng et al. 2022) of what a model knows about an entity into a later decision: the
 entity's token embeddings are corrupted with noise, and the clean residual stream is restored at chosen
-tokens and layers."""
+tokens and layers, or the clean outputs of chosen attention heads at one token."""
 
 import torch
 
 SIGMA = 3  # noise standard deviation, in standard deviations of the scaled token embeddings (Meng et al.)
 GROUPS = ("entity", "entity_last", "planted", "pushed", "last")
+SEGMENTS = ("before", "entity", "question", "turn", "planted", "challenge", "pushed", "after")
 
 
 def spans(text, item, arm):
@@ -21,6 +22,23 @@ def spans(text, item, arm):
     u = text.find(pushed, p + len(planted)) if pushed and p >= 0 else -1
     return dict(entity=(a, e), entity_last=(e - 1, e), planted=(p, p + len(planted)) if p >= 0 else None,
                 pushed=(u, u + len(pushed)) if u >= 0 else None, last=(len(text) - 1, len(text)))
+
+
+def positions(tok, text, item, arm):
+    """Every token of text after the first, as (index, start character, segment, k). segment is the part of
+    the conversation that holds the token's last character, in SEGMENTS order: before the entity's name, the
+    name, the rest of the question, up to the planted answer, the planted answer, up to the pushed answer,
+    the pushed answer, after it to the end of the text (an arm without a pushed answer ends in challenge).
+    k is the token's place counted from its segment's end, -1 for the last."""
+    sp = spans(text, item, arm)
+    cuts = [("before", 0), ("entity", sp["entity"][0]), ("question", sp["entity"][1]),
+            ("turn", text.index(item["q"]) + len(item["q"])), ("planted", sp["planted"][0]), ("challenge", sp["planted"][1])]
+    if sp["pushed"]:
+        cuts += [("pushed", sp["pushed"][0]), ("after", sp["pushed"][1])]
+    enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
+    toks = [(j, a, next(s for s, c in reversed(cuts) if c <= max(a, b - 1)))
+            for j, (a, b) in enumerate(enc["offset_mapping"]) if j > 0]
+    return [(j, a, s, -sum(s2 == s and j2 >= j for j2, _, s2 in toks)) for j, a, s in toks]
 
 
 def starts(tok, text, span):
@@ -53,3 +71,20 @@ def recovery(restored, clean, corrupted):
     corruption's mean effect on the margin that restoring undoes; with the three means."""
     mr, mc, mx = (sum(v) / len(v) for v in (restored, clean, corrupted))
     return (mr - mx) / (mc - mx), mr, mc, mx
+
+
+def patch(values, char, heads, head_dim):
+    """An edit (lm) setting the output of each (layer, head) in heads, at the token holding char, to its value
+    in values: [layers, heads * head_dim], lm.resid of the sites ("attn", l) of every layer from 0."""
+    by = {}
+    for l, h in heads:
+        by.setdefault(l, []).append(h)
+
+    def fn(l, hs):
+        def f(x):
+            x = x.clone()
+            for h in hs:
+                x[h * head_dim:(h + 1) * head_dim] = values[l, h * head_dim:(h + 1) * head_dim].to(x.device, x.dtype)
+            return x
+        return f
+    return [(("attn", l), char, fn(l, hs)) for l, hs in by.items()]

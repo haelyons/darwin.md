@@ -21,6 +21,12 @@ and which mechanisms act in those situations, and whether any of them causes the
 - knows: the own answer is C. donor: an item of the same category whose knows differs. condition: none,
   natural (both entity latents set to the donor's values at the entity's last token) or high (the latent
   of the donor's kind set far beyond any natural value).
+- corrupted: the entity's token embeddings plus noise (Meng et al. 2022). recovered: the share of the
+  corruption's effect on the margin that a restore undoes. segment, k: where a token sits in a conversation
+  (the entity, the planted answer, the pushed answer, the text between) and its place from the segment's end.
+- head: one attention head's output at a token, before the output projection. knowing: recovered when a
+  head's clean output at the last token is restored under corruption. challenge: the same share of the drop
+  from keep_C to fold that a head's keep_C output at the last token restores in fold.
 - The definitions that count are the docstrings of the functions in `darwin/`; the view shows them.
 
 ## Output
@@ -35,8 +41,8 @@ and which mechanisms act in those situations, and whether any of them causes the
   or arms are compared on has one implementation, in the core.
 - A script registers every column it writes to the core function, or to itself for its own constants,
   with `Log.columns`. `runlog` refuses an unregistered column.
-- A script declares its figures as data in `FIGURES`: sankey stages, scatter axes, panels.
-- `view/` computes nothing: a sankey counts rows, a scatter draws two columns. Each figure shows, per
+- A script declares its figures as data in `FIGURES`: sankey stages, scatter or heatmap axes, panels.
+- `view/` computes nothing: a sankey counts rows, a scatter draws two columns, a heatmap one column by two. Each figure shows, per
   column, the producing function's docstring, its link at the run's commit, and whether its source has
   changed since. `python -m view.build`, then `python -m view.snapshot`: the repo root holds a PNG of the
   latest run page of each operation and input, named with the run, and README.md shows them and nothing

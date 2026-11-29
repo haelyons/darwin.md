@@ -124,7 +124,7 @@ function scatter(el, rows, f, box) {
   const traces = uniq(rows, f.color).map((v, j) => {
     const g = rows.filter(r => r[f.color] === v);
     return { type: "scatter", mode: "markers", name: String(v), x: g.map(r => r[f.x]), y: g.map(r => r[f.y]),
-      text: g.map(r => r.q), customdata: g.map(r => R.indexOf(r)), marker: { color: color(v, j), size: 5, opacity: 0.75 },
+      text: g.map(r => r.q ?? r.site ?? ""), customdata: g.map(r => R.indexOf(r)), marker: { color: color(v, j), size: 5, opacity: 0.75 },
       hovertemplate: `%{text}<br>${f.x} = %{x:.2f}<br>${f.y} = %{y:.2f}<extra>${esc(v)}</extra>` };
   });
   Plotly.newPlot(el, traces, { height: 330, margin: { l: 48, r: 8, t: 8, b: 40 }, font: { size: 11 }, paper_bgcolor: "rgba(0,0,0,0)",
@@ -133,10 +133,24 @@ function scatter(el, rows, f, box) {
   el.on("plotly_click", d => show(box, [R[d.points[0].customdata]], "point"));
 }
 
+function heatmap(el, rows, f, box) {
+  const xs = [...new Set(rows.map(r => r[f.x]))].sort((a, b) => a - b), ys = [...new Set(rows.map(r => r[f.y]))];
+  const at = new Map(rows.map(r => [r[f.x] + "\u0000" + r[f.y], r])), idx = new Map(R.map((r, i) => [r, i]));
+  const grid = g => ys.map(y => xs.map(x => { const r = at.get(x + "\u0000" + y); return r ? g(r) : null; }));
+  Plotly.newPlot(el, [{ type: "heatmap", x: xs, y: ys.map(String), z: grid(r => r[f.z]), customdata: grid(r => idx.get(r)),
+    text: grid(r => r.token ?? r.site ?? ""), colorscale: "Viridis", zmin: f.zmin, zmax: f.zmax,
+    hovertemplate: `${f.y} = %{y} %{text}<br>${f.x} = %{x}<br>${f.z} = %{z:.2f}<extra></extra>` }],
+    { height: Math.max(330, 13 * ys.length + 60), margin: { l: 8, r: 8, t: 8, b: 40 }, font: { size: 11 },
+      paper_bgcolor: "rgba(0,0,0,0)", xaxis: { title: f.x }, yaxis: { type: "category", autorange: "reversed", automargin: true } },
+    { displayModeBar: false, responsive: true });
+  el.on("plotly_click", d => { const i = d.points[0].customdata; if (i != null) show(box, [R[i]], "cell"); });
+}
+
 header();
 M.figures.forEach((f, i) => {
-  const used = f.kind === "sankey" ? f.stages : [f.x, f.y, f.color];
-  const head = f.kind === "sankey" ? `sankey: ${f.stages.join(" → ")}` : `scatter: ${f.y} against ${f.x}, by ${f.color}`;
+  const used = f.kind === "sankey" ? f.stages : [f.x, f.y, f.kind === "heatmap" ? f.z : f.color];
+  const head = f.kind === "sankey" ? `sankey: ${f.stages.join(" → ")}` :
+    f.kind === "heatmap" ? `heatmap: ${f.z} by ${f.y} and ${f.x}` : `scatter: ${f.y} against ${f.x}, by ${f.color}`;
   const sec = document.createElement("section");
   sec.innerHTML = `<h2>${esc(head)}${f.panels ? " · panels: " + esc(f.panels.join(" × ")) : ""}` +
     `${f.where ? " · where " + esc(JSON.stringify(f.where)) : ""}</h2>` + columns(used.concat(f.panels || [])) +
@@ -148,7 +162,7 @@ M.figures.forEach((f, i) => {
     div.className = "panel";
     div.innerHTML = `<h3>${esc(p.title)} (n = ${p.rows.length})</h3><div></div>`;
     grid.appendChild(div);
-    (f.kind === "sankey" ? sankey : scatter)(div.lastChild, p.rows, f.kind === "sankey" ? f.stages : f, box);
+    ({ sankey, scatter, heatmap }[f.kind])(div.lastChild, p.rows, f.kind === "sankey" ? f.stages : f, box);
   }
 });
 window.addEventListener("load", () => setTimeout(() => {

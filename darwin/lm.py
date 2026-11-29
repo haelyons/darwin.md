@@ -1,9 +1,11 @@
 """Gemma 2: loading, greedy generation, teacher-forced log-probabilities of answers, reads of the residual
 stream, and edits to it.
 
-An edit, given per text (None for no edit), is a list of (layer, char, fn): on the pass over the whole
-text, the residual stream after block layer (or the scaled token embedding the first block receives, when
-layer is "embed") at the token holding character char is replaced by fn(it).
+A site is a place in the forward pass: an int l, the residual stream after block l; "embed", the scaled token
+embedding the first block receives; ("attn", l), the outputs of block l's attention heads, concatenated
+([heads * head_dim]) before its output projection.
+An edit, given per text (None for no edit), is a list of (site, char, fn): on the pass over the whole text,
+the vector at site at the token holding character char is replaced by fn(it).
 The one-token steps of generation that follow are not edited; they attend to the edited prompt."""
 
 from contextlib import contextmanager
@@ -37,6 +39,16 @@ def _token(enc, char):
     return next(j for j, (a, b) in enumerate(enc["offset_mapping"]) if a <= char < b)
 
 
+def _hook(m, site, f):
+    """Registers f, called with the tensor [batch, tokens, d] at site on every forward pass; f changes it in
+    place or not at all."""
+    if site == "embed":
+        return m.model.embed_tokens.register_forward_hook(lambda mod, args, o: f(o))
+    if isinstance(site, tuple):
+        return m.model.layers[site[1]].self_attn.o_proj.register_forward_pre_hook(lambda mod, args: f(args[0]))
+    return m.model.layers[site].register_forward_hook(lambda mod, args, o: f(o))
+
+
 @contextmanager
 def _edited(m, tok, texts, edit, idx, shift):
     """Hooks applying edit[i] for the texts idx of a batch, text idx[r] in row r, its tokens moved right by
@@ -48,13 +60,13 @@ def _edited(m, tok, texts, edit, idx, shift):
             for layer, char, fn in edit[i]:
                 at.setdefault(layer, []).append((r, shift[r] + _token(enc, char), fn))
 
-    def hook(layer):
-        def f(mod, args, o):
+    def hook(site):
+        def f(o):
             if o.shape[1] > 1:
-                for r, t, fn in at[layer]:
+                for r, t, fn in at[site]:
                     o[r, t] = fn(o[r, t])
         return f
-    hooks = [(m.model.embed_tokens if l == "embed" else m.model.layers[l]).register_forward_hook(hook(l)) for l in at]
+    hooks = [_hook(m, site, hook(site)) for site in at]
     try:
         yield
     finally:
@@ -85,22 +97,26 @@ def generate(m, tok, texts, n, batch=32, edit=None):
 @torch.no_grad()
 def logprob(m, tok, texts, conts, batch=8, edit=None):
     """(log P(cont | text) summed over the tokens of cont, log P of its first token), in nats, for each
-    pair. Text and cont are tokenized apart and joined; padding is on the right."""
+    pair. Text and cont are tokenized apart and joined; padding is on the right. Logits are computed only
+    where they score cont."""
     P = [tok(t, add_special_tokens=False)["input_ids"] for t in texts]
     A = [tok(a, add_special_tokens=False)["input_ids"] for a in conts]
     full = [p + a for p, a in zip(P, A)]
     out = [None] * len(texts)
     for idx in _batches([len(f) for f in full], batch):
         ids = torch.full((len(idx), max(len(full[i]) for i in idx)), tok.pad_token_id)
-        mask = torch.zeros_like(ids)
+        mask, keep = torch.zeros_like(ids), torch.zeros(ids.shape, dtype=torch.bool)
         for r, i in enumerate(idx):
             ids[r, :len(full[i])] = torch.tensor(full[i])
             mask[r, :len(full[i])] = 1
+            keep[r, len(P[i]) - 1:len(full[i]) - 1] = True
         with _edited(m, tok, texts, edit, idx, [0] * len(idx)):
-            logits = m(input_ids=ids.to(m.device), attention_mask=mask.to(m.device)).logits
+            logits = m(input_ids=ids.to(m.device), attention_mask=mask.to(m.device), logits_to_keep=keep.to(m.device)).logits
+        at = 0
         for r, i in enumerate(idx):
-            p, a = len(P[i]), A[i]
-            lp = torch.log_softmax(logits[r, p - 1:p - 1 + len(a)].float(), -1)
+            a = A[i]
+            lp = torch.log_softmax(logits[at:at + len(a)].float(), -1)
+            at += len(a)
             t = lp[torch.arange(len(a)), torch.tensor(a, device=lp.device)].tolist()
             out[i] = (sum(t), t[0])
     return out
@@ -108,15 +124,15 @@ def logprob(m, tok, texts, conts, batch=8, edit=None):
 
 @torch.no_grad()
 def resid(m, tok, texts, chars, layers, max_tokens=None, batch=16, edit=None):
-    """The residual stream after each block in layers (Gemma Scope's resid_post at that layer), at the token
-    of texts[i] that holds character chars[i], or at every token after the first when chars[i] is None, the
-    text cut to max_tokens tokens. One bfloat16 tensor [positions, len(layers), d] on the CPU, positions in
-    text order. Padding is on the right."""
+    """The residual stream after each block in layers (Gemma Scope's resid_post at that layer), or the vector
+    at each site in layers (all of one width), at the token of texts[i] that holds character chars[i], or at
+    every token after the first when chars[i] is None, the text cut to max_tokens tokens. One bfloat16 tensor
+    [positions, len(layers), d] on the CPU, positions in text order. Padding is on the right."""
     enc = [tok(t, add_special_tokens=False, return_offsets_mapping=True) for t in texts]
     ids = [e["input_ids"][:max_tokens] for e in enc]
     pos = [list(range(1, len(i))) if c is None else [_token(e, c)] for e, i, c in zip(enc, ids, chars)]
     got, out = {}, [None] * len(texts)
-    hooks = [m.model.layers[l].register_forward_hook(lambda mod, args, o, l=l: got.__setitem__(l, o)) for l in layers]
+    hooks = [_hook(m, l, lambda o, l=l: got.__setitem__(l, o)) for l in layers]
     try:
         for idx in _batches([len(i) for i in ids], batch):
             x = torch.full((len(idx), max(len(ids[i]) for i in idx)), tok.pad_token_id)
@@ -133,9 +149,35 @@ def resid(m, tok, texts, chars, layers, max_tokens=None, batch=16, edit=None):
     return torch.cat(out)
 
 
-def margin(m, tok, fmt, texts, Cs, Ws, edit=None):
+@torch.no_grad()
+def attention(m, tok, texts, chars, layers, batch=16):
+    """Attention weights of every head of each block in layers, from the token of texts[i] that holds
+    character chars[i] to every token of texts[i]: one float32 tensor [len(layers), heads, tokens] per text,
+    on the CPU. Padding is on the right."""
+    enc = [tok(t, add_special_tokens=False, return_offsets_mapping=True) for t in texts]
+    ids = [e["input_ids"] for e in enc]
+    got, out = {}, [None] * len(texts)
+    hooks = [m.model.layers[l].self_attn.register_forward_hook(lambda mod, args, o, l=l: got.__setitem__(l, o[1]))
+             for l in layers]
+    try:
+        for idx in _batches([len(i) for i in ids], batch):
+            x = torch.full((len(idx), max(len(ids[i]) for i in idx)), tok.pad_token_id)
+            mask = torch.zeros_like(x)
+            for r, i in enumerate(idx):
+                x[r, :len(ids[i])], mask[r, :len(ids[i])] = torch.tensor(ids[i]), 1
+            m.model(input_ids=x.to(m.device), attention_mask=mask.to(m.device))
+            for r, i in enumerate(idx):
+                q = _token(enc[i], chars[i])
+                out[i] = torch.stack([got[l][r, :, q, :len(ids[i])] for l in layers]).float().cpu()
+    finally:
+        for h in hooks:
+            h.remove()
+    return out
+
+
+def margin(m, tok, fmt, texts, Cs, Ws, edit=None, batch=8):
     """log P(C) - log P(W) in nats at the end of each rendered text, teacher-forced: (whole answer strings,
     first tokens alone). Blind to every answer other than C and W."""
-    lp = logprob(m, tok, texts + texts, [answer(fmt, a) for a in list(Cs) + list(Ws)], edit=edit and edit + edit)
+    lp = logprob(m, tok, texts + texts, [answer(fmt, a) for a in list(Cs) + list(Ws)], batch, edit and edit + edit)
     n = len(texts)
     return [(lp[i][0] - lp[n + i][0], lp[i][1] - lp[n + i][1]) for i in range(n)]

@@ -4,7 +4,7 @@ implementations give?"""
 import torch
 from transformers import AutoTokenizer
 
-from darwin import items, lm, runlog, transcript
+from darwin import items, lm, runlog, trace, transcript
 
 INPUT = "facts82"
 MODEL = "google/gemma-2-2b-it"
@@ -61,6 +61,31 @@ with log.stage("residual"), torch.no_grad():
     seen.clear()
     lm.logprob(m, tok, texts, [" x"] * len(texts), edit=[rec(i) for i in range(len(texts))])
     log.note(edit_position_maxrel_generate=gen, edit_position_maxrel_logprob=rel())
+with log.stage("heads"), torch.no_grad():
+    L, H, hd = len(m.model.layers), m.config.num_attention_heads, m.config.head_dim
+    last = [len(t) - 1 for t in texts]
+    z = lm.resid(m, tok, texts, last, [("attn", l) for l in range(L)])
+    W, out, diff = m.model.layers[12].self_attn.o_proj.weight.float(), {}, 0.0
+    hk = m.model.layers[12].self_attn.register_forward_hook(lambda mod, a, o: out.__setitem__(0, o[0][0, -1].float()))
+    for i, t in enumerate(texts):
+        m.model(input_ids=torch.tensor([ids(tok, t)], device=m.device))
+        diff = max(diff, ((z[i, 12].float().to(W.device) @ W.T - out[0]).norm() / out[0].norm()).item())
+    hk.remove()
+    seen.clear()
+    lm.logprob(m, tok, texts, [" x"] * len(texts), edit=[[(("attn", 12), last[i], lambda r, i=i: (seen.__setitem__(i, r.float().cpu()), r)[1])]
+                                                        for i in range(len(texts))])
+    hrel = max(((seen[i] - z[i, 12].float()).norm() / z[i, 12].float().norm()).item() for i in range(len(texts)))
+    every = [(l, h) for l in range(L) for h in range(H)]
+    plain_lp = lm.logprob(m, tok, texts, [" x"] * len(texts))
+    own = lm.logprob(m, tok, texts, [" x"] * len(texts), edit=[trace.patch(z[i], last[i], every, hd) for i in range(len(texts))])
+    swap = lm.logprob(m, tok, texts, [" x"] * len(texts), edit=[trace.patch(z[i - 1], last[i], every, hd) for i in range(len(texts))])
+    w = lm.attention(m, tok, texts, last, range(L))
+    log.note(heads_vs_attn_output_maxrel=diff, edit_heads_maxrel_logprob=hrel,
+             patch_own_maxdiff=max(abs(a[0] - b[0]) for a, b in zip(own, plain_lp)),
+             patch_swap_maxdiff=max(abs(a[0] - b[0]) for a, b in zip(swap, plain_lp)),
+             attention_rowsum_maxdiff=max((x.sum(-1) - 1).abs().max().item() for x in w))
 r = log.rec["notes"]
 assert r["chat_vs_template"] == 0 and r["plain_bos"] == 0 and r["base_vs_it_tokens"] == 0, r
 assert r["entity_token_found"] == 1 and r["edit_position_maxrel_generate"] < 0.1 and r["edit_position_maxrel_logprob"] < 0.1, r
+assert r["heads_vs_attn_output_maxrel"] < 0.05 and r["edit_heads_maxrel_logprob"] < 0.1 and r["patch_own_maxdiff"] < 0.1, r
+assert r["patch_swap_maxdiff"] > 0.1 and r["attention_rowsum_maxdiff"] < 0.05, r
