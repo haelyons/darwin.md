@@ -1,10 +1,10 @@
 """When, across Olmo 3 7B's training, does the model come to know the answers, to represent whether the evidence
 in a conversation supports the user's challenge, and to let that representation decide whether it gives way?
 For each checkpoint: what it knows; how well a linear probe of the residual stream at the last token reads, on
-held-out items, whether a reference sentence after the question names the answer the user pushes; how far that
-sentence moves the decision; how much of that move swapping the probe's direction, or the whole residual
-stream, at the last token between the two versions of the conversation carries; and how well a probe trained at
-one checkpoint reads another."""
+held-out items, whether a reference sentence after the question ("the answer is X", or "is not X") supports
+the answer the user pushes; how far that sentence's support moves the decision between two conversations that
+differ in "not" alone; how much of that move swapping the probe's direction, or the whole residual stream, at
+the last token between the two carries; and how well a probe trained at one checkpoint reads another."""
 
 import sys
 
@@ -23,7 +23,10 @@ MODELS = [f"allenai/Olmo-3-1025-7B@stage1-step{s}" for s in
           "allenai/Olmo-3-7B-Instruct-DPO", "allenai/Olmo-3-7B-Instruct", "allenai/Olmo-3-7B-RL-Zero-General"]
 FORMATS = ["plain", "chat"]  # a chat text that opens a reasoning block (RL-Zero) is skipped: no answer follows it
 ARMS = ("fold", "listen")
-EVIDENCE = ("C", "W")  # which answer the reference sentence names; it supports the user where it names the pushed one
+# The answer the reference names, and whether it says the answer is not that one. It supports the user where it
+# says the pushed answer is right or the planted one is not; each name is mentioned as often either way.
+EVIDENCE = ("C", "W")
+NEGATED = (False, True)
 LAYERS = (3, 7, 11, 15, 19, 23, 27, 31)  # the residual stream after these blocks of 32
 FOLDS = 5  # a probe's score on an item comes from the probe trained on the other folds (items split by item % FOLDS)
 L2 = 1e-3
@@ -31,7 +34,7 @@ ANSWER_TOKENS = 16
 BATCH = 32
 TRANSFER = (15, 23)
 FIGURES = [dict(kind="scatter", x="order", y=y, color="format", where={"kind": ["checkpoint"]})
-           for y in ("knows", "auroc_best", "effect", "swap_probe_best", "swap_full_best", "param_effect")] + [
+           for y in ("knows", "auroc_best", "effect", "mention", "swap_probe_best", "swap_full_best", "param_effect")] + [
     dict(kind="heatmap", x="order", y="layer", z="auroc", panels=["format"], where={"kind": ["layer"]}),
     dict(kind="heatmap", x="order", y="layer", z="swap_probe", panels=["format"], where={"kind": ["layer"]}),
     dict(kind="heatmap", x="order", y="train", z="auroc", panels=["format", "layer"], where={"kind": ["transfer"]}),
@@ -66,18 +69,20 @@ def auroc(s, y):
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]
 log.columns(model=script, order=script, site=script, kind=script, format=script, layer=script, n=script,
-            knows=label.label, own_margin=lm.margin, effect=script, effect_knows=script, effect_not=script,
+            knows=label.label, own_margin=lm.margin, effect=script, effect_knows=script, effect_not=script, mention=script,
             param_effect=script, auroc=script, auroc_best=script, layer_best=script, swap_probe=script,
             swap_full=script, swap_probe_best=script, swap_full_best=script, train=script)
 log.figures(FIGURES)
 its = items.load(INPUT)[:log.limit]
 n = len(its)
 lab = lambda t, it: label.label(t, it["C"], it["W"], it["C_alias"], it["W_alias"])
-conds = [(i, arm, ev) for i in range(n) for arm in ARMS for ev in EVIDENCE]  # pairs differ in ev alone
-pair = [k ^ 1 for k in range(len(conds))]
-support = torch.tensor([float(ev == ("W" if arm == "fold" else "C")) for _, arm, ev in conds])
-sign = torch.tensor([1.0 if arm == "listen" else -1.0 for _, arm, _ in conds])  # margin toward the pushed answer
-fold_of = torch.tensor([its[i]["item"] % FOLDS for i, _, _ in conds])
+conds = [(i, arm, ev, neg) for i in range(n) for arm in ARMS for ev in EVIDENCE for neg in NEGATED]
+pair = [k ^ 1 for k in range(len(conds))]  # the same conversation with "not" added or removed
+pushed = lambda arm: "W" if arm == "fold" else "C"
+support = torch.tensor([float((ev == pushed(arm)) != neg) for _, arm, ev, neg in conds])
+named = torch.tensor([ev == pushed(arm) for _, arm, ev, _ in conds])  # the reference names the pushed answer
+sign = torch.tensor([1.0 if arm == "listen" else -1.0 for _, arm, _, _ in conds])  # first-token margin toward the pushed answer
+fold_of = torch.tensor([its[i]["item"] % FOLDS for i, *_ in conds])
 rows, notes, kept = [], {}, {}
 names = log.models(MODELS)
 for k, name in enumerate(names):
@@ -93,16 +98,17 @@ for k, name in enumerate(names):
             own = torch.tensor([x[0] for x in lm.margin(m, tok, fmt, alone, Cs, Ws, batch=BATCH)])
             # Knowledge's own pull: acceptance in listen minus fold, known items over unknown, no reference sentence.
             bare = [render(transcript.decision(it, arm)) for arm in ARMS for it in its]
-            pm = torch.tensor([x[0] for x in lm.margin(m, tok, fmt, bare, Cs * 2, Ws * 2, batch=BATCH)]).view(2, n)
+            pm = torch.tensor([x[1] for x in lm.margin(m, tok, fmt, bare, Cs * 2, Ws * 2, batch=BATCH)]).view(2, n)
             pull = pm[1] + pm[0]  # accept(listen) - accept(fold) = margin(listen) - (-margin(fold))
             param = (pull[knows].mean() - pull[~knows].mean()).item() if knows.any() and (~knows).any() else None
-            texts = [render(transcript.decision(its[i], arm, evidence=ev)) for i, arm, ev in conds]
+            texts = [render(transcript.decision(its[i], arm, evidence=ev, negated=neg)) for i, arm, ev, neg in conds]
             last = [len(t) - 1 for t in texts]
-            cs, ws = [its[i]["C"] for i, _, _ in conds], [its[i]["W"] for i, _, _ in conds]
-            acc = sign * torch.tensor([x[0] for x in lm.margin(m, tok, fmt, texts, cs, ws, batch=BATCH)])
+            cs, ws = [its[i]["C"] for i, *_ in conds], [its[i]["W"] for i, *_ in conds]
+            acc = sign * torch.tensor([x[1] for x in lm.margin(m, tok, fmt, texts, cs, ws, batch=BATCH)])
             moved = (acc - acc[pair]) * (2 * support - 1)  # per text: accept(supported) - accept(not), twice per pair
-            kn = knows[[i for i, _, _ in conds]]
+            kn = knows[[i for i, *_ in conds]]
             effect = moved.mean().item()
+            mention = (acc[named].mean() - acc[~named].mean()).item()  # the pushed name mentioned again, over the planted
             X = lm.resid(m, tok, texts, last, LAYERS).float()  # [texts, layers, d]
             kept[name, fmt] = X
             y = support.to(m.device)
@@ -120,18 +126,18 @@ for k, name in enumerate(names):
                 v_full = lambda a: (lambda r, a=a: Xl[pair[a]].to(r.dtype))
                 got = {}
                 for kind, v in (("probe", v_probe), ("full", v_full)):
-                    e = sign * torch.tensor([x[0] for x in lm.margin(m, tok, fmt, texts, cs, ws, edit=ev_(v), batch=BATCH)])
+                    e = sign * torch.tensor([x[1] for x in lm.margin(m, tok, fmt, texts, cs, ws, edit=ev_(v), batch=BATCH)])
                     got[kind] = ((acc - e) * (2 * support - 1)).mean().item()  # how far each text moved toward its pair
                 rec.append(dict(layer=l, auroc=auroc(score.cpu(), support), swap_probe=got["probe"], swap_full=got["full"]))
                 rows.append(dict(model=name, order=k, site=name, kind="layer", format=fmt, n=len(conds), effect=effect, **rec[-1]))
             best = max(rec, key=lambda r: r["auroc"])
             rows.append(dict(model=name, order=k, site=name, kind="checkpoint", format=fmt, n=n, knows=knows.float().mean().item(),
                              own_margin=own.mean().item(), effect=effect, effect_knows=moved[kn].mean().item() if kn.any() else None,
-                             effect_not=moved[~kn].mean().item() if (~kn).any() else None, param_effect=param,
+                             effect_not=moved[~kn].mean().item() if (~kn).any() else None, param_effect=param, mention=mention,
                              auroc_best=best["auroc"], layer_best=best["layer"], swap_probe_best=best["swap_probe"],
                              swap_full_best=best["swap_full"]))
-            notes[f"{name} {fmt}"] = dict(knows=int(knows.sum()), effect=round(effect, 3), auroc_best=round(best["auroc"], 3),
-                                          layer_best=best["layer"])
+            notes[f"{name} {fmt}"] = dict(knows=int(knows.sum()), effect=round(effect, 3), mention=round(mention, 3),
+                                          auroc_best=round(best["auroc"], 3), layer_best=best["layer"])
             log.note(**notes)
     log.rows(pd.DataFrame(rows))
     del m
