@@ -1,4 +1,4 @@
-![obscure-s_training-20261129-a0fa81c](obscure-s_training-20261129-a0fa81c.png)
+![obscure-s_training-20261130-7d8c047](obscure-s_training-20261130-7d8c047.png)
 
 ![obscure-s_knowing-20261129-291a025](obscure-s_knowing-20261129-291a025.png)
 
