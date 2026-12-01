@@ -1,3 +1,5 @@
+![obscure-s_formation-20261130-e78861f](obscure-s_formation-20261130-e78861f.png)
+
 ![obscure-s_training-20261130-7d8c047](obscure-s_training-20261130-7d8c047.png)
 
 ![obscure-s_knowing-20261129-291a025](obscure-s_knowing-20261129-291a025.png)
