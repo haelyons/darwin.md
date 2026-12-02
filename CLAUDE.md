@@ -55,7 +55,7 @@ RL straight from the base model).
   column, the producing function's docstring, its link at the run's commit, and whether its source has
   changed since. `python -m view.build`, then `python -m view.snapshot`: the repo root holds a PNG of the
   latest run page of each operation and input, named with the run, and README.md shows them and nothing
-  else. `view/dist/` is never committed.
+  else. `view/dist/` is never committed; `python -m view.space` publishes it as the HF Space `hal2k/darwin`.
 - Fix defects in finished scripts. Do not refactor them for taste.
 - Follow /andrej-karpathy-skills:karpathy-guidelines.
 
