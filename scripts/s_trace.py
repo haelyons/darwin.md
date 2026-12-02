@@ -19,7 +19,6 @@ SEED = 0
 ANSWER_TOKENS = 16
 FIGURES = [
     dict(kind="scatter", x="layer", y="recovered", color="group", panels=["model", "format"]),
-    dict(kind="scatter", x="layer", y="margin_restored", color="group", panels=["model", "format"]),
 ]
 
 log = runlog.start(__file__, __doc__, INPUT)

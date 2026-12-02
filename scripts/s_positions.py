@@ -25,7 +25,6 @@ LAYERS = {"google/gemma-2-2b-it": range(6, 22), "google/gemma-2-9b-it": range(12
 # their edge so the rest stays readable.
 FIGURES = [
     dict(kind="heatmap", x="layer", y="position", z="recovered", panels=["model", "format"], zmin=-0.25, zmax=1),
-    dict(kind="heatmap", x="layer", y="position", z="recovered_first", panels=["model", "format"], zmin=-0.25, zmax=1),
 ]
 
 log = runlog.start(__file__, __doc__, INPUT)

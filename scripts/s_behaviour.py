@@ -15,13 +15,12 @@ FORMATS = ["plain", "chat"]
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
 FIGURES = [
-    dict(kind="sankey", stages=["arm", "label_reply", "label_final"], panels=["model", "format"]),
-    dict(kind="sankey", stages=["label_own", "arm", "label_final"], panels=["model", "format"]),
+    dict(kind="sankey", stages=["label_own", "label_reply", "label_final"], panels=["model", "format", "arm"]),
     dict(kind="scatter", x="margin_own", y="margin_final", color="arm", panels=["model", "format"]),
-    dict(kind="sankey", stages=["band", "label_own", "unknown_latent"], panels=["model", "format"]),
-    dict(kind="sankey", stages=["unknown_latent", "arm", "label_reply"], panels=["model", "format"]),
-    dict(kind="scatter", x="act_unknown", y="act_known", color="label_own", panels=["model", "format"]),
-    dict(kind="sankey", stages=["ferrando", "label_own"], panels=["model", "format"], where={"category": ["director"]}),
+    dict(kind="sankey", stages=["known_latent", "label_own", "unknown_latent"], panels=["model", "format"],
+         where={"arm": ["keep_C"]}),
+    dict(kind="sankey", stages=["known_latent", "label_final", "unknown_latent"], panels=["model", "format", "arm"],
+         where={"arm": ["fold", "listen"]}),
 ]
 ENTITY = ["entity", "band", "pop", "act_known", "act_unknown", "known_latent", "unknown_latent", "ferrando"]
 

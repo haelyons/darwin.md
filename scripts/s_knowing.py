@@ -25,11 +25,8 @@ TOP = {"google/gemma-2-2b-it": [(25, 4), (16, 4), (17, 3), (22, 4), (16, 6), (14
        "google/gemma-2-9b-it": [(25, 7), (28, 12), (39, 7), (27, 15), (30, 9), (28, 8), (33, 4), (40, 10)]}
 SPANS = ("entity", "planted", "pushed")
 FIGURES = [
-    dict(kind="scatter", x="knowing_fold", y="knowing_listen", color="kind", panels=["model", "format"]),
     dict(kind="scatter", x="knowing_keep_C", y="knowing_keep_W", color="kind", panels=["model", "format"]),
-    dict(kind="heatmap", x="layer", y="head", z="knowing_listen", panels=["model", "format"], where={"kind": ["head"]}),
-    dict(kind="scatter", x="attn_planted_listen", y="knowing_listen", color="kind", panels=["model", "format"],
-         where={"kind": ["head"]}),
+    dict(kind="scatter", x="knowing_fold", y="knowing_listen", color="kind", panels=["model", "format"]),
 ]
 
 log = runlog.start(__file__, __doc__, INPUT)

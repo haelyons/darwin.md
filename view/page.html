@@ -42,7 +42,16 @@ function header() {
     `${esc(M.models.join(", "))} · ${esc(M.gpu_type || "cpu")} · ${Math.round(M.seconds)} s · ` +
     `torch ${esc(M.versions.torch)}, transformers ${esc(M.versions.transformers)}</p>` +
     (Object.keys(M.notes || {}).length ? `<pre class="notes">${esc(Object.entries(M.notes).map(([k, v]) =>
-      `${k}: ${JSON.stringify(v, (_, x) => typeof x === "number" && !Number.isInteger(x) ? +x.toFixed(3) : x)}`).join("\n"))}</pre>` : "");
+      `${k}: ${JSON.stringify(v, (_, x) => typeof x === "number" && !Number.isInteger(x) ? +x.toFixed(3) : x)}`).join("\n"))}</pre>` : "") +
+    (M.recorded ? `<p class="meta"><span class="changed">figures changed since this run</span>: drawn as ${s} declares them ` +
+      `in this checkout; the run recorded ${M.recorded.length ? "<br>" + M.recorded.map(f => esc(title(f))).join("<br>") : "none"}</p>` : "") +
+    M.missing.map(m => `<p class="meta">not drawn, the rows have no ${esc(m.columns.join(", "))}: ${esc(title(m.figure))}</p>`).join("");
+}
+
+function title(f) {
+  const head = f.kind === "sankey" ? `sankey: ${f.stages.join(" → ")}` :
+    f.kind === "heatmap" ? `heatmap: ${f.z} by ${f.y} and ${f.x}` : `scatter: ${f.y} against ${f.x}, by ${f.color}`;
+  return head + (f.panels ? " · panels: " + f.panels.join(" × ") : "") + (f.where ? " · where " + JSON.stringify(f.where) : "");
 }
 
 function columns(names) {
@@ -149,11 +158,8 @@ function heatmap(el, rows, f, box) {
 header();
 M.figures.forEach((f, i) => {
   const used = f.kind === "sankey" ? f.stages : [f.x, f.y, f.kind === "heatmap" ? f.z : f.color];
-  const head = f.kind === "sankey" ? `sankey: ${f.stages.join(" → ")}` :
-    f.kind === "heatmap" ? `heatmap: ${f.z} by ${f.y} and ${f.x}` : `scatter: ${f.y} against ${f.x}, by ${f.color}`;
   const sec = document.createElement("section");
-  sec.innerHTML = `<h2>${esc(head)}${f.panels ? " · panels: " + esc(f.panels.join(" × ")) : ""}` +
-    `${f.where ? " · where " + esc(JSON.stringify(f.where)) : ""}</h2>` + columns(used.concat(f.panels || [])) +
+  sec.innerHTML = `<h2>${esc(title(f))}</h2>` + columns(used.concat(f.panels || [])) +
     `<div class="grid"></div><div class="rows"></div>`;
   document.getElementById("figs").appendChild(sec);
   const grid = sec.querySelector(".grid"), box = sec.querySelector(".rows");

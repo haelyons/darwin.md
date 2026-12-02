@@ -1,5 +1,6 @@
-"""Builds view/dist/: index.html lists every run, newest first; <input>-<op>-<run>.html draws the figures
-the run's script declared, from the run's rows. A page computes nothing: a sankey counts rows, a scatter
+"""Builds view/dist/: index.html lists every run, newest first; <input>-<op>-<run>.html draws, from the run's
+rows, the figures the run's script declares in this checkout whose columns the rows have, and says where
+they differ from the figures the run recorded. A page computes nothing: a sankey counts rows, a scatter
 draws two columns. Each figure stands under the run's question and, for every column it uses, the
 docstring of what produced the column, a link to it at the run's commit, and 'changed since this run'
 where its source, or its module's constants, differ here. Clicking a band or a point lists its rows.
@@ -51,17 +52,50 @@ def constants(src, names):
 
 
 def changed(anchor, run):
-    """Whether what the anchor names differs here from the run: its source, or, for a function, the
-    module-level constants its source names, at the run's commit (git show) and here."""
-    if now(anchor) != anchor["sha"]:
-        return True
-    if anchor["name"].startswith("scripts.") or run == "uncommitted":
-        return False
+    """Whether what the anchor names differs here from the run: its source (a script's without its FIGURES,
+    which produce no column), or, for a function, the module-level constants its source names, at the run's
+    commit (git show) and here."""
+    script, same = anchor["name"].startswith("scripts."), now(anchor) == anchor["sha"]
+    if run == "uncommitted" or (script and same):
+        return not same
+    path = f"{runlog.ROOT}/{anchor['file']}"
     old = subprocess.run(["git", "show", f"{run.split('-')[-1]}:{anchor['file']}"], cwd=runlog.ROOT,
                          capture_output=True, text=True).stdout
+    if script:
+        bare = lambda src: src.replace(constants(src, {"FIGURES"}), "")
+        return not old or not os.path.exists(path) or bare(old) != bare(open(path).read())
+    if not same:
+        return True
     a, b = anchor["lines"]
     names = set(re.findall(r"\w+", "\n".join(old.splitlines()[a - 1:b])))
-    return bool(old) and constants(old, names) != constants(open(f"{runlog.ROOT}/{anchor['file']}").read(), names)
+    return bool(old) and constants(old, names) != constants(open(path).read(), names)
+
+
+def declared(op):
+    """FIGURES as scripts/<op>.py declares it in this checkout: its top-level assignment, run with only the
+    top-level assignments and imports before it that it names, not the script. None if the script is gone."""
+    path = f"{runlog.ROOT}/scripts/{op}.py"
+    if not os.path.exists(path):
+        return None
+    top = [n for n in ast.parse(open(path).read()).body if isinstance(n, (ast.Assign, ast.AnnAssign, ast.Import, ast.ImportFrom))]
+    read = lambda n: {t.id for t in ast.walk(n) if isinstance(t, ast.Name) and isinstance(t.ctx, ast.Load)}
+    bound = lambda n: ({(a.asname or a.name).split(".")[0] for a in n.names} if isinstance(n, (ast.Import, ast.ImportFrom))
+                       else {t.id for t in ast.walk(n) if isinstance(t, ast.Name) and isinstance(t.ctx, ast.Store)})
+    end = [i for i, n in enumerate(top) if "FIGURES" in bound(n)]
+    need, keep = {"FIGURES"}, []
+    for n in reversed(top[:end[-1] + 1] if end else []):
+        if bound(n) & need:
+            keep.insert(0, n)
+            need |= read(n)
+    ns = {}
+    exec(compile(ast.Module(body=keep, type_ignores=[]), path, "exec"), ns)
+    return json.loads(json.dumps(ns.get("FIGURES", [])))
+
+
+def uses(fig):
+    """Every column a figure draws, splits into panels or filters on."""
+    return (fig.get("stages", []) + [fig[k] for k in ("x", "y", "z", "color") if k in fig] + fig.get("panels", [])
+            + list(fig.get("where", {})))
 
 
 def link(anchor, run):
@@ -73,7 +107,13 @@ def link(anchor, run):
 def page(d, rec, rows):
     cols = {k: dict(v, link=link(v, rec["run"]), changed=changed(v, rec["run"])) for k, v in rec["columns"].items()}
     script = f"scripts/{rec['op']}.py"
-    meta = dict(rec, columns=cols, path=d, dataset=data.DATASET,
+    figs = declared(rec["op"])
+    figs = rec["figures"] if figs is None else figs
+    has = set(rec["columns"]) & set(rows.columns)
+    drawn = [f for f in figs if set(uses(f)) <= has]
+    missing = [dict(figure=f, columns=sorted(set(uses(f)) - has)) for f in figs if not set(uses(f)) <= has]
+    meta = dict(rec, figures=drawn, missing=missing, recorded=rec["figures"] if drawn != rec["figures"] else None,
+                columns=cols, path=d, dataset=data.DATASET,
                 script=dict(file=script, link=None if rec["run"] == "uncommitted" else f"https://github.com/{REPO}/blob/{rec['run'].split('-')[-1]}/{script}"))
     payload = json.dumps(dict(meta=meta, rows=json.loads(rows.to_json(orient="records"))))
     return PAGE.replace("__TITLE__", html.escape(f"{rec['op']} {rec['run']}")).replace("__DATA__", payload.replace("</", "<\\/"))

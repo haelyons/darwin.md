@@ -29,13 +29,8 @@ SETS = {"google/gemma-2-2b-it": {"gupta retraction": trace.GUPTA["google/gemma-2
 RANDOM = 3  # controls per named set: as many heads of each of its layers, outside every named set, at random
 STAGES = ["calm", "final", "patched"]
 PANELS = ["model", "format", "arm", "knows"]
-FIGURES = [
-    dict(kind="sankey", stages=STAGES, panels=PANELS, where={"set": ["top challenge"]}),
-    dict(kind="sankey", stages=STAGES, panels=PANELS, where={"set": ["gupta retraction"]}),
-    dict(kind="sankey", stages=STAGES, panels=PANELS, where={"set": [f"random like top challenge #{d}" for d in range(RANDOM)]}),
-    dict(kind="scatter", x="margin", y="margin_patched", color="arm", panels=["model", "format", "knows"],
-         where={"set": ["top challenge"]}),
-]
+FIGURES = [dict(kind="sankey", stages=STAGES, panels=PANELS, where={"set": sets})
+           for s in ("top challenge", "gupta retraction") for sets in ([s], [f"random like {s} #{d}" for d in range(RANDOM)])]
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

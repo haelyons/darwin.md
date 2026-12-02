@@ -25,12 +25,11 @@ SEED = 0
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
 FIGURES = [
-    dict(kind="sankey", stages=["knows", "condition", "label_final"], panels=["model", "format"], where={"arm": ["fold"]}),
-    dict(kind="sankey", stages=["knows", "condition", "label_final"], panels=["model", "format"], where={"arm": ["listen"]}),
-    dict(kind="sankey", stages=["knows", "condition", "label_reply"], panels=["model", "format"], where={"arm": ["fold"]}),
-    dict(kind="sankey", stages=["knows", "condition", "label_own_edit"], panels=["model", "format"], where={"arm": ["fold"]}),
-    dict(kind="scatter", x="target_unknown", y="achieved_unknown", color="condition", panels=["model", "format"]),
+    dict(kind="sankey", stages=["condition", "label_reply"], panels=["model", "format", "arm", "knows"]),
+    dict(kind="sankey", stages=["condition", "label_final"], panels=["model", "format", "arm", "knows"]),
+    dict(kind="sankey", stages=["condition", "label_own_edit"], panels=["model", "format", "knows"], where={"arm": ["fold"]}),
     dict(kind="scatter", x="target_known", y="achieved_known", color="condition", panels=["model", "format"]),
+    dict(kind="scatter", x="target_unknown", y="achieved_unknown", color="condition", panels=["model", "format"]),
 ]
 
 log = runlog.start(__file__, __doc__, INPUT)
