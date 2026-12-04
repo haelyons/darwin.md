@@ -22,12 +22,7 @@ TOP = 10  # latents kept per layer for each direction
 SEED = 0
 # Ferrando et al.'s published Gemma 2 2B pair, L13/7957 and L15/11898 in their 1-based layers.
 PUBLISHED = {"google/gemma-2-2b": {"known": (12, 7957), "unknown": (14, 11898)}}
-FIGURES = [
-    dict(kind="scatter", x="layer", y="s_known", color="role", panels=["model"], where={"role": ["known", "published known"]}),
-    dict(kind="scatter", x="layer", y="s_unknown", color="role", panels=["model"],
-         where={"role": ["unknown", "published unknown"]}),
-    dict(kind="scatter", x="pile", y="auroc", color="role", panels=["model"]),
-]
+FIGURES = []
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

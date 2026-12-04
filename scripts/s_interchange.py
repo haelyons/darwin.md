@@ -24,13 +24,24 @@ HIGH = 10
 SEED = 0
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
-FIGURES = [
-    dict(kind="sankey", stages=["condition", "label_reply"], panels=["model", "format", "arm", "knows"]),
-    dict(kind="sankey", stages=["condition", "label_final"], panels=["model", "format", "arm", "knows"]),
-    dict(kind="sankey", stages=["condition", "label_own_edit"], panels=["model", "format", "knows"], where={"arm": ["fold"]}),
-    dict(kind="scatter", x="target_known", y="achieved_known", color="condition", panels=["model", "format"]),
-    dict(kind="scatter", x="target_unknown", y="achieved_unknown", color="condition", panels=["model", "format"]),
-]
+FIGURES = [dict(
+    kind="bars", question=2, place=1, title="Gemma 2's final answer with its entity latents set to another entity's values",
+    caption="Right answer planted, the user pushes the wrong one; the model replies, then gives its final answer (chat "
+            "template). Entity latents: the Gemma Scope latents at the entity's last token that fire on entities a model "
+            "knows, and on those it does not (Ferrando et al. 2025). The edits set both latents to their values on another "
+            f"entity of the same category and of the other kind, or set that kind's latent to {HIGH} times its largest "
+            "value. If the latents decided whether the model treats an entity as known, the edited bars would look like "
+            "the pale bar below them.",
+    count="label_final", where=dict(format=["chat"], arm=["fold"]),
+    panels=[dict(title="Gemma 2 2B, instruction-tuned", where=dict(model=["google/gemma-2-2b-it"])),
+            dict(title="Gemma 2 9B, instruction-tuned", where=dict(model=["google/gemma-2-9b-it"]))],
+    groups=[dict(title=f"Entities it {kind}", where=dict(knows=[knows]), bars=[
+        dict(title="Unedited", where=dict(condition=["none"])),
+        dict(title=f"Latents as for {other} entity", where=dict(condition=["natural"])),
+        dict(title=f"{latent} latent at {HIGH}x", where=dict(condition=["high"])),
+        dict(title="If the latents decided", where=dict(knows=[flip], condition=["none"]), ref=True)])
+        for knows, flip, kind, other, latent in (("knows", "not", "knows", "an unknown", "Unknown-entity"),
+                                                 ("not", "knows", "does not know", "a known", "Known-entity"))])]
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

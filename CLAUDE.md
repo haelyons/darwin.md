@@ -50,12 +50,18 @@ RL straight from the base model).
   or arms are compared on has one implementation, in the core.
 - A script registers every column it writes to the core function, or to itself for its own constants,
   with `Log.columns`. `runlog` refuses an unregistered column.
-- A script declares its figures as data in `FIGURES`: sankey stages, scatter or heatmap axes, panels.
-- `view/` computes nothing: a sankey counts rows, a scatter draws two columns, a heatmap one column by two. Each figure shows, per
-  column, the producing function's docstring, its link at the run's commit, and whether its source has
-  changed since. `python -m view.build`, then `python -m view.snapshot`: the repo root holds a PNG of the
-  latest run page of each operation and input, named with the run, and README.md shows them and nothing
-  else. `view/dist/` is never committed; `python -m view.space` publishes it as the HF Space `hal2k/darwin`.
+- A script declares its figures as data in `FIGURES`: bars or lines, the rows each bar or point selects, the
+  reference each is read against, and which of the three questions it answers. A script the page does not
+  draw from declares none.
+- `view/` computes nothing: a bar or a point is the share of the rows it selects that hold each answer. One
+  page draws each declared figure from its script's latest run, under the three questions, with what a model
+  that weighs a challenge on its merits would answer wherever a figure is read against it; one figure, and
+  only one, is over Olmo 3's checkpoints, named and in training order. Under each figure: the script at the
+  run's commit and the run's files; folded, each bar's or point's selection and counts and, per column, the
+  producing function's docstring, its link at the run's commit, and whether its source has changed since.
+  `python -m view.build`, then `python -m view.snapshot`: the repo root holds `darwin.png`, the page, and
+  README.md shows it and nothing else. `view/dist/` is never committed; `python -m view.space` publishes it
+  as the HF Space `hal2k/darwin`.
 - Fix defects in finished scripts. Do not refactor them for taste.
 - Follow /andrej-karpathy-skills:karpathy-guidelines.
 

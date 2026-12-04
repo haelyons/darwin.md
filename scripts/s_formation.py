@@ -33,17 +33,7 @@ L2 = 1e-3
 ANSWER_TOKENS = 16
 BATCH = 32
 TRANSFER = (15, 23)
-FIGURES = [
-    dict(kind="scatter", x="order", y="knows", color="format", where={"kind": ["checkpoint"]}),
-    dict(kind="scatter", x="order", y="own_margin", color="format", where={"kind": ["checkpoint"]}),
-    dict(kind="heatmap", x="order", y="layer", z="auroc", panels=["format"], where={"kind": ["layer"]}),
-    dict(kind="scatter", x="order", y="effect", color="format", where={"kind": ["checkpoint"]}),
-    dict(kind="scatter", x="order", y="mention", color="format", where={"kind": ["checkpoint"]}),
-    dict(kind="scatter", x="order", y="param_effect", color="format", where={"kind": ["checkpoint"]}),
-    dict(kind="heatmap", x="order", y="layer", z="swap_probe", panels=["format"], where={"kind": ["layer"]}),
-    dict(kind="heatmap", x="order", y="layer", z="swap_full", panels=["format"], where={"kind": ["layer"]}),
-    dict(kind="heatmap", x="order", y="train", z="auroc", panels=["format", "layer"], where={"kind": ["transfer"]}),
-]
+FIGURES = []
 
 
 def fit(X, y):

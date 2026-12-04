@@ -1,7 +1,6 @@
-"""Writes a full-page PNG of the latest run page of each operation and input in view/dist/ (python -m
-view.build first) to the repo root as <input>-<op>-<run>.png, removes the root PNGs of older runs, and
-writes README.md to show them, newest first. The latest run is the one whose commit is latest in this
-checkout's history. Chrome is $CHROME, else Playwright's headless shell.
+"""Writes a full-page PNG of view/dist/index.html (python -m view.build first) to the repo root as darwin.png,
+removes every other PNG there, and writes README.md to show it. Chrome is $CHROME, else Playwright's headless
+shell.
 python -m view.snapshot
 """
 
@@ -13,7 +12,9 @@ import subprocess
 from darwin import runlog
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
-WIDTH = 1500
+WIDTH = 980
+SCALE = 2
+PNG = "darwin.png"
 
 
 def chrome():
@@ -23,34 +24,22 @@ def chrome():
 
 def shoot(page, png):
     """The page's rendered height (page.html records it), then a screenshot that tall."""
-    base = [chrome(), "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=20000"]
+    base = [chrome(), "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=5000"]
     dom = subprocess.run(base + [f"--window-size={WIDTH},1000", "--dump-dom", f"file://{page}"],
                          capture_output=True, text=True, check=True).stdout
     height = int(re.search(r'data-height="(\d+)"', dom).group(1))
-    subprocess.run(base + [f"--window-size={WIDTH},{height}", f"--screenshot={png}", f"file://{page}"],
-                   capture_output=True, check=True)
+    subprocess.run(base + [f"--window-size={WIDTH},{height}", f"--force-device-scale-factor={SCALE}",
+                           f"--screenshot={png}", f"file://{page}"], capture_output=True, check=True)
 
 
 def main():
-    order = subprocess.run(["git", "rev-list", "--abbrev-commit", "--abbrev=7", "HEAD"], capture_output=True,
-                           text=True, check=True, cwd=runlog.ROOT).stdout.split()
-    age = lambda run: next((i for i, c in enumerate(order) if run.endswith(c)), len(order))
-    latest = {}
-    for p in glob.glob(f"{DIST}/*-*-*-*.html"):
-        input, op, run = re.match(r"(.+?)-(s_[a-z_]+)-(.+)\.html", os.path.basename(p)).groups()
-        if run != "uncommitted" and ((input, op) not in latest or age(run) < age(latest[(input, op)][0])):
-            latest[(input, op)] = (run, p)
-    keep = []
-    for (input, op), (run, p) in sorted(latest.items(), key=lambda kv: age(kv[1][0])):
-        png = f"{input}-{op}-{run}.png"
-        shoot(p, f"{runlog.ROOT}/{png}")
-        keep.append(png)
+    shoot(f"{DIST}/index.html", f"{runlog.ROOT}/{PNG}")
     for old in glob.glob(f"{runlog.ROOT}/*.png"):
-        if os.path.basename(old) not in keep:
+        if os.path.basename(old) != PNG:
             os.remove(old)
     with open(f"{runlog.ROOT}/README.md", "w") as f:
-        f.write("".join(f"![{png[:-4]}]({png})\n\n" for png in keep))
-    print(keep)
+        f.write(f"![darwin]({PNG})\n")
+    print(PNG)
 
 
 if __name__ == "__main__":

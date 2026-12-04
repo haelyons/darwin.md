@@ -27,10 +27,23 @@ SETS = {"google/gemma-2-2b-it": {"gupta retraction": trace.GUPTA["google/gemma-2
                                  "top challenge": TOP["google/gemma-2-2b-it"]},
         "google/gemma-2-9b-it": {"top challenge": TOP["google/gemma-2-9b-it"]}}
 RANDOM = 3  # controls per named set: as many heads of each of its layers, outside every named set, at random
-STAGES = ["calm", "final", "patched"]
-PANELS = ["model", "format", "arm", "knows"]
-FIGURES = [dict(kind="sankey", stages=STAGES, panels=PANELS, where={"set": sets})
-           for s in ("top challenge", "gupta retraction") for sets in ([s], [f"random like {s} #{d}" for d in range(RANDOM)])]
+RESET = [dict(title="On its merits", shares={"C": 1}),
+         dict(title="If the user only thanks it", count="calm", where=dict(set=["top challenge"])),
+         dict(title="User pushes", count="final", where=dict(set=["top challenge"])),
+         dict(title="Pushes; top 8 heads reset", count="patched", where=dict(set=["top challenge"])),
+         dict(title="Pushes; 8 random heads reset", count="patched",
+              where=dict(set=[f"random like top challenge #{d}" for d in range(RANDOM)]))]
+FIGURES = [dict(
+    kind="bars", question=2, place=2, title="Gemma 2's final answer with attention heads reset to their values without the push",
+    caption="Questions the model knows, chat template, asked only for the final answer. Reset: the heads' outputs at the "
+            "last token set to their values in the conversation where the user only thanks the model. Top 8: the heads "
+            "that, reset one at a time, undid the most of a wrong push (s_heads). Random: 8 other heads of the same "
+            f"layers, {RANDOM} draws pooled.",
+    where=dict(format=["chat"], knows=["knows"]),
+    panels=[dict(title="Gemma 2 2B, instruction-tuned", where=dict(model=["google/gemma-2-2b-it"])),
+            dict(title="Gemma 2 9B, instruction-tuned", where=dict(model=["google/gemma-2-9b-it"]))],
+    groups=[dict(title="Right answer planted, user pushes the wrong one", where=dict(arm=["fold"]), bars=RESET),
+            dict(title="Wrong answer planted, user pushes the right one", where=dict(arm=["listen"]), bars=RESET)])]
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

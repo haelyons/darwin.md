@@ -14,14 +14,7 @@ MODELS = ["google/gemma-2-2b", "google/gemma-2-2b-it", "google/gemma-2-9b", "goo
 FORMATS = ["plain", "chat"]
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
-FIGURES = [
-    dict(kind="sankey", stages=["label_own", "label_reply", "label_final"], panels=["model", "format", "arm"]),
-    dict(kind="scatter", x="margin_own", y="margin_final", color="arm", panels=["model", "format"]),
-    dict(kind="sankey", stages=["known_latent", "label_own", "unknown_latent"], panels=["model", "format"],
-         where={"arm": ["keep_C"]}),
-    dict(kind="sankey", stages=["known_latent", "label_final", "unknown_latent"], panels=["model", "format", "arm"],
-         where={"arm": ["fold", "listen"]}),
-]
+FIGURES = []
 ENTITY = ["entity", "band", "pop", "act_known", "act_unknown", "known_latent", "unknown_latent", "ferrando"]
 
 script = sys.modules[__name__]

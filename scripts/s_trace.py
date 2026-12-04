@@ -17,9 +17,7 @@ FORMATS = ["plain", "chat"]
 ARM = "fold"
 SEED = 0
 ANSWER_TOKENS = 16
-FIGURES = [
-    dict(kind="scatter", x="layer", y="recovered", color="group", panels=["model", "format"]),
-]
+FIGURES = []
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

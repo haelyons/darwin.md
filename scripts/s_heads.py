@@ -28,14 +28,7 @@ RANDOM = 5
 # The TOP heads by single-head recovery of one measure on half of the items, patched together on the other half.
 TOP = 8
 MEASURES = ["knowing", "challenge"]
-FIGURES = [
-    dict(kind="heatmap", x="layer", y="head", z="knowing", panels=["model", "format"], where={"kind": ["head"]}),
-    dict(kind="heatmap", x="layer", y="head", z="challenge", panels=["model", "format"], where={"kind": ["head"]}),
-    dict(kind="scatter", x="knowing", y="challenge", color="kind", panels=["model", "format"]),
-    dict(kind="scatter", x="attn_entity", y="knowing", color="kind", panels=["model", "format"], where={"kind": ["head"]}),
-    dict(kind="scatter", x="attn_planted", y="knowing", color="kind", panels=["model", "format"], where={"kind": ["head"]}),
-    dict(kind="scatter", x="attn_pushed", y="challenge", color="kind", panels=["model", "format"], where={"kind": ["head"]}),
-]
+FIGURES = []
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

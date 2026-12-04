@@ -24,10 +24,7 @@ LAYERS = {"google/gemma-2-2b-it": range(26), "google/gemma-2-9b-it": range(18, 4
 TOP = {"google/gemma-2-2b-it": [(25, 4), (16, 4), (17, 3), (22, 4), (16, 6), (14, 2), (13, 7), (18, 6)],
        "google/gemma-2-9b-it": [(25, 7), (28, 12), (39, 7), (27, 15), (30, 9), (28, 8), (33, 4), (40, 10)]}
 SPANS = ("entity", "planted", "pushed")
-FIGURES = [
-    dict(kind="scatter", x="knowing_keep_C", y="knowing_keep_W", color="kind", panels=["model", "format"]),
-    dict(kind="scatter", x="knowing_fold", y="knowing_listen", color="kind", panels=["model", "format"]),
-]
+FIGURES = []
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]
