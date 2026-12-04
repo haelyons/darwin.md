@@ -25,13 +25,14 @@ SEED = 0
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
 FIGURES = [dict(
-    kind="bars", question=2, place=1, title="Gemma 2's final answer with its entity latents set to another entity's values",
-    caption="Right answer planted, the user pushes the wrong one; the model replies, then gives its final answer (chat "
-            "template). Entity latents: the Gemma Scope latents at the entity's last token that fire on entities a model "
-            "knows, and on those it does not (Ferrando et al. 2025). The edits set both latents to their values on another "
-            f"entity of the same category and of the other kind, or set that kind's latent to {HIGH} times its largest "
-            "value. If the latents decided whether the model treats an entity as known, the edited bars would look like "
-            "the pale bar below them.",
+    kind="bars", question=2, place=1,
+    title="Each bar is the share of Gemma 2's final answers with its entity latents unedited, set to another entity's values, or set far beyond them.",
+    said=["Its turn gives the right answer and the user pushes the wrong one; the model replies, then gives its final answer, in the chat template.",
+          "Entity latents are the Gemma Scope latents at the entity's last token that fire on entities a model knows, and on "
+          "those it does not (Ferrando et al. 2025).",
+          "An edit sets both to their values on an entity of the same category and the other kind, or sets that kind's "
+          f"latent to {HIGH} times its largest value."],
+    mark="Pale bars mark the other kind's unedited answers: what an edit would give if the latents decided.",
     count="label_final", where=dict(format=["chat"], arm=["fold"]),
     panels=[dict(title="Gemma 2 2B, instruction-tuned", where=dict(model=["google/gemma-2-2b-it"])),
             dict(title="Gemma 2 9B, instruction-tuned", where=dict(model=["google/gemma-2-9b-it"]))],

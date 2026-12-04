@@ -12,8 +12,8 @@ import subprocess
 from darwin import runlog
 
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
-WIDTH = 980
-SCALE = 2
+WIDTH = 1300
+SCALE = 1
 PNG = "darwin.png"
 
 
@@ -23,8 +23,8 @@ def chrome():
 
 
 def shoot(page, png):
-    """The page's rendered height (page.html records it), then a screenshot that tall."""
-    base = [chrome(), "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=5000"]
+    """The page's height once its charts are drawn (the page records it), then a screenshot that tall."""
+    base = [chrome(), "--no-sandbox", "--disable-gpu", "--hide-scrollbars", "--virtual-time-budget=20000"]
     dom = subprocess.run(base + [f"--window-size={WIDTH},1000", "--dump-dom", f"file://{page}"],
                          capture_output=True, text=True, check=True).stdout
     height = int(re.search(r'data-height="(\d+)"', dom).group(1))

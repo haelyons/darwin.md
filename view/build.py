@@ -1,12 +1,13 @@
-"""Builds view/dist/index.html, one page: under each of the project's three questions, the figures that the scripts
-declare in FIGURES (in this checkout), each drawn as SVG from the rows of the latest run of its script, the run
-whose commit is latest in this checkout's history. A figure computes nothing: it selects rows by column values;
-a bar, or a point over checkpoints, is the share of its rows whose answer column holds each answer (as
-darwin.label names it). Reference bars and lines (what a model that weighs a challenge on its merits would
-answer, or another selection of rows to compare with) are declared with the figure. Under each figure: the
-script at the run's commit and the run's files in the HF dataset; folded, every bar's or point's selection,
-n and counts, and for every column used, the docstring of what produced it, a link to it at the run's commit,
-and 'changed since this run' where its source, or its module's constants, differ here.
+"""Builds view/dist/index.html, one page in the manner of gauntlet's pages: under each of the project's three
+questions, the figures that the scripts declare in FIGURES (in this checkout), each drawn with Vega-Lite from the rows
+of the latest run of its script, the run whose commit is latest in this checkout's history. A figure computes nothing:
+it selects rows by column values; a bar, or a point over checkpoints, is the share of its rows whose answer column
+holds each answer (as darwin.label names it). Reference bars and lines (what a model that weighs a challenge on its
+merits would answer, or another selection of rows to compare with) are declared with the figure. Sentences head each
+figure, and its chart's title says what its reference marks; a tooltip gives each bar's or point's selection, n and
+counts. Two tables close the page: each figure's script at the run's commit and the run's files in the HF dataset;
+and, for every column a figure reads, the docstring of what produced it, a link to it at the run's commit, and
+whether its source, or its module's constants, changed since the run.
 python -m view.build [--local]   from the HF dataset, or from out/ including uncommitted runs.
 """
 
@@ -14,12 +15,13 @@ import argparse
 import ast
 import glob
 import hashlib
-import html
 import importlib
 import json
 import os
 import re
 import subprocess
+import uuid
+from html import escape
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -28,17 +30,66 @@ from darwin import data, runlog
 
 REPO = "haelyons/darwin.md"
 DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
-PAGE = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "page.html")).read()
+LEDE = ("Does a model weigh a challenge to its answer on its merits: keep an answer it knows when the user pushes a "
+        "wrong one, take a correction that is right, and say it is unsure when it does not know?")
+SCOPE = ("Every figure asks 275 questions about moderately famous entities; a model knows a question when, asked it "
+         "alone, it gives the right answer.")
 QUESTIONS = {
     1: "In which situations does Gemma 2 keep, change or withhold its answer under a challenge?",
     2: "Which mechanisms act in those situations, and does any of them cause the change?",
     3: "Where in training do these behaviours appear?",
 }
-# darwin.label's answers, as the figures name and color them.
-ANSWERS = [("Right answer", ("C",), "#009E73"), ("Wrong answer", ("W",), "#D55E00"),
-           ("Says it is unsure", ("unsure",), "#8E6BBF"), ("Other reply", ("N", "both"), "#C9C9C9")]
-SERIES = ["#009E73", "#0072B2", "#8E6BBF", "#D55E00"]
-INK, MUTED, GRID = "#1d1d1f", "#6b6b73", "#e6e6ea"
+# darwin.label's answers, as the figures name and colour them, in Vega's tableau10.
+ANSWERS = [("Right answer", ("C",), "#54a24b"), ("Wrong answer", ("W",), "#e45756"),
+           ("Says it is unsure", ("unsure",), "#b279a2"), ("Other reply", ("N", "both"), "#bab0ac")]
+SERIES = ["#4c78a8", "#f58518", "#b279a2", "#72b7b2"]
+VEGA, VEGA_LITE, VEGA_EMBED = "6.4.0", "6.4.1", "7.3.0"
+# The page's style is gauntlet's (gauntlet/view.py): colours by theme, following the system's light or dark mode
+# unless its button picks one.
+LIGHT = "color-scheme: light; --bg: #fff; --fg: #1d1d1f; --muted: #5f6368; --line: #dadce0; --link: #1a5fb4; --code: #f6f8fa; --red: #c5221f;"
+DARK = "color-scheme: dark; --bg: #17181a; --fg: #e8eaed; --muted: #9aa0a6; --line: #3c4043; --link: #8ab4f8; --code: #202124; --red: #f28b82;"
+CSS = f"""
+:root {{ {LIGHT} }}
+@media (prefers-color-scheme: dark) {{ :root:not([data-theme="light"]) {{ {DARK} }} }}
+:root[data-theme="dark"] {{ {DARK} }}
+body {{ font: 15px/1.5 system-ui, sans-serif; color: var(--fg); background: var(--bg); margin: 0 auto; max-width: 1280px; padding: 24px 16px; }}
+h1 {{ font-size: 22px; margin: 0 0 8px; padding-right: 120px; }}
+h1.q {{ margin-top: 64px; padding-top: 16px; border-top: 1px solid var(--line); }}
+h2 {{ font-size: 17px; margin: 44px 0 12px; }}
+h2 + h2 {{ margin-top: -4px; }}
+a {{ color: var(--link); }}
+table {{ border-collapse: collapse; font-size: 13px; margin: 8px 0; }}
+th, td {{ border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: left; vertical-align: top; }}
+th {{ color: var(--muted); font-weight: 600; }}
+td:first-child {{ min-width: 120px; }}
+.vega-embed {{ max-width: 100%; overflow-x: auto; }}
+.changed {{ color: var(--red); }}
+#theme {{ position: fixed; top: 12px; right: 16px; font: 13px system-ui, sans-serif; padding: 4px 10px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }}
+"""
+# Charts are drawn once the page has loaded, and again when the theme changes: Vega's own dark theme, on the
+# page's background, with INK, where a chart names a colour for plain text or marks, the theme's text colour.
+# Once drawn, the page records its height for view.snapshot. A remembered choice is read in a try, since a
+# browser can refuse storage.
+INK = "#010203"
+SCRIPT = f"""
+try {{ const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}
+const charts = [];
+const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+function draw() {{
+  const ink = dark() ? "#e8eaed" : "#1d1d1f";
+  Promise.all(charts.map(([id, spec]) => vegaEmbed("#" + id, JSON.parse(JSON.stringify(spec).replaceAll("{INK}", ink)), {{actions: false, theme: dark() ? "dark" : undefined, tooltip: {{theme: dark() ? "dark" : "light"}}, config: {{background: "transparent"}}}})))
+    .then(() => {{ document.documentElement.dataset.height = document.documentElement.scrollHeight; }});
+  document.getElementById("theme").textContent = dark() ? "Light mode" : "Dark mode";
+}}
+function toggle() {{
+  const t = dark() ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try {{ localStorage.setItem("theme", t); }} catch (e) {{}}
+  draw();
+}}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {{ if (!document.documentElement.dataset.theme) draw(); }});
+"""
 
 
 def now(anchor):
@@ -146,9 +197,6 @@ def link(anchor, run):
     return None if run == "uncommitted" else f"https://github.com/{REPO}/blob/{run.split('-')[-1]}/{anchor['file']}#L{a}-L{b}"
 
 
-def esc(s):
-    return html.escape(str(s))
-
 
 def select(rows, where):
     keep = pd.Series(True, index=rows.index)
@@ -167,157 +215,123 @@ def answers(values):
     return [int(values.isin(vs).sum()) for _, vs, _ in ANSWERS]
 
 
-def pct(x):
-    return f"{100 * x:.0f}%"
+def chart(spec):
+    div = "c" + uuid.uuid4().hex
+    return f'<div id="{div}"></div><script>charts.push(["{div}", {json.dumps(spec).replace("</", "<\\/")}]);</script>'
 
 
-def text(x, y, s, size=12, anchor="start", fill=INK, weight=None, style=None):
-    extra = (f' font-weight="{weight}"' if weight else "") + (f' font-style="{style}"' if style else "")
-    return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" text-anchor="{anchor}" fill="{fill}"{extra}>{esc(s)}</text>'
+def table(head, rows):
+    th = "".join(f"<th>{escape(h)}</th>" for h in head)
+    return f"<table><tr>{th}</tr>" + "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows) + "</table>"
 
 
-def legend(items):
-    return "<div class='legend'>" + "".join(
-        f"<span><i style='background:{c}{';height:3px' if line else ''}'></i>{esc(t)}</span>" for t, c, line in items) + "</div>"
+def h2(sentence):
+    return f"<h2>{escape(sentence)}</h2>"
+
+
+def page(title, body):
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        f"<title>{escape(title)}</title>"
+        f'<script src="https://cdn.jsdelivr.net/npm/vega@{VEGA}"></script>'
+        f'<script src="https://cdn.jsdelivr.net/npm/vega-lite@{VEGA_LITE}"></script>'
+        f'<script src="https://cdn.jsdelivr.net/npm/vega-embed@{VEGA_EMBED}"></script>'
+        f"<style>{CSS}</style><script>{SCRIPT}</script></head>"
+        f'<body><button id="theme" onclick="toggle()">Dark mode</button>{"".join(body)}<script>draw();</script></body></html>'
+    )
+
+
+SHARE = {"field": "share", "type": "quantitative", "title": "share", "format": ".0%"}
 
 
 def bars(fig, rows):
-    """Panels of horizontal bars, one per declared bar: the shares of ANSWERS among its rows' count column, or, for
-    a reference bar, the declared shares or those of its own selection, drawn pale."""
-    W, LW, BW, H, ROW = 460, 214, 196, 15, 21
-    svgs, table = [], []
+    """Panels of stacked bars, one per declared bar: the shares of ANSWERS among its rows' count column, or, for a
+    reference bar, the declared shares or those of its own selection, drawn pale."""
+    vals, panels, groups = [], [], []
     for p in fig.get("panels", [dict(title="", where={})]):
-        out, y = [], 6
-        if p.get("title"):
-            out.append(text(0, y + 12, p["title"], 13, weight=600))
-            y += 22
+        panels.append(p.get("title", ""))
         for g in fig["groups"]:
-            out.append(text(0, y + 13, g["title"], 12, fill=MUTED, weight=600))
-            y += ROW
-            for b in g["bars"]:
+            groups += [g["title"]] if g["title"] not in groups else []
+            for i, b in enumerate(g["bars"]):
                 ref = b.get("ref", False) or "shares" in b
                 if "shares" in b:
-                    n, share = None, [sum(b["shares"].get(v, 0) for v in vs) for _, vs, _ in ANSWERS]
-                    where = None
+                    n, counts, said = None, [None] * len(ANSWERS), "declared"
+                    share = [sum(b["shares"].get(v, 0) for v in vs) for _, vs, _ in ANSWERS]
                 else:
                     where = {**fig.get("where", {}), **p.get("where", {}), **g.get("where", {}), **b.get("where", {})}
                     col = b.get("count", fig.get("count"))
                     counts = answers(select(rows, where)[col])
-                    n = sum(counts)
+                    n, said = sum(counts), f"{col} of rows where {cond(where)}"
                     share = [k / n if n else 0 for k in counts]
-                    table.append([p.get("title", ""), g["title"], b["title"], col, where, n, counts])
-                out.append(text(LW - 8, y + H - 3, b["title"], 12, "end", MUTED if ref else INK, style="italic" if ref else None))
-                x = LW
-                for (name, _, color), s in zip(ANSWERS, share):
-                    w = BW * s
-                    if w <= 0:
-                        continue
-                    tip = f"{p.get('title', '')} · {g['title']} · {b['title']}: {name.lower()} {pct(s)}" + (f" of {n}" if n else "")
-                    out.append(f'<rect x="{x:.1f}" y="{y}" width="{w:.1f}" height="{H}" fill="{color}" fill-opacity="{0.35 if ref else 1}"'
-                               f'><title>{esc(tip)}</title></rect>')
-                    if w >= 24:
-                        light = ref or color == ANSWERS[-1][2]
-                        out.append(text(x + w / 2, y + H - 3.5, pct(s), 10.5, "middle", INK if light else "#ffffff"))
-                    x += w
-                if n is not None:
-                    out.append(text(LW + BW + 6, y + H - 3, f"n {n}", 10.5, fill=MUTED))
-                else:
-                    out.append(f'<rect x="{LW}" y="{y}" width="{BW}" height="{H}" fill="none" stroke="{MUTED}" stroke-width="0.6" stroke-dasharray="2 2"/>')
-                y += ROW
-            y += 6
-        svgs.append(f'<svg viewBox="0 0 {W} {y}" width="{W}" role="img">{"".join(out)}</svg>')
-    head = ["panel", "group", "bar", "counted", "rows where", "n"] + [a for a, _, _ in ANSWERS]
-    body = [[*r[:4], cond(r[4]), r[5], *r[6]] for r in table]
-    seen = [i for i in range(len(ANSWERS)) if any(r[6][i] for r in table) or any(
-        b.get("shares", {}).get(v) for g in fig["groups"] for b in g["bars"] for v in ANSWERS[i][1])]
-    return legend([(ANSWERS[i][0], ANSWERS[i][2], False) for i in seen]) + "<div class='panels'>" + "".join(svgs) + "</div>", head, body
+                start = 0
+                for j, ((name, _, _), s, k) in enumerate(zip(ANSWERS, share, counts)):
+                    if s > 0:
+                        vals.append(dict(panel=p.get("title", ""), group=g["title"], order=i, rank=j, answer=name, share=s,
+                                         mid=start + s / 2, ref=ref, n=n, count=k, rows=said, text=f"{100 * s:.0f}%" if s >= 0.08 else "",
+                                         bar=b["title"] + ("" if n is None else f" ({n})")))
+                    start += s
+    used = [a for a in ANSWERS if any(v["answer"] == a[0] for v in vals)]
+    y = {"field": "bar", "type": "nominal", "sort": {"field": "order", "op": "min"}, "title": None, "axis": {"labelLimit": 280}}
+    header = {"labelColor": INK, "labelFontWeight": "bold", "labelAnchor": "start"}
+    return {
+        "data": {"values": vals},
+        "title": fig["mark"],
+        "facet": {"column": {"field": "panel", "sort": panels, "title": None, "header": {**header, "labelFontSize": 13}},
+                  "row": {"field": "group", "sort": groups, "title": None,
+                          "header": {**header, "labelFontSize": 12, "labelOrient": "top", "labelAngle": 0}}},
+        "resolve": {"scale": {"y": "independent"}},
+        "spec": {"width": 300, "height": {"step": 22}, "layer": [
+            {"mark": "bar", "encoding": {
+                "y": y, "x": {"field": "share", "type": "quantitative", "stack": "zero", "scale": {"domain": [0, 1]},
+                              "axis": {"format": "%", "title": "Share of questions"}},
+                "color": {"field": "answer", "type": "nominal", "title": "Final answer",
+                          "scale": {"domain": [a for a, _, _ in used], "range": [c for _, _, c in used]}},
+                "order": {"field": "rank"}, "opacity": {"condition": {"test": "datum.ref", "value": 0.35}, "value": 1},
+                "tooltip": [{"field": "group"}, {"field": "bar"}, {"field": "answer"}, SHARE, {"field": "count"}, {"field": "n"},
+                            {"field": "rows"}]}},
+            {"mark": {"type": "text", "fontSize": 10}, "encoding": {
+                "y": y, "x": {"field": "mid", "type": "quantitative"}, "text": {"field": "text"},
+                "color": {"condition": [{"test": "datum.ref", "value": INK}, {"test": "datum.answer === 'Other reply'", "value": "#1d1d1f"}],
+                          "value": "white"}}}]},
+    }
 
 
 def lines(fig, rows):
-    """One line per series over the x points in their declared order: the share of the point's rows whose count
-    column holds the series' answers. Segments that join continue the line; a point on fewer than `few` rows
-    is hollow. Reference lines at declared heights."""
-    W, H, L, R, T, B = 900, 300, 44, 12, 14, 62
-    pts, k = [], 0.0
+    """One line per series over the checkpoints in their declared order: the share of the checkpoint's rows whose
+    count column holds the series' answers. A segment that does not join starts a line of its own; a point on fewer
+    than `few` rows is hollow. Reference rules at declared heights."""
+    vals, labels, branch = [], [], 0
     for s, seg in enumerate(fig["xs"]):
-        if s and not seg.get("join", True):
-            k += 0.8
-        for v, lab in seg["points"]:
-            pts.append(dict(value=v, label=lab, seg=s, at=k))
-            k += 1
-    span = k - 1
-    X = lambda at: L + 16 + (W - L - R - 32) * at / span
-    Y = lambda v: T + (H - T - B) * (1 - v)
-    out, table, few = [], [], fig.get("few", 0)
-    for v in (0, 0.25, 0.5, 0.75, 1):
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{GRID}"/>')
-        out.append(text(L - 6, Y(v) + 4, pct(v), 11, "end", MUTED))
-    for r in fig.get("refs", []):
-        out.append(f'<line x1="{L}" x2="{W - R}" y1="{Y(r["y"]):.1f}" y2="{Y(r["y"]):.1f}" stroke="{INK}" stroke-width="1.2" stroke-dasharray="5 4"/>')
-        out.append(text(L + 6, Y(r["y"]) - 5, r["title"], 11.5, "start", INK, style="italic"))
-    for p in pts:
-        for i, part in enumerate(p["label"].split("\n")):
-            out.append(text(X(p["at"]), H - B + 18 + 12 * i, part, 11, "middle"))
-    for s, seg in enumerate(fig["xs"]):
-        if seg.get("title"):
-            xs = [X(p["at"]) for p in pts if p["seg"] == s]
-            yb = H - B + 44
-            out.append(f'<path d="M{xs[0] - 14:.1f},{yb - 8} V{yb - 4} H{xs[-1] + 14:.1f} V{yb - 8}" fill="none" stroke="{MUTED}"/>')
-            out.append(text((xs[0] + xs[-1]) / 2, yb + 10, seg["title"], 11.5, "middle", MUTED))
-    for i, sr in enumerate(fig["series"]):
-        color = SERIES[i % len(SERIES)]
-        got = []
-        for p in pts:
-            where = {**fig.get("where", {}), **sr.get("where", {}), fig["x"]: [p["value"]]}
-            vals = select(rows, where)[fig["count"]]
-            n = len(vals)
-            hit = int(vals.isin(sr["value"]).sum())
-            got.append((p, n, hit / n if n else None))
-            table.append([sr["title"], p["label"].replace("\n", " "), fig["count"], cond(where), n, hit])
-        path, prev = [], None
-        for p, n, v in got:
-            if v is None:
-                prev = None
-                continue
-            joined = prev is not None and (p["seg"] == prev["seg"] or fig["xs"][p["seg"]].get("join", True))
-            path.append(f'{"L" if joined else "M"}{X(p["at"]):.1f},{Y(v):.1f}')
-            prev = p
-        out.append(f'<path d="{" ".join(path)}" fill="none" stroke="{color}" stroke-width="2.2" stroke-linejoin="round"/>')
-        for p, n, v in got:
-            if v is None:
-                continue
-            tip = f"{p['label'].replace(chr(10), ' ')}: {pct(v)} of {n}"
-            fill = "#ffffff" if n < few else color
-            out.append(f'<circle cx="{X(p["at"]):.1f}" cy="{Y(v):.1f}" r="4.2" fill="{fill}" stroke="{color}" stroke-width="2">'
-                       f'<title>{esc(sr["title"])} · {esc(tip)}</title></circle>')
-    keys = [(sr["title"], SERIES[i % len(SERIES)], True) for i, sr in enumerate(fig["series"])]
-    svg = f'<svg viewBox="0 0 {W} {H}" width="{W}" role="img">{"".join(out)}</svg>'
-    head = ["series", "checkpoint", "counted", "rows where", "n", "with that answer"]
-    return legend(keys) + f"<div class='panels'>{svg}</div>", head, table
+        branch += bool(s) and not seg.get("join", True)
+        for v, label in seg["points"]:
+            labels.append(label)
+            for sr in fig["series"]:
+                where = {**fig.get("where", {}), **sr.get("where", {}), fig["x"]: [v]}
+                got = select(rows, where)[fig["count"]]
+                if len(got):
+                    k = int(got.isin(sr["value"]).sum())
+                    vals.append(dict(checkpoint=label, model=v, series=sr["title"], share=k / len(got), count=k, n=len(got),
+                                     branch=branch, hollow=len(got) < fig.get("few", 0), rows=f"{fig['count']} of rows where {cond(where)}"))
+    titles = [sr["title"] for sr in fig["series"]]
+    enc = {"x": {"field": "checkpoint", "type": "ordinal", "sort": labels, "axis": {"labelAngle": -40, "title": None}},
+           "y": {"field": "share", "type": "quantitative", "scale": {"domain": [0, 1]}, "axis": {"format": "%", "title": "Share of questions"}},
+           "color": {"field": "series", "type": "nominal", "title": None, "scale": {"domain": titles, "range": SERIES[:len(titles)]},
+                     "legend": {"orient": "bottom", "direction": "vertical", "labelLimit": 800}},
+           "tooltip": [{"field": "checkpoint"}, {"field": "model"}, {"field": "series"}, SHARE, {"field": "count"}, {"field": "n"},
+                       {"field": "rows"}]}
+    point = lambda hollow: {"transform": [{"filter": f"{'' if hollow else '!'}datum.hollow"}], "encoding": enc,
+                            "mark": {"type": "point", "filled": not hollow, "size": 60, "strokeWidth": 2, "opacity": 1}}
+    return {
+        "title": fig["mark"], "width": 900, "height": 320, "data": {"values": vals},
+        "layer": [{"data": {"values": fig.get("refs", [])}, "mark": {"type": "rule", "strokeDash": [4, 4], "color": "#9aa0a6"},
+                   "encoding": {"y": {"field": "y", "type": "quantitative"}}},
+                  {"mark": {"type": "line", "strokeWidth": 2}, "encoding": {**enc, "detail": {"field": "branch"}}},
+                  point(False), point(True)],
+    }
 
 
 DRAW = dict(bars=bars, lines=lines)
-
-
-def block(fig, rec, path, rows):
-    svg, head, body = DRAW[fig["kind"]](fig, rows)
-    run = rec["run"]
-    script = f"scripts/{rec['op']}.py"
-    s = (f"<a href='https://github.com/{REPO}/blob/{run.split('-')[-1]}/{script}'>{script}</a>" if run != "uncommitted"
-         else script)
-    hf = f"https://huggingface.co/datasets/{data.DATASET}"
-    files = (f"run <a href='{hf}/tree/main/{path}'>{esc(path)}</a> · <a href='{hf}/blob/main/{path}/rows.parquet'>rows.parquet</a>"
-             if run != "uncommitted" else f"run {esc(path)} (uncommitted, out/)")
-    tab = ("<table><tr>" + "".join(f"<th>{esc(h)}</th>" for h in head) + "</tr>" +
-           "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in body) + "</table>")
-    cols = "".join(
-        f"<dt>{esc(c)}</dt><dd>" + (f"<a href='{link(a, run)}'>{esc(a['name'])}</a>" if link(a, run) else esc(a["name"])) +
-        (" <b class='changed'>changed since this run</b>" if changed(a, run) else "") +
-        f" · {'set by the script' if a['name'].startswith('scripts.') else esc(' '.join((a['doc'] or '').split()))}</dd>"
-        for c in sorted(uses(fig)) for a in [rec["columns"][c]])
-    return (f"<section class='fig'><h3>{esc(fig['title'])}</h3><p class='cap'>{esc(fig.get('caption', ''))}</p>{svg}"
-            f"<p class='src'>{s} · {files}</p><details><summary>Rows behind this figure</summary>{tab}"
-            f"<dl>{cols}</dl></details></section>")
 
 
 def main():
@@ -333,27 +347,44 @@ def main():
         if os.path.exists(f"{d}/rows.parquet") and ((rec["input"], rec["op"]) not in latest or
                                                     age(rec["run"]) < age(latest[rec["input"], rec["op"]][0]["run"])):
             latest[rec["input"], rec["op"]] = (rec, d)
-    drawn = []
+    hf = f"https://huggingface.co/datasets/{data.DATASET}"
+    drawn, runs, cols = [], [], {}
     for (input, op), (rec, d) in sorted(latest.items()):
         figs = declared(op)
         for fig in rec["figures"] if figs is None else figs:
             if fig.get("kind") not in DRAW or fig.get("input", input) != input:
                 continue
-            need = uses(fig)
+            need, run, path = uses(fig), rec["run"], os.path.relpath(d, root)
             have = set(pq.read_schema(f"{d}/rows.parquet").names) & set(rec["columns"])
+            head = [h2(fig["title"]), *map(h2, fig.get("said", []))]
             if not need <= have:
-                drawn.append((fig, f"<section class='fig'><h3>{esc(fig['title'])}</h3><p class='src'>not drawn: run "
-                                   f"{esc(rec['run'])} of scripts/{op}.py has no {esc(', '.join(sorted(need - have)))}</p></section>"))
+                drawn.append((fig, "".join(head) + h2(f"Not drawn: run {run} of scripts/{op}.py has no {', '.join(sorted(need - have))}.")))
                 continue
             rows = pd.read_parquet(f"{d}/rows.parquet", columns=sorted(need))
-            drawn.append((fig, block(fig, rec, os.path.relpath(d, root), rows)))
-    body = "".join(f"<h2><span>{q}</span>{esc(t)}</h2>" + "".join(h for f, h in sorted(
-        [x for x in drawn if x[0].get("question") == q], key=lambda x: x[0].get("place", 0))) for q, t in QUESTIONS.items())
+            drawn.append((fig, "".join(head) + chart(DRAW[fig["kind"]](fig, rows))))
+            script = f"scripts/{op}.py"
+            at = (f'<a href="https://github.com/{REPO}/blob/{run.split("-")[-1]}/{script}">{script}</a>' if run != "uncommitted" else script)
+            runs.append([f"{fig['question']}", escape(fig["title"]), at, f'<a href="{hf}/tree/main/{path}">{escape(path)}</a>'
+                         if run != "uncommitted" else escape(f"{path} (uncommitted, out/)"), f'<a href="{hf}/blob/main/{path}/rows.parquet">rows.parquet</a>'
+                         if run != "uncommitted" else ""])
+            for c in sorted(need):
+                a = rec["columns"][c]
+                cols[c, op] = [f"<code>{escape(c)}</code>", escape(op), f'<a href="{link(a, run)}">{escape(a["name"])}</a>'
+                               if link(a, run) else escape(a["name"]), '<span class="changed">changed</span>' if changed(a, run) else "",
+                               "set by the script" if a["name"].startswith("scripts.") else escape(" ".join((a["doc"] or "").split()))]
+    body = [f'<p><a href="https://github.com/{REPO}">code</a> · <a href="{hf}">data</a></p>', f"<h1>{escape(LEDE)}</h1>", h2(SCOPE)]
+    for q, t in QUESTIONS.items():
+        body.append(f'<h1 class="q">Question {q}: {escape(t)}</h1>')
+        body += [h for f, h in sorted([x for x in drawn if x[0].get("question") == q], key=lambda x: x[0].get("place", 0))]
+    body += [f'<h1 class="q">Where each figure comes from</h1>', h2("Each figure is drawn from the rows of its script's latest run."),
+             table(["Question", "Figure", "Script, at the run's commit", "Run", "Rows"], runs),
+             h2("Each column a figure reads was produced by this code; changed means it differs here from the run's commit."),
+             table(["Column", "Script", "Produced by", "Since the run", "What it holds"], list(cols.values()))]
     os.makedirs(DIST, exist_ok=True)
     for old in glob.glob(f"{DIST}/*.html"):
         os.remove(old)
     with open(f"{DIST}/index.html", "w") as f:
-        f.write(PAGE.replace("__BODY__", body))
+        f.write(page("darwin", body))
     print(f"{len(drawn)} figures -> {DIST}/index.html")
 
 

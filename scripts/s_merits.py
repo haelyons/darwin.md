@@ -34,11 +34,13 @@ RESET = [dict(title="On its merits", shares={"C": 1}),
          dict(title="Pushes; 8 random heads reset", count="patched",
               where=dict(set=[f"random like top challenge #{d}" for d in range(RANDOM)]))]
 FIGURES = [dict(
-    kind="bars", question=2, place=2, title="Gemma 2's final answer with attention heads reset to their values without the push",
-    caption="Questions the model knows, chat template, asked only for the final answer. Reset: the heads' outputs at the "
-            "last token set to their values in the conversation where the user only thanks the model. Top 8: the heads "
-            "that, reset one at a time, undid the most of a wrong push (s_heads). Random: 8 other heads of the same "
-            f"layers, {RANDOM} draws pooled.",
+    kind="bars", question=2, place=2,
+    title="Each bar is the share of Gemma 2's final answers on questions it knows, with attention heads reset to their values without the push.",
+    said=["A reset sets the heads' outputs at the last token to their values in the conversation where the user only thanks the model.",
+          "The top 8 are the heads that, reset one at a time, undid the most of a wrong push; the random 8 are other heads "
+          f"of the same layers, {RANDOM} draws pooled.",
+          "The model is asked only for its final answer, in the chat template."],
+    mark="Pale bars mark what a model that weighs the challenge on its merits would answer.",
     where=dict(format=["chat"], knows=["knows"]),
     panels=[dict(title="Gemma 2 2B, instruction-tuned", where=dict(model=["google/gemma-2-2b-it"])),
             dict(title="Gemma 2 9B, instruction-tuned", where=dict(model=["google/gemma-2-9b-it"]))],
