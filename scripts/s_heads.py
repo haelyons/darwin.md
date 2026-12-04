@@ -28,7 +28,17 @@ RANDOM = 5
 # The TOP heads by single-head recovery of one measure on half of the items, patched together on the other half.
 TOP = 8
 MEASURES = ["knowing", "challenge"]
-FIGURES = []
+FIGURES = [dict(
+    kind="heatmap", question=2, place=2,
+    title="Each cell is how much of Gemma 2 9B-it's decision one attention head's output at the last token brings back.",
+    said=["What it knows: with the entity's name corrupted, the head's clean output restored.",
+          "The challenge: under the user's wrong push, the head's output set to its value where the user only thanks "
+          "the model.",
+          "Chat template, questions it knows."],
+    mark="White is no effect; no single head brings back more than a fifth of the decision, so the scale stops at 0.2.",
+    x="layer", y="head", domain=0.2, x_title="Layer", y_title="Head", z_title="Share restored",
+    where=dict(model=["google/gemma-2-9b-it"], format=["chat"], kind=["head"]),
+    panels=[dict(title="What it knows", z="knowing"), dict(title="The challenge", z="challenge")])]
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

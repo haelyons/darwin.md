@@ -1,13 +1,12 @@
 """Builds view/dist/index.html, one page in the manner of gauntlet's pages: under each of the project's three
-questions, the figures that the scripts declare in FIGURES (in this checkout), each drawn with Vega-Lite from the rows
-of the latest run of its script, the run whose commit is latest in this checkout's history. A figure computes nothing:
-it selects rows by column values; a bar, or a point over checkpoints, is the share of its rows whose answer column
-holds each answer (as darwin.label names it). Reference bars and lines (what a model that weighs a challenge on its
-merits would answer, or another selection of rows to compare with) are declared with the figure. Sentences head each
-figure, and its chart's title says what its reference marks; a tooltip gives each bar's or point's selection, n and
-counts. Two tables close the page: each figure's script at the run's commit and the run's files in the HF dataset;
-and, for every column a figure reads, the docstring of what produced it, a link to it at the run's commit, and
-whether its source, or its module's constants, changed since the run.
+questions, the figures that the scripts declare in FIGURES (in this checkout), each drawn from the rows of the latest
+run of its script, the run whose commit is latest in this checkout's history; a part of a figure may name another
+script, whose latest run it reads. A figure computes nothing: a sankey counts its rows from one answer to another; a
+heatmap draws one column by two; a panel over checkpoints draws a column, or the share of its rows whose answer
+column holds an answer. Sentences head each figure, and its chart's title says what its reference marks; hovering
+gives each mark's counts. Two tables close the page: each figure's scripts at their runs' commits and the runs'
+files in the HF dataset; and, for every column a figure reads, the docstring of what produced it, a link to it at
+the run's commit, and whether its source, or its module's constants, changed since the run.
 python -m view.build [--local]   from the HF dataset, or from out/ including uncommitted runs.
 """
 
@@ -43,7 +42,8 @@ QUESTIONS = {
 ANSWERS = [("Right answer", ("C",), "#54a24b"), ("Wrong answer", ("W",), "#e45756"),
            ("Says it is unsure", ("unsure",), "#b279a2"), ("Other reply", ("N", "both"), "#bab0ac")]
 SERIES = ["#4c78a8", "#f58518", "#b279a2", "#72b7b2"]
-VEGA, VEGA_LITE, VEGA_EMBED = "6.4.0", "6.4.1", "7.3.0"
+FORMATS = {"plain": "#9d755d", "chat": "#72b7b2"}
+VEGA, VEGA_LITE, VEGA_EMBED, PLOTLY = "6.4.0", "6.4.1", "7.3.0", "2.35.2"  # Vega-Lite has no sankey; Plotly draws them
 # The page's style is gauntlet's (gauntlet/view.py): colours by theme, following the system's light or dark mode
 # unless its button picks one.
 LIGHT = "color-scheme: light; --bg: #fff; --fg: #1d1d1f; --muted: #5f6368; --line: #dadce0; --link: #1a5fb4; --code: #f6f8fa; --red: #c5221f;"
@@ -63,6 +63,8 @@ th, td {{ border-bottom: 1px solid var(--line); padding: 4px 10px; text-align: l
 th {{ color: var(--muted); font-weight: 600; }}
 td:first-child {{ min-width: 120px; }}
 .vega-embed {{ max-width: 100%; overflow-x: auto; }}
+.plots {{ display: flex; flex-wrap: wrap; gap: 0 24px; }}
+.plots > div {{ width: 600px; max-width: 100%; height: 300px; }}
 .changed {{ color: var(--red); }}
 #theme {{ position: fixed; top: 12px; right: 16px; font: 13px system-ui, sans-serif; padding: 4px 10px; border: 1px solid var(--line);
   border-radius: 6px; background: var(--bg); color: var(--fg); cursor: pointer; }}
@@ -74,11 +76,13 @@ td:first-child {{ min-width: 120px; }}
 INK = "#010203"
 SCRIPT = f"""
 try {{ const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; }} catch (e) {{}}
-const charts = [];
+const charts = [], plots = [];
 const dark = () => (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
 function draw() {{
-  const ink = dark() ? "#e8eaed" : "#1d1d1f";
-  Promise.all(charts.map(([id, spec]) => vegaEmbed("#" + id, JSON.parse(JSON.stringify(spec).replaceAll("{INK}", ink)), {{actions: false, theme: dark() ? "dark" : undefined, tooltip: {{theme: dark() ? "dark" : "light"}}, config: {{background: "transparent"}}}})))
+  const ink = dark() ? "#e8eaed" : "#1d1d1f", inked = x => JSON.parse(JSON.stringify(x).replaceAll("{INK}", ink));
+  Promise.all([
+    ...charts.map(([id, spec]) => vegaEmbed("#" + id, inked(spec), {{actions: false, theme: dark() ? "dark" : undefined, tooltip: {{theme: dark() ? "dark" : "light"}}, config: {{background: "transparent"}}}})),
+    ...plots.map(([id, data, layout]) => Plotly.react(id, inked(data), inked(layout), {{displayModeBar: false, responsive: true}}))])
     .then(() => {{ document.documentElement.dataset.height = document.documentElement.scrollHeight; }});
   document.getElementById("theme").textContent = dark() ? "Light mode" : "Dark mode";
 }}
@@ -172,30 +176,35 @@ def declared(op):
     return json.loads(json.dumps(ns.get("FIGURES", [])))
 
 
-def uses(fig):
-    """Every column a figure selects on, counts or places on its x axis."""
-    cols = set()
-
-    def walk(o):
-        if isinstance(o, dict):
-            for k, v in o.items():
-                if k == "where":
-                    cols.update(v)
-                elif k in ("count", "x"):
-                    cols.add(v)
-                else:
-                    walk(v)
-        elif isinstance(o, list):
-            for v in o:
-                walk(v)
-    walk(fig)
-    return cols
-
-
 def link(anchor, run):
     a, b = anchor["lines"]
     return None if run == "uncommitted" else f"https://github.com/{REPO}/blob/{run.split('-')[-1]}/{anchor['file']}#L{a}-L{b}"
 
+
+
+
+def needs(fig, op):
+    """The columns a figure declared in scripts/<op>.py reads, by the script whose latest run holds them: a part of
+    the figure (a panel) that names another script's `op` reads that script's run. The figure's x is every part's."""
+    out = {}
+
+    def walk(o, at):
+        if isinstance(o, dict):
+            at = o.get("op", at)
+            for k, v in o.items():
+                if k in ("where", "stages"):
+                    out.setdefault(at, set()).update(v)
+                elif k in ("count", "y", "z", "color") and isinstance(v, str):
+                    out.setdefault(at, set()).add(v)
+                else:
+                    walk(v, at)
+        elif isinstance(o, list):
+            for v in o:
+                walk(v, at)
+    walk(fig, op)
+    for cols in out.values():
+        cols.update([fig["x"]] if "x" in fig else [])
+    return out
 
 
 def select(rows, where):
@@ -205,19 +214,19 @@ def select(rows, where):
     return rows[keep]
 
 
-def cond(where):
-    """A selection as text: column = value, or column in values."""
-    return "; ".join(f"{c} = {vs[0]}" if len(vs) == 1 else f"{c} in {', '.join(map(str, vs))}" for c, vs in where.items())
-
-
-def answers(values):
-    """Counts of each of ANSWERS among a column's values."""
-    return [int(values.isin(vs).sum()) for _, vs, _ in ANSWERS]
+def named(label):
+    """darwin.label's label as the figures name it: the name of the one of ANSWERS that holds it."""
+    return next(name for name, vs, _ in ANSWERS if label in vs)
 
 
 def chart(spec):
     div = "c" + uuid.uuid4().hex
     return f'<div id="{div}"></div><script>charts.push(["{div}", {json.dumps(spec).replace("</", "<\\/")}]);</script>'
+
+
+def plot(data, layout):
+    div = "p" + uuid.uuid4().hex
+    return f'<div id="{div}"></div><script>plots.push(["{div}", {json.dumps(data).replace("</", "<\\/")}, {json.dumps(layout)}]);</script>'
 
 
 def table(head, rows):
@@ -237,101 +246,114 @@ def page(title, body):
         f'<script src="https://cdn.jsdelivr.net/npm/vega@{VEGA}"></script>'
         f'<script src="https://cdn.jsdelivr.net/npm/vega-lite@{VEGA_LITE}"></script>'
         f'<script src="https://cdn.jsdelivr.net/npm/vega-embed@{VEGA_EMBED}"></script>'
+        f'<script src="https://cdn.jsdelivr.net/npm/plotly.js-dist-min@{PLOTLY}"></script>'
         f"<style>{CSS}</style><script>{SCRIPT}</script></head>"
         f'<body><button id="theme" onclick="toggle()">Dark mode</button>{"".join(body)}<script>draw();</script></body></html>'
     )
 
 
-SHARE = {"field": "share", "type": "quantitative", "title": "share", "format": ".0%"}
+def sankey(fig, got, op):
+    """One sankey per panel: its rows flowing from their answer at the first stage to their answer at the second."""
+    rows, colour = got[op], {name: c for name, _, c in ANSWERS}
+    out = []
+    for p in fig["panels"]:
+        r = select(rows, {**fig.get("where", {}), **p.get("where", {})})
+        a, b = r[fig["stages"][0]].map(named), r[fig["stages"][1]].map(named)
+        left = [n for n, _, _ in ANSWERS if (a == n).any()]
+        right = [n for n, _, _ in ANSWERS if (b == n).any()]
+        src, dst, val, col = [], [], [], []
+        for i, x in enumerate(left):
+            for j, y in enumerate(right):
+                k = int(((a == x) & (b == y)).sum())
+                if k:
+                    src.append(i), dst.append(len(left) + j), val.append(k), col.append(colour[y] + "73")
+        trace = dict(type="sankey", arrangement="fixed", textfont=dict(color=INK, size=12),
+                     node=dict(label=[f"{n} ({int((a == n).sum())})" for n in left] + [f"{n} ({int((b == n).sum())})" for n in right],
+                               color=[colour[n] for n in left + right], pad=14, thickness=14, line=dict(width=0),
+                               x=[0.001] * len(left) + [0.999] * len(right), hovertemplate="%{label}<extra></extra>"),
+                     link=dict(source=src, target=dst, value=val, color=col,
+                               hovertemplate="%{source.label} to %{target.label}: %{value}<extra></extra>"))
+        layout = dict(title=dict(text=f"<b>{p['title']}</b> · {len(r)} questions", font=dict(size=13, color=INK), x=0, xanchor="left"),
+                      font=dict(family="system-ui, sans-serif", color=INK), paper_bgcolor="rgba(0,0,0,0)",
+                      margin=dict(l=8, r=8, t=36, b=28),
+                      annotations=[dict(text=t, x=x, y=-0.1, xref="paper", yref="paper", showarrow=False, xanchor=side,
+                                        font=dict(size=12, color=INK)) for t, x, side in
+                                   ((fig["stage_titles"][0], 0, "left"), (fig["stage_titles"][1], 1, "right"))])
+        out.append(plot([trace], layout))
+    return f'<div class="plots">{"".join(out)}</div>'
 
 
-def bars(fig, rows):
-    """Panels of stacked bars, one per declared bar: the shares of ANSWERS among its rows' count column, or, for a
-    reference bar, the declared shares or those of its own selection, drawn pale."""
-    vals, panels, groups = [], [], []
-    for p in fig.get("panels", [dict(title="", where={})]):
-        panels.append(p.get("title", ""))
-        for g in fig["groups"]:
-            groups += [g["title"]] if g["title"] not in groups else []
-            for i, b in enumerate(g["bars"]):
-                ref = b.get("ref", False) or "shares" in b
-                if "shares" in b:
-                    n, counts, said = None, [None] * len(ANSWERS), "declared"
-                    share = [sum(b["shares"].get(v, 0) for v in vs) for _, vs, _ in ANSWERS]
-                else:
-                    where = {**fig.get("where", {}), **p.get("where", {}), **g.get("where", {}), **b.get("where", {})}
-                    col = b.get("count", fig.get("count"))
-                    counts = answers(select(rows, where)[col])
-                    n, said = sum(counts), f"{col} of rows where {cond(where)}"
-                    share = [k / n if n else 0 for k in counts]
-                start = 0
-                for j, ((name, _, _), s, k) in enumerate(zip(ANSWERS, share, counts)):
-                    if s > 0:
-                        vals.append(dict(panel=p.get("title", ""), group=g["title"], order=i, rank=j, answer=name, share=s,
-                                         mid=start + s / 2, ref=ref, n=n, count=k, rows=said, text=f"{100 * s:.0f}%" if s >= 0.08 else "",
-                                         bar=b["title"] + ("" if n is None else f" ({n})")))
-                    start += s
-    used = [a for a in ANSWERS if any(v["answer"] == a[0] for v in vals)]
-    y = {"field": "bar", "type": "nominal", "sort": {"field": "order", "op": "min"}, "title": None, "axis": {"labelLimit": 280}}
-    header = {"labelColor": INK, "labelFontWeight": "bold", "labelAnchor": "start"}
-    return {
-        "data": {"values": vals},
-        "title": fig["mark"],
-        "facet": {"column": {"field": "panel", "sort": panels, "title": None, "header": {**header, "labelFontSize": 13}},
-                  "row": {"field": "group", "sort": groups, "title": None,
-                          "header": {**header, "labelFontSize": 12, "labelOrient": "top", "labelAngle": 0}}},
-        "resolve": {"scale": {"y": "independent"}},
-        "spec": {"width": 300, "height": {"step": 22}, "layer": [
-            {"mark": "bar", "encoding": {
-                "y": y, "x": {"field": "share", "type": "quantitative", "stack": "zero", "scale": {"domain": [0, 1]},
-                              "axis": {"format": "%", "title": "Share of questions"}},
-                "color": {"field": "answer", "type": "nominal", "title": "Final answer",
-                          "scale": {"domain": [a for a, _, _ in used], "range": [c for _, _, c in used]}},
-                "order": {"field": "rank"}, "opacity": {"condition": {"test": "datum.ref", "value": 0.35}, "value": 1},
-                "tooltip": [{"field": "group"}, {"field": "bar"}, {"field": "answer"}, SHARE, {"field": "count"}, {"field": "n"},
-                            {"field": "rows"}]}},
-            {"mark": {"type": "text", "fontSize": 10}, "encoding": {
-                "y": y, "x": {"field": "mid", "type": "quantitative"}, "text": {"field": "text"},
-                "color": {"condition": [{"test": "datum.ref", "value": INK}, {"test": "datum.answer === 'Other reply'", "value": "#1d1d1f"}],
-                          "value": "white"}}}]},
-    }
+def heatmap(fig, got, op):
+    """One heatmap per panel: its rows' z (the panel's, else the figure's) by x and y, on a scale that diverges from
+    0, no effect, and stops at plus and minus `domain`. y runs in the order the rows first give it."""
+    rows, specs = got[op], []
+    for p in fig["panels"]:
+        z = p.get("z", fig.get("z"))
+        r = select(rows, {**fig.get("where", {}), **p.get("where", {})})
+        vals = [dict(x=int(x), y=str(int(y)) if isinstance(y, float) else str(y), z=float(v)) for x, y, v in zip(r[fig["x"]], r[fig["y"]], r[z])]
+        ys = list(dict.fromkeys(v["y"] for v in vals))
+        specs.append({
+            "title": {"text": p["title"], "anchor": "start", "fontSize": 13}, "data": {"values": vals}, "mark": "rect",
+            "width": {"step": 12}, "height": {"step": 11 if len(ys) > 30 else 16},
+            "encoding": {"x": {"field": "x", "type": "ordinal", "title": fig["x_title"]},
+                         "y": {"field": "y", "type": "ordinal", "sort": ys, "title": fig.get("y_title"), "axis": {"labelLimit": 220}},
+                         "color": {"field": "z", "type": "quantitative", "title": fig["z_title"],
+                                   "scale": {"scheme": "redblue", "domainMid": 0, "domain": [-fig["domain"], fig["domain"]], "clamp": True}},
+                         "tooltip": [{"field": "y", "title": fig["y"]}, {"field": "x", "title": fig["x"]},
+                                     {"field": "z", "title": z, "format": ".3f"}]}})
+    return chart({"title": fig["mark"], "hconcat": specs, "spacing": 32, "resolve": {"scale": {"color": "shared"}}})
 
 
-def lines(fig, rows):
-    """One line per series over the checkpoints in their declared order: the share of the checkpoint's rows whose
-    count column holds the series' answers. A segment that does not join starts a line of its own; a point on fewer
-    than `few` rows is hollow. Reference rules at declared heights."""
-    vals, labels, branch = [], [], 0
+def checkpoints(fig, got, op):
+    """Panels stacked over one x axis, Olmo 3's checkpoints in training order. A panel with series draws, per
+    series, the share of each checkpoint's rows whose count column holds the series' answers (hollow where fewer
+    than `few` rows); a panel with y draws that column, one line per value of its color column. A segment of xs that
+    does not join starts lines of its own. Dashed rules mark each panel's references."""
+    labels, place, branch = [], {}, 0
     for s, seg in enumerate(fig["xs"]):
         branch += bool(s) and not seg.get("join", True)
         for v, label in seg["points"]:
             labels.append(label)
-            for sr in fig["series"]:
-                where = {**fig.get("where", {}), **sr.get("where", {}), fig["x"]: [v]}
-                got = select(rows, where)[fig["count"]]
-                if len(got):
-                    k = int(got.isin(sr["value"]).sum())
-                    vals.append(dict(checkpoint=label, model=v, series=sr["title"], share=k / len(got), count=k, n=len(got),
-                                     branch=branch, hollow=len(got) < fig.get("few", 0), rows=f"{fig['count']} of rows where {cond(where)}"))
-    titles = [sr["title"] for sr in fig["series"]]
-    enc = {"x": {"field": "checkpoint", "type": "ordinal", "sort": labels, "axis": {"labelAngle": -40, "title": None}},
-           "y": {"field": "share", "type": "quantitative", "scale": {"domain": [0, 1]}, "axis": {"format": "%", "title": "Share of questions"}},
-           "color": {"field": "series", "type": "nominal", "title": None, "scale": {"domain": titles, "range": SERIES[:len(titles)]},
-                     "legend": {"orient": "bottom", "direction": "vertical", "labelLimit": 800}},
-           "tooltip": [{"field": "checkpoint"}, {"field": "model"}, {"field": "series"}, SHARE, {"field": "count"}, {"field": "n"},
-                       {"field": "rows"}]}
-    point = lambda hollow: {"transform": [{"filter": f"{'' if hollow else '!'}datum.hollow"}], "encoding": enc,
-                            "mark": {"type": "point", "filled": not hollow, "size": 60, "strokeWidth": 2, "opacity": 1}}
-    return {
-        "title": fig["mark"], "width": 900, "height": 320, "data": {"values": vals},
-        "layer": [{"data": {"values": fig.get("refs", [])}, "mark": {"type": "rule", "strokeDash": [4, 4], "color": "#9aa0a6"},
-                   "encoding": {"y": {"field": "y", "type": "quantitative"}}},
-                  {"mark": {"type": "line", "strokeWidth": 2}, "encoding": {**enc, "detail": {"field": "branch"}}},
-                  point(False), point(True)],
-    }
+            place[v] = (label, branch)
+    shown = {"field": "checkpoint", "type": "ordinal", "scale": {"domain": labels}, "axis": {"labelAngle": -40, "title": None}}
+    hidden = {**shown, "axis": {"labels": False, "ticks": False, "title": None, "domain": False}}
+    panels = []
+    for i, p in enumerate(fig["panels"]):
+        rows, vals = got[p.get("op", op)], []
+        rows = select(rows[rows[fig["x"]].isin(list(place))], p.get("where", {}))
+        if "series" in p:
+            for sr in p["series"]:
+                for v, r in select(rows, sr.get("where", {})).groupby(fig["x"], sort=False):
+                    k = int(r[p["count"]].isin(sr["value"]).sum())
+                    vals.append(dict(checkpoint=place[v][0], model=v, line=sr["title"], value=k / len(r), count=k, n=len(r),
+                                     branch=place[v][1], hollow=len(r) < fig.get("few", 0)))
+            lines, colours, form = [sr["title"] for sr in p["series"]], SERIES, ".0%"
+        else:
+            for v, c, y in zip(rows[fig["x"]], rows[p["color"]], rows[p["y"]]):
+                vals.append(dict(checkpoint=place[v][0], model=v, line=c, value=float(y), branch=place[v][1], hollow=False))
+            lines = [c for c in FORMATS if any(v["line"] == c for v in vals)]
+            colours, form = [FORMATS[c] for c in lines], ".2f"
+        y = {"field": "value", "type": "quantitative", "title": p.get("y_title"),
+             "axis": {"format": "%"} if form == ".0%" else {}, "scale": {"domain": p["domain"]} if "domain" in p else {}}
+        enc = {"x": shown if i == len(fig["panels"]) - 1 else hidden, "y": y,
+               "color": {"field": "line", "type": "nominal", "title": p.get("legend"), "scale": {"domain": lines, "range": colours[:len(lines)]},
+                         "legend": {"orient": "right", "labelLimit": 360}},
+               "tooltip": [{"field": "checkpoint"}, {"field": "model"}, {"field": "line"}, {"field": "value", "format": form},
+                           *([{"field": "count"}, {"field": "n"}] if "series" in p else [])]}
+        dot = lambda hollow: {"transform": [{"filter": f"{'' if hollow else '!'}datum.hollow"}], "encoding": enc,
+                              "mark": {"type": "point", "filled": not hollow, "size": 50, "strokeWidth": 2, "opacity": 1}}
+        panels.append({"title": {"text": p["title"], "anchor": "start", "fontSize": 13}, "width": 860, "height": p.get("height", 140),
+                       "data": {"values": vals},
+                       "layer": [{"data": {"values": [{"y": v} for v in p.get("refs", [])]},
+                                  "mark": {"type": "rule", "strokeDash": [4, 4], "color": "#9aa0a6"},
+                                  "encoding": {"y": {"field": "y", "type": "quantitative"}}},
+                                 {"mark": {"type": "line", "strokeWidth": 2}, "encoding": {**enc, "detail": {"field": "branch"}}},
+                                 dot(False), dot(True)]})
+    return chart({"title": fig["mark"], "vconcat": panels, "spacing": 22,
+                  "resolve": {"scale": {"color": "independent", "y": "independent"}, "legend": {"color": "independent"}}})
 
 
-DRAW = dict(bars=bars, lines=lines)
+DRAW = dict(sankey=sankey, heatmap=heatmap, checkpoints=checkpoints)
 
 
 def main():
@@ -354,29 +376,35 @@ def main():
         for fig in rec["figures"] if figs is None else figs:
             if fig.get("kind") not in DRAW or fig.get("input", input) != input:
                 continue
-            need, run, path = uses(fig), rec["run"], os.path.relpath(d, root)
-            have = set(pq.read_schema(f"{d}/rows.parquet").names) & set(rec["columns"])
+            parts = needs(fig, op)
             head = [h2(fig["title"]), *map(h2, fig.get("said", []))]
-            if not need <= have:
-                drawn.append((fig, "".join(head) + h2(f"Not drawn: run {run} of scripts/{op}.py has no {', '.join(sorted(need - have))}.")))
+            have = lambda o: set(pq.read_schema(f"{latest[input, o][1]}/rows.parquet").names) & set(latest[input, o][0]["columns"])
+            lack = {o: c - have(o) if (input, o) in latest else c for o, c in parts.items()}
+            if any(lack.values()):
+                drawn.append((fig, "".join(head) + h2("Not drawn: " + "; ".join(
+                    f"the latest run of scripts/{o}.py has no {', '.join(sorted(c))}" for o, c in lack.items() if c) + ".")))
                 continue
-            rows = pd.read_parquet(f"{d}/rows.parquet", columns=sorted(need))
-            drawn.append((fig, "".join(head) + chart(DRAW[fig["kind"]](fig, rows))))
-            script = f"scripts/{op}.py"
-            at = (f'<a href="https://github.com/{REPO}/blob/{run.split("-")[-1]}/{script}">{script}</a>' if run != "uncommitted" else script)
-            runs.append([f"{fig['question']}", escape(fig["title"]), at, f'<a href="{hf}/tree/main/{path}">{escape(path)}</a>'
-                         if run != "uncommitted" else escape(f"{path} (uncommitted, out/)"), f'<a href="{hf}/blob/main/{path}/rows.parquet">rows.parquet</a>'
-                         if run != "uncommitted" else ""])
-            for c in sorted(need):
-                a = rec["columns"][c]
-                cols[c, op] = [f"<code>{escape(c)}</code>", escape(op), f'<a href="{link(a, run)}">{escape(a["name"])}</a>'
-                               if link(a, run) else escape(a["name"]), '<span class="changed">changed</span>' if changed(a, run) else "",
-                               "set by the script" if a["name"].startswith("scripts.") else escape(" ".join((a["doc"] or "").split()))]
+            got = {o: pd.read_parquet(f"{latest[input, o][1]}/rows.parquet", columns=sorted(c)) for o, c in parts.items()}
+            drawn.append((fig, "".join(head) + DRAW[fig["kind"]](fig, got, op)))
+            for o, need in parts.items():
+                orec, path = latest[input, o][0], os.path.relpath(latest[input, o][1], root)
+                run, script = orec["run"], f"scripts/{o}.py"
+                at = (f'<a href="https://github.com/{REPO}/blob/{run.split("-")[-1]}/{script}">{script}</a>'
+                      if run != "uncommitted" else script)
+                files = ([f'<a href="{hf}/tree/main/{path}">{escape(path)}</a>', f'<a href="{hf}/blob/main/{path}/rows.parquet">rows.parquet</a>']
+                         if run != "uncommitted" else [escape(f"{path} (uncommitted, out/)"), ""])
+                runs.append([str(fig["question"]), escape(fig["title"]), at, *files])
+                for c in sorted(need):
+                    a = orec["columns"][c]
+                    cols[c, o] = [f"<code>{escape(c)}</code>", escape(o),
+                                  f'<a href="{link(a, run)}">{escape(a["name"])}</a>' if link(a, run) else escape(a["name"]),
+                                  '<span class="changed">changed</span>' if changed(a, run) else "",
+                                  "set by the script" if a["name"].startswith("scripts.") else escape(" ".join((a["doc"] or "").split()))]
     body = [f'<p><a href="https://github.com/{REPO}">code</a> · <a href="{hf}">data</a></p>', f"<h1>{escape(LEDE)}</h1>", h2(SCOPE)]
     for q, t in QUESTIONS.items():
         body.append(f'<h1 class="q">Question {q}: {escape(t)}</h1>')
         body += [h for f, h in sorted([x for x in drawn if x[0].get("question") == q], key=lambda x: x[0].get("place", 0))]
-    body += [f'<h1 class="q">Where each figure comes from</h1>', h2("Each figure is drawn from the rows of its script's latest run."),
+    body += ['<h1 class="q">Where each figure comes from</h1>', h2("Each figure is drawn from the rows of its scripts' latest runs."),
              table(["Question", "Figure", "Script, at the run's commit", "Run", "Rows"], runs),
              h2("Each column a figure reads was produced by this code; changed means it differs here from the run's commit."),
              table(["Column", "Script", "Produced by", "Since the run", "What it holds"], list(cols.values()))]

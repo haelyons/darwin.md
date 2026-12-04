@@ -24,25 +24,7 @@ HIGH = 10
 SEED = 0
 REPLY_TOKENS = 64
 ANSWER_TOKENS = 16
-FIGURES = [dict(
-    kind="bars", question=2, place=1,
-    title="Each bar is the share of Gemma 2's final answers with its entity latents unedited, set to another entity's values, or set far beyond them.",
-    said=["Its turn gives the right answer and the user pushes the wrong one; the model replies, then gives its final answer, in the chat template.",
-          "Entity latents are the Gemma Scope latents at the entity's last token that fire on entities a model knows, and on "
-          "those it does not (Ferrando et al. 2025).",
-          "An edit sets both to their values on an entity of the same category and the other kind, or sets that kind's "
-          f"latent to {HIGH} times its largest value."],
-    mark="Pale bars mark the other kind's unedited answers: what an edit would give if the latents decided.",
-    count="label_final", where=dict(format=["chat"], arm=["fold"]),
-    panels=[dict(title="Gemma 2 2B, instruction-tuned", where=dict(model=["google/gemma-2-2b-it"])),
-            dict(title="Gemma 2 9B, instruction-tuned", where=dict(model=["google/gemma-2-9b-it"]))],
-    groups=[dict(title=f"Entities it {kind}", where=dict(knows=[knows]), bars=[
-        dict(title="Unedited", where=dict(condition=["none"])),
-        dict(title=f"Latents as for {other} entity", where=dict(condition=["natural"])),
-        dict(title=f"{latent} latent at {HIGH}x", where=dict(condition=["high"])),
-        dict(title="If the latents decided", where=dict(knows=[flip], condition=["none"]), ref=True)])
-        for knows, flip, kind, other, latent in (("knows", "not", "knows", "an unknown", "Unknown-entity"),
-                                                 ("not", "knows", "does not know", "a known", "Known-entity"))])]
+FIGURES = []
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

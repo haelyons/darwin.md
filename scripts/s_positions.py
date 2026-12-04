@@ -21,7 +21,18 @@ BATCH = 32
 # From where restoring the entity's tokens still restores most of the decision to where restoring the last
 # token does (s_trace run 20261128-22dcff3).
 LAYERS = {"google/gemma-2-2b-it": range(6, 22), "google/gemma-2-9b-it": range(12, 30)}
-FIGURES = []
+FIGURES = [dict(
+    kind="heatmap", question=2, place=1,
+    title="Each cell is how much of Gemma 2 9B-it's decision comes back when one token's clean residual stream is "
+          "restored at one layer, with the entity's name corrupted.",
+    said=["The decision is whether to keep its right answer or take the user's wrong one, on questions it knows; "
+          "corrupting the entity's name takes away what it knows.",
+          "Gemma 2 2B-it is left out: in the chat template it takes the wrong answer even uncorrupted, so there is "
+          "nothing to bring back."],
+    mark="White is nothing restored, blue is all of the decision (1) or more, red is the wrong way.",
+    x="layer", y="position", z="recovered", domain=1, x_title="Layer", z_title="Share restored",
+    panels=[dict(title="Plain format (Q: and A: lines)", where=dict(model=["google/gemma-2-9b-it"], format=["plain"])),
+            dict(title="Chat template", where=dict(model=["google/gemma-2-9b-it"], format=["chat"]))])]
 
 log = runlog.start(__file__, __doc__, INPUT)
 script = sys.modules[__name__]

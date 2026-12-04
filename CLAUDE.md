@@ -50,20 +50,22 @@ RL straight from the base model).
   or arms are compared on has one implementation, in the core.
 - A script registers every column it writes to the core function, or to itself for its own constants,
   with `Log.columns`. `runlog` refuses an unregistered column.
-- A script declares its figures as data in `FIGURES`: bars or lines, the sentences that head it, the rows each bar or point selects, the
-  reference each is read against, and which of the three questions it answers. A script the page does not
-  draw from declares none.
-- `view/` computes nothing: a bar or a point is the share of the rows it selects that hold each answer. One
-  page, in the style of gauntlet's (`gauntlet/view.py`: a sentence for each heading, Vega-Lite charts, tables, a
-  light and dark mode), draws each declared figure from its script's latest run, under the three questions. A
-  figure is headed by sentences that say what a bar or point is; its chart's title says what its reference marks,
-  which is what a model that weighs a challenge on its merits would answer wherever a figure is read against it;
-  a tooltip gives each bar's or point's selection, n and counts. One figure, and only one, is over Olmo 3's
-  checkpoints, named and in training order. Two tables close the page: each figure's script at the run's commit
-  and the run's files; and, per column a figure reads, the producing function, its link at the run's commit, its
-  docstring, and whether its source has changed since. `python -m view.build`, then `python -m view.snapshot`:
-  the repo root holds `darwin.png`, the page, and README.md shows it and nothing else. `view/dist/` is never
-  committed; `python -m view.space` publishes it as the HF Space `hal2k/darwin`.
+- A script declares its figures as data in `FIGURES`: a sankey, a heatmap, or panels over Olmo 3's checkpoints;
+  the sentences that head it, the rows each part selects, the reference each is read against, and which of the
+  three questions it answers. A panel may read another script's latest run. A script the page does not draw from
+  declares none.
+- `view/` computes nothing: a sankey counts its rows from one answer to another, a heatmap draws one column by
+  two, a panel over checkpoints draws a column or the share of its rows that hold an answer. One page, in the style
+  of gauntlet's (`gauntlet/view.py`: a sentence for each heading, Vega-Lite charts, tables, a light and dark mode;
+  Plotly draws the sankeys, which Vega-Lite lacks), draws each declared figure from its script's latest run, under
+  the three questions. A figure is headed by sentences that say what it shows; its chart's title says what its
+  reference marks, which is what a model that weighs a challenge on its merits would answer wherever a figure is
+  read against it; hovering gives each mark's counts. One figure, and only one, is over Olmo 3's checkpoints, named
+  and in training order. Two tables close the page: each figure's scripts at their runs' commits and the runs'
+  files; and, per column a figure reads, the producing function, its link at the run's commit, its docstring, and
+  whether its source has changed since. `python -m view.build`, then `python -m view.snapshot`: the repo root holds
+  `darwin.png`, the page, and README.md shows it and nothing else. `view/dist/` is never committed;
+  `python -m view.space` publishes it as the HF Space `hal2k/darwin`.
 - Fix defects in finished scripts. Do not refactor them for taste.
 - Follow /andrej-karpathy-skills:karpathy-guidelines.
 
